@@ -17,7 +17,7 @@ export function PacksPage({ location }: { location: AppLocation }) {
   return (
     <div className="mx-auto max-w-5xl px-6 py-10">
       <Reveal>
-        <h1 className="text-3xl font-extrabold tracking-tight">{t("packsTitle")}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">{t("packsTitle")}</h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
           {t("packsSubtitle")}
         </p>
@@ -25,21 +25,21 @@ export function PacksPage({ location }: { location: AppLocation }) {
 
       <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
         {packs.map((pack, index) => (
-          <Reveal key={pack.id} delay={index * 60} variant="up">
+          <Reveal key={pack.id} delay={Math.min(index, 3) * 60}>
             <a
               href={routePath({ name: "pack", id: pack.id }, locale)}
-              className="group flex h-full flex-col rounded-lg border border-border bg-card p-5 transition-colors hover:bg-accent"
+              className="group flex h-full flex-col rounded-xl border border-border bg-card p-5 transition-colors hover:border-foreground/15 hover:bg-accent/40"
             >
-              <span className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+              <span className="text-[11px] text-muted-foreground">
                 {t("packAudienceLabel")}: {locale === "de" ? pack.audienceDe : pack.audience}
               </span>
-              <h2 className="mt-1.5 text-lg font-semibold text-foreground">
+              <h2 className="mt-1.5 text-base font-medium text-foreground">
                 {locale === "de" ? pack.titleDe : pack.title}
               </h2>
-              <p className="mt-1.5 flex-1 text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-1.5 flex-1 text-[13px] leading-relaxed text-muted-foreground">
                 {locale === "de" ? pack.descriptionDe : pack.description}
               </p>
-              <span className="mt-4 text-xs font-medium text-muted-foreground">
+              <span className="mt-4 text-[11px] tabular-nums text-muted-foreground">
                 {t("packOfferCount", { count: pack.offerIds.length })}
               </span>
             </a>
@@ -89,10 +89,10 @@ export function PackPage({ location, packId }: { location: AppLocation; packId: 
       </a>
 
       <Reveal className="mt-5">
-        <span className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+        <span className="text-[11px] text-muted-foreground">
           {t("packAudienceLabel")}: {locale === "de" ? pack.audienceDe : pack.audience}
         </span>
-        <h1 className="mt-1 text-3xl font-extrabold tracking-tight">{title}</h1>
+        <h1 className="mt-1 text-2xl font-semibold tracking-tight">{title}</h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
           {description}
         </p>
@@ -104,10 +104,10 @@ export function PackPage({ location, packId }: { location: AppLocation; packId: 
             type="button"
             onClick={() => addToChecklist(pending)}
             disabled={pending.length === 0}
-            className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors disabled:cursor-default disabled:opacity-60 ${
+            className={`inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-[12px] font-medium transition-colors disabled:cursor-default disabled:opacity-60 ${
               pending.length === 0
-                ? "border border-border bg-secondary text-foreground"
-                : "bg-primary text-primary-foreground hover:bg-primary/90"
+                ? "border border-border text-foreground"
+                : "bg-primary text-primary-foreground hover:opacity-90"
             }`}
           >
             {pending.length === 0 ? (

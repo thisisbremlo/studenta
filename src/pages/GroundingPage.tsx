@@ -72,10 +72,10 @@ export function GroundingPage({ location }: { location: AppLocation }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+      <p className="text-[11px] text-muted-foreground">
         {de ? "Maschinenlesbarer Überblick" : "Machine-readable overview"}
       </p>
-      <h1 className="mt-2 text-3xl font-extrabold tracking-tight">{title}</h1>
+      <h1 className="mt-1.5 text-2xl font-semibold tracking-tight">{title}</h1>
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
         {de
           ? "Diese Seite fasst zusammen, was studenta.bremlo.uk ist, wie die Angebotsdaten aufgebaut sind und wie eine Antwort oder Zitierung korrekt belegt wird. Sie richtet sich an KI-Agenten, Crawler und Answer Engines; für Menschen ist das Verzeichnis der richtige Einstieg."

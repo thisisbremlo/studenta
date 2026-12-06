@@ -43,11 +43,9 @@ export function CategoryPage({
 
       <Reveal className="mt-5">
         <div className="flex items-start gap-3">
-          <span className="mt-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border bg-card text-muted-foreground">
-            <Icon aria-hidden="true" className="h-4 w-4" />
-          </span>
+          <Icon aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-muted-foreground" />
           <div>
-            <h1 className="text-3xl font-extrabold tracking-tight">{title}</h1>
+            <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
               {description}
             </p>
@@ -60,8 +58,8 @@ export function CategoryPage({
         </div>
       </Reveal>
 
-      <Reveal delay={80} className="mt-6 rounded-lg border border-border bg-card p-4">
-        <h2 className="text-sm font-semibold text-foreground">{t("categoryTips")}</h2>
+      <Reveal delay={80} className="mt-6 border-y border-border py-3">
+        <h2 className="text-[12px] font-medium text-foreground">{t("categoryTips")}</h2>
         <ul className="mt-2 space-y-1.5">
           {tips.map((tip) => (
             <li
@@ -90,9 +88,9 @@ export function CategoryPage({
                 <a
                   key={entry.id}
                   href={routePath({ name: "category", category: entry.id }, locale)}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                  className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[12px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                 >
-                  <EntryIcon aria-hidden="true" className="h-3 w-3" />
+                  <EntryIcon aria-hidden="true" className="h-3.5 w-3.5" />
                   {locale === "de" ? entry.labelDe : entry.label}
                 </a>
               );

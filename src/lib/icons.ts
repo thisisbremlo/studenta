@@ -1,6 +1,7 @@
 import {
   Cloud,
   Code2,
+  Cpu,
   Dumbbell,
   GraduationCap,
   Headphones,
@@ -12,7 +13,6 @@ import {
   Plane,
   ShieldCheck,
   ShoppingBag,
-  Sparkles,
   Theater,
   TrainFront,
   UtensilsCrossed,
@@ -22,7 +22,7 @@ import {
 /** Category icon key from `categories` to its lucide component. */
 export const iconMap: Record<string, LucideIcon> = {
   Code2,
-  Sparkles,
+  Cpu,
   Lock,
   LayoutGrid,
   PenTool,

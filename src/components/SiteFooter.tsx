@@ -8,31 +8,25 @@ export function SiteFooter() {
   const homePath = routePath({ name: "home" }, locale);
 
   return (
-    <footer className="mt-auto border-t border-border bg-card/40">
+    <footer className="mt-auto border-t border-border">
       <div className="mx-auto max-w-5xl px-6 py-10">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div className="max-w-xs">
-            <a
-              href={homePath}
-              className="inline-flex items-center gap-2 font-semibold text-foreground"
-            >
+            <a href={homePath} className="inline-flex items-center gap-2 text-[13px] font-medium">
               <img src="/logo.svg" alt="" className="h-5 w-5" />
               studenta.bremlo.uk
             </a>
-            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+            <p className="mt-2 text-[12px] leading-relaxed text-muted-foreground">
               {t("footerTagline")}
             </p>
           </div>
 
-          <div className="flex flex-col gap-6 sm:flex-row sm:gap-12">
-            <nav aria-label={t("footerNavBrowse")} className="flex flex-col gap-2 text-sm">
-              <span className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground/70">
+          <div className="flex flex-col gap-8 sm:flex-row sm:gap-12">
+            <nav aria-label={t("footerNavBrowse")} className="flex flex-col gap-1.5 text-[13px]">
+              <span className="mb-1 text-[12px] font-medium text-foreground">
                 {t("footerNavBrowse")}
               </span>
-              <a
-                href={homePath}
-                className="text-muted-foreground transition-colors hover:text-foreground"
-              >
+              <a href={homePath} className="text-muted-foreground transition-colors hover:text-foreground">
                 {t("footerAllOffers")}
               </a>
               <a
@@ -61,8 +55,8 @@ export function SiteFooter() {
               </a>
             </nav>
 
-            <nav aria-label={t("footerNavProjects")} className="flex flex-col gap-2 text-sm">
-              <span className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground/70">
+            <nav aria-label={t("footerNavProjects")} className="flex flex-col gap-1.5 text-[13px]">
+              <span className="mb-1 text-[12px] font-medium text-foreground">
                 {t("footerNavProjects")}
               </span>
               <a
@@ -75,7 +69,7 @@ export function SiteFooter() {
                   src="/offers/bremlo.ico"
                   alt=""
                   loading="lazy"
-                  className="h-3.5 w-3.5 rounded grayscale opacity-80"
+                  className="h-3.5 w-3.5 rounded grayscale opacity-70"
                   onError={(event) => {
                     event.currentTarget.style.display = "none";
                   }}
@@ -92,7 +86,7 @@ export function SiteFooter() {
                   src="/offers/savault.ico"
                   alt=""
                   loading="lazy"
-                  className="h-3.5 w-3.5 rounded grayscale opacity-80 transition-all hover:grayscale-0 hover:opacity-100"
+                  className="h-3.5 w-3.5 rounded grayscale opacity-70"
                   onError={(event) => {
                     event.currentTarget.style.display = "none";
                   }}
@@ -101,8 +95,8 @@ export function SiteFooter() {
               </a>
             </nav>
 
-            <nav aria-label={t("footerNavLegal")} className="flex flex-col gap-2 text-sm">
-              <span className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground/70">
+            <nav aria-label={t("footerNavLegal")} className="flex flex-col gap-1.5 text-[13px]">
+              <span className="mb-1 text-[12px] font-medium text-foreground">
                 {t("footerNavLegal")}
               </span>
               <a
@@ -129,15 +123,15 @@ export function SiteFooter() {
           <a
             href="#top"
             aria-label={locale === "de" ? "Nach oben" : "Back to top"}
-            className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground md:flex"
+            className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground md:flex"
           >
             <ArrowUp aria-hidden="true" className="h-4 w-4" />
           </a>
         </div>
 
-        <div className="mt-8 flex flex-col gap-2 border-t border-border pt-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-1 border-t border-border pt-4 text-[11px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>{t("footerCopyright", { year })}</p>
-          <p className="text-muted-foreground/70">{t("footerNote")}</p>
+          <p>{t("footerNote")}</p>
         </div>
       </div>
     </footer>

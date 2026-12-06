@@ -11,7 +11,7 @@ const RATE_KEY = "contact:last-submission";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const FIELD_CLASS =
-  "mt-1.5 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-foreground/40 focus:ring-2 focus:ring-ring/20";
+  "mt-1.5 w-full rounded-md border border-input bg-secondary/50 px-3 py-2 text-[13px] text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-ring focus:ring-2 focus:ring-ring/15";
 const LABEL_CLASS = "block text-xs font-medium text-foreground";
 
 type Status = "idle" | "sending" | "sent" | "name" | "email" | "message" | "rate" | "failed";
@@ -123,13 +123,11 @@ export function ContactForm({
   return (
     <div
       id={id}
-      className={
-        embedded ? "mt-1" : "mt-4 scroll-mt-24 rounded-lg border border-border bg-card p-5"
-      }
+      className={embedded ? "mt-1" : "mt-4 scroll-mt-24 rounded-xl border border-border bg-card p-5"}
     >
       {status === "sent" ? (
         <div role="status" className="flex items-start gap-3">
-          <CheckCircle2 aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+          <CheckCircle2 aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-ink" />
           <div className="text-sm">
             <p className="font-medium text-foreground">
               {de ? "Nachricht gesendet." : "Message sent."}
@@ -218,7 +216,7 @@ export function ContactForm({
               id={`${formId}-message`}
               name="message"
               required
-              rows={5}
+                              rows={7}
               maxLength={4000}
               value={values.message}
               onChange={update("message")}
@@ -269,7 +267,7 @@ export function ContactForm({
             <button
               type="submit"
               disabled={sending}
-              className="inline-flex h-9 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex h-9 items-center gap-2 rounded-md bg-primary px-4 text-[13px] font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {sending ? (
                 <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />

@@ -34,7 +34,7 @@ export interface Benefit {
 
 export const categories: { id: Category; label: string; labelDe: string; icon: string }[] = [
   { id: "development", label: "Development", labelDe: "Entwicklung", icon: "Code2" },
-  { id: "ai", label: "AI & Coding", labelDe: "KI & Coding", icon: "Sparkles" },
+  { id: "ai", label: "AI & Coding", labelDe: "KI & Coding", icon: "Cpu" },
   { id: "security", label: "Security", labelDe: "Sicherheit", icon: "Lock" },
   { id: "productivity", label: "Productivity", labelDe: "Produktivität", icon: "LayoutGrid" },
   { id: "design", label: "Design", labelDe: "Design", icon: "PenTool" },

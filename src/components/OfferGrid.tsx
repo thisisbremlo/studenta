@@ -2,7 +2,6 @@ import { Search } from "lucide-react";
 import type { Benefit } from "@/data/benefits";
 import type { Locale } from "@/lib/router";
 import { useLocale } from "@/i18n/locale";
-import { Reveal } from "@/components/Reveal";
 import { OfferCard } from "@/components/OfferCard";
 
 interface OfferGridProps {
@@ -18,7 +17,7 @@ export function OfferGrid({ offers, locale, emptyTitle, emptyHint }: OfferGridPr
   if (offers.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">
-        <Search aria-hidden="true" className="mb-3 h-6 w-6 text-muted-foreground/40" />
+        <Search aria-hidden="true" className="mb-3 h-5 w-5 text-muted-foreground/50" />
         <p className="text-sm font-medium text-foreground">{emptyTitle ?? t("noResults")}</p>
         <p className="mt-1 text-sm text-muted-foreground">{emptyHint ?? t("noResultsHint")}</p>
       </div>
@@ -26,11 +25,9 @@ export function OfferGrid({ offers, locale, emptyTitle, emptyHint }: OfferGridPr
   }
 
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {offers.map((benefit, index) => (
-        <Reveal key={benefit.id} delay={(index % 3) * 90} variant="up">
-          <OfferCard benefit={benefit} locale={locale} />
-        </Reveal>
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {offers.map((benefit) => (
+        <OfferCard key={benefit.id} benefit={benefit} locale={locale} />
       ))}
     </div>
   );

@@ -26,7 +26,10 @@ export function ContactDialog({
 
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (dialog && !dialog.open) dialog.showModal();
+    if (!dialog || dialog.open) return;
+    dialog.showModal();
+    // Start in the first field rather than on the close button.
+    dialog.querySelector<HTMLInputElement>("input[name=\"name\"]")?.focus();
   }, []);
 
   useEffect(() => {
@@ -46,23 +49,23 @@ export function ContactDialog({
       ref={dialogRef}
       onClick={handleBackdropClick}
       aria-labelledby="contact-dialog-title"
-      className="w-[calc(100%-2rem)] max-w-lg rounded-xl border border-border bg-card p-0 text-foreground shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm"
+      className="w-[calc(100%-2rem)] max-w-xl rounded-xl border border-border bg-card p-0 text-foreground shadow-2xl backdrop:bg-black/45"
     >
       <div className="max-h-[85vh] overflow-y-auto p-5">
         <div className="mb-2 flex items-start justify-between gap-3">
-          <h2 id="contact-dialog-title" className="text-base font-semibold text-foreground">
+          <h2 id="contact-dialog-title" className="text-[15px] font-medium text-foreground">
             {title}
           </h2>
           <button
             type="button"
             onClick={() => dialogRef.current?.close()}
             aria-label={t("dialogClose")}
-            className="-mr-1 -mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+            className="-mr-1 -mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <X aria-hidden="true" className="h-4 w-4" />
           </button>
         </div>
-        <p className="text-xs leading-relaxed text-muted-foreground">{description}</p>
+        <p className="mb-1 text-[12px] leading-relaxed text-muted-foreground">{description}</p>
         <ContactForm
           embedded
           sourcePath={sourcePath}

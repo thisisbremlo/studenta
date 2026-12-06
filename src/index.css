@@ -14,17 +14,17 @@
 @keyframes save-toast-in {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.98);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: none;
   }
 }
 
 @layer utilities {
   .save-toast {
-    animation: save-toast-in 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    animation: save-toast-in 180ms ease-out;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -66,41 +66,44 @@
 }
 
 @layer base {
+  /* Paper ramp: warm off-whites and ink. One accent, used for what matters. */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 5.9% 10%;
-    --radius: 0.5rem;
+    --background: 40 33% 98%;
+    --foreground: 30 10% 12%;
+    --card: 40 36% 99%;
+    --card-foreground: 30 10% 12%;
+    --primary: 158 42% 23%;
+    --primary-foreground: 40 40% 97%;
+    --secondary: 40 20% 94%;
+    --secondary-foreground: 30 10% 14%;
+    --muted: 40 18% 94%;
+    --muted-foreground: 32 7% 41%;
+    --accent: 40 20% 93%;
+    --accent-foreground: 30 10% 14%;
+    --border: 36 14% 87%;
+    --input: 36 14% 84%;
+    --ring: 158 30% 32%;
+    --ink: 158 40% 28%;
+    --radius: 0.625rem;
   }
 
   .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 5.9%;
-    --card-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
+    --background: 30 7% 8%;
+    --foreground: 38 16% 93%;
+    --card: 30 6% 10%;
+    --card-foreground: 38 16% 93%;
+    --primary: 158 38% 30%;
+    --primary-foreground: 40 40% 96%;
+    --secondary: 30 6% 15%;
+    --secondary-foreground: 38 16% 93%;
+    --muted: 30 6% 14%;
+    --muted-foreground: 34 8% 63%;
+    --accent: 30 6% 14%;
+    --accent-foreground: 38 16% 93%;
+    --border: 30 6% 18%;
+    --input: 30 6% 20%;
+    --ring: 156 30% 64%;
+    --ink: 156 34% 68%;
   }
 
   /* No horizontal scrolling on phones/tablets.
@@ -113,19 +116,17 @@
 
   * {
     border-color: hsl(var(--border));
-    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, fill 0.25s ease, stroke 0.25s ease;
   }
 
   body {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
-    font-feature-settings: 'rlig' 1, 'calt' 1;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
     overflow-wrap: break-word;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    * {
-      transition: none;
-    }
+  ::selection {
+    background: hsl(var(--ink) / 0.18);
   }
 }

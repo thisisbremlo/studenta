@@ -17,8 +17,8 @@ export function LegalPage({
   usePageMeta(location);
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-12">
-      <h1 className="mb-8 text-3xl font-extrabold tracking-tight">{heading}</h1>
+    <div className="mx-auto max-w-3xl px-6 py-12">
+      <h1 className="mb-8 text-2xl font-semibold tracking-tight">{heading}</h1>
       {kind === "imprint" ? <ImprintContent /> : <PrivacyContent />}
     </div>
   );

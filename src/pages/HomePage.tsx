@@ -1,14 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import {
-  ArrowDown,
-  ArrowDownUp,
-  Filter,
-  MapPin,
-  Search,
-  ShieldCheck,
-  Tag,
-  X,
-} from "lucide-react";
+import { Search, Tag, X } from "lucide-react";
 import { benefits, categories, type Category, type Pricing } from "@/data/benefits";
 import { packs } from "@/data/editorial";
 import {
@@ -105,13 +96,13 @@ export function HomePage({ location }: { location: AppLocation }) {
   const update = (patch: Partial<FilterState>) => setFilters((current) => ({ ...current, ...patch }));
 
   const categoryOptions: FilterOption<Category | "all">[] = [
-    { value: "all", label: t("categoryAll"), icon: <Tag aria-hidden="true" className="h-3 w-3" /> },
+    { value: "all", label: t("categoryAll"), icon: <Tag aria-hidden="true" className="h-3.5 w-3.5" /> },
     ...categories.map((category) => {
       const Icon = categoryIcon(category.icon);
       return {
         value: category.id,
         label: locale === "de" ? category.labelDe : category.label,
-        icon: <Icon aria-hidden="true" className="h-3 w-3" />,
+        icon: <Icon aria-hidden="true" className="h-3.5 w-3.5" />,
       };
     }),
   ];
@@ -141,21 +132,17 @@ export function HomePage({ location }: { location: AppLocation }) {
 
   return (
     <>
-      <section className="mx-auto max-w-5xl px-6 pt-16 pb-10 text-center">
-        <Reveal delay={80}>
-          <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
-            {t("heroTitle1")}
-            <br />
-            <span className="text-muted-foreground">{t("heroTitle2")}</span>
+      <section className="mx-auto max-w-5xl px-6 pt-12 sm:pt-16">
+        <Reveal className="max-w-2xl">
+          <h1 className="text-3xl font-semibold leading-[1.15] tracking-tight sm:text-[34px]">
+            {t("heroTitle1")} <span className="text-muted-foreground">{t("heroTitle2")}</span>
           </h1>
-        </Reveal>
-        <Reveal delay={160}>
-          <p className="mx-auto mt-4 max-w-lg text-base text-muted-foreground">
+          <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted-foreground">
             {t("heroSubtitle")}
           </p>
         </Reveal>
 
-        <Reveal delay={240} className="mx-auto mt-6 w-full max-w-md">
+        <Reveal delay={60} className="mt-7 max-w-xl">
           <div className="relative">
             <Search
               aria-hidden="true"
@@ -168,7 +155,7 @@ export function HomePage({ location }: { location: AppLocation }) {
               placeholder={t("searchPlaceholder")}
               aria-label={t("searchLabel")}
               autoComplete="off"
-              className="w-full rounded-md border border-input bg-secondary py-2.5 pl-10 pr-10 text-sm outline-none transition-all placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/20"
+              className="h-11 w-full rounded-lg border border-input bg-card pl-10 pr-10 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/15"
             />
             {filters.q && (
               <button
@@ -181,113 +168,80 @@ export function HomePage({ location }: { location: AppLocation }) {
               </button>
             )}
           </div>
-        </Reveal>
 
-        <Reveal
-          delay={280}
-          className="mx-auto mt-3 flex flex-wrap items-center justify-center gap-2"
-        >
-          <FilterMenu
-            label={t("filterCategory")}
-            value={filters.category}
-            options={categoryOptions}
-            onChange={(value) => update({ category: value })}
-            icon={<Tag aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />}
-            active={filters.category !== "all"}
-          />
-          <FilterMenu
-            label={t("filterPricing")}
-            value={filters.pricing}
-            options={pricingOptions}
-            onChange={(value) => update({ pricing: value })}
-            icon={<Filter aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />}
-            active={filters.pricing !== "all"}
-          />
-          <FilterMenu
-            label={t("filterRegion")}
-            value={filters.region}
-            options={regionOptions}
-            onChange={(value) => update({ region: value })}
-            icon={<MapPin aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />}
-            active={filters.region !== "all"}
-          />
-          <FilterMenu
-            label={t("filterVerification")}
-            value={filters.verification}
-            options={verificationOptions}
-            onChange={(value) => update({ verification: value })}
-            icon={<ShieldCheck aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />}
-            active={filters.verification !== "all"}
-          />
-          <FilterMenu
-            label={t("filterSort")}
-            value={filters.sort}
-            options={sortOptions}
-            onChange={(value) => update({ sort: value })}
-            icon={<ArrowDownUp aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />}
-            active={filters.sort !== "default"}
-            align="right"
-          />
-        </Reveal>
-
-        <Reveal
-          delay={300}
-          className="mx-auto mt-4 flex min-h-6 items-center justify-center gap-3 text-xs text-muted-foreground"
-        >
-          <p aria-live="polite" aria-atomic="true">
-            {countLabel}
-          </p>
-          {hasActiveFilters(filters) && (
-            <button
-              type="button"
-              onClick={() => setFilters(DEFAULT_FILTERS)}
-              className="rounded text-xs font-medium underline underline-offset-2 transition-colors hover:text-foreground"
-            >
-              {t("clearFilters")}
-            </button>
-          )}
-        </Reveal>
-
-        <Reveal
-          delay={320}
-          className="mx-auto mt-8 grid max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border text-left sm:grid-cols-5"
-        >
-          {[
-            { label: t("statOffers"), value: String(benefits.length) },
-            { label: t("statCategories"), value: String(categories.length) },
-            { label: t("statFree"), value: String(benefits.filter((b) => b.pricing === "free").length) },
-            { label: t("statTopPicks"), value: String(benefits.filter((b) => b.featured).length) },
-          ].map((stat) => (
-            <div key={stat.label} className="bg-card px-4 py-3">
-              <div className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
-                {stat.label}
-              </div>
-              <div className="mt-0.5 text-sm font-bold text-foreground">{stat.value}</div>
-            </div>
-          ))}
-          <a
-            href="#offers"
-            aria-label={t("statBrowse")}
-            className="col-span-2 flex items-center justify-center bg-card text-muted-foreground transition-colors hover:bg-accent hover:text-foreground sm:col-span-1"
-          >
-            <ArrowDown aria-hidden="true" className="h-4 w-4 animate-bounce" />
-          </a>
+          <div className="mt-2 flex flex-wrap items-center gap-1">
+            <FilterMenu
+              label={t("filterCategory")}
+              value={filters.category}
+              options={categoryOptions}
+              onChange={(value) => update({ category: value })}
+              active={filters.category !== "all"}
+            />
+            <FilterMenu
+              label={t("filterPricing")}
+              value={filters.pricing}
+              options={pricingOptions}
+              onChange={(value) => update({ pricing: value })}
+              active={filters.pricing !== "all"}
+            />
+            <FilterMenu
+              label={t("filterRegion")}
+              value={filters.region}
+              options={regionOptions}
+              onChange={(value) => update({ region: value })}
+              active={filters.region !== "all"}
+            />
+            <FilterMenu
+              label={t("filterVerification")}
+              value={filters.verification}
+              options={verificationOptions}
+              onChange={(value) => update({ verification: value })}
+              active={filters.verification !== "all"}
+            />
+          </div>
         </Reveal>
       </section>
 
-      <section id="offers" className="mx-auto max-w-5xl scroll-mt-6 px-6 py-8">
-        <OfferGrid offers={filtered} locale={locale} />
+      <section id="offers" className="mx-auto max-w-5xl scroll-mt-16 px-6 pb-8">
+        <Reveal className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-border pb-2 text-xs text-muted-foreground">
+          <p aria-live="polite" aria-atomic="true" className="tabular-nums">
+            {countLabel}
+          </p>
+          <div className="flex items-center gap-3">
+            {hasActiveFilters(filters) && (
+              <button
+                type="button"
+                onClick={() => setFilters(DEFAULT_FILTERS)}
+                className="rounded text-xs underline underline-offset-2 transition-colors hover:text-foreground"
+              >
+                {t("clearFilters")}
+              </button>
+            )}
+            <FilterMenu
+              label={t("filterSort")}
+              value={filters.sort}
+              options={sortOptions}
+              onChange={(value) => update({ sort: value })}
+              active={filters.sort !== "default"}
+              align="right"
+            />
+          </div>
+        </Reveal>
+
+        <div className="mt-4">
+          <OfferGrid offers={filtered} locale={locale} />
+        </div>
       </section>
 
       <section
         id="categories"
-        className="mx-auto max-w-5xl scroll-mt-6 border-t border-border px-6 py-12"
+        className="mx-auto max-w-5xl scroll-mt-16 border-t border-border px-6 py-10"
       >
         <Reveal>
-          <h2 className="text-xl font-bold tracking-tight">{t("browseCategoriesTitle")}</h2>
+          <h2 className="text-lg font-semibold tracking-tight">{t("browseCategoriesTitle")}</h2>
           <p className="mt-1 text-sm text-muted-foreground">{t("browseCategoriesSubtitle")}</p>
         </Reveal>
-        <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-4 grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
           {categories.map((category) => {
             const Icon = categoryIcon(category.icon);
             const label = locale === "de" ? category.labelDe : category.label;
@@ -295,13 +249,11 @@ export function HomePage({ location }: { location: AppLocation }) {
               <a
                 key={category.id}
                 href={routePath({ name: "category", category: category.id }, locale)}
-                className="group flex items-center justify-between gap-3 rounded-md border border-border bg-card px-3 py-2.5 text-sm transition-colors hover:bg-accent"
+                className="flex items-center gap-2.5 border-b border-border py-2.5 text-[13px] transition-colors hover:text-foreground"
               >
-                <span className="flex min-w-0 items-center gap-2">
-                  <Icon aria-hidden="true" className="h-4 w-4 shrink-0 text-muted-foreground" />
-                  <span className="truncate text-foreground">{label}</span>
-                </span>
-                <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">
+                <Icon aria-hidden="true" className="h-4 w-4 shrink-0 text-muted-foreground" />
+                <span className="min-w-0 flex-1 truncate text-foreground">{label}</span>
+                <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
                   {CATEGORY_COUNTS.get(category.id) ?? 0}
                 </span>
               </a>
@@ -310,35 +262,35 @@ export function HomePage({ location }: { location: AppLocation }) {
         </div>
       </section>
 
-      <section className="mx-auto max-w-5xl border-t border-border px-6 py-12">
+      <section className="mx-auto max-w-5xl border-t border-border px-6 py-10">
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h2 className="text-xl font-bold tracking-tight">{t("packsTitle")}</h2>
+              <h2 className="text-lg font-semibold tracking-tight">{t("packsTitle")}</h2>
               <p className="mt-1 max-w-xl text-sm text-muted-foreground">{t("packsSubtitle")}</p>
             </div>
             <a
               href={routePath({ name: "packs" }, locale)}
-              className="text-sm font-medium text-muted-foreground underline underline-offset-2 transition-colors hover:text-foreground"
+              className="text-[13px] text-muted-foreground underline underline-offset-2 transition-colors hover:text-foreground"
             >
               {t("packsAll")}
             </a>
           </div>
         </Reveal>
-        <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
           {packs.slice(0, 3).map((pack) => (
             <a
               key={pack.id}
               href={routePath({ name: "pack", id: pack.id }, locale)}
-              className="group rounded-lg border border-border bg-card p-4 transition-colors hover:bg-accent"
+              className="rounded-xl border border-border bg-card p-4 transition-colors hover:border-foreground/15 hover:bg-accent/40"
             >
-              <h3 className="text-sm font-semibold text-foreground">
+              <h3 className="text-[14px] font-medium text-foreground">
                 {locale === "de" ? pack.titleDe : pack.title}
               </h3>
-              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+              <p className="mt-1 line-clamp-2 text-[12px] leading-relaxed text-muted-foreground">
                 {locale === "de" ? pack.descriptionDe : pack.description}
               </p>
-              <p className="mt-3 text-[11px] font-medium text-muted-foreground">
+              <p className="mt-3 text-[11px] tabular-nums text-muted-foreground">
                 {t("packOfferCount", { count: pack.offerIds.length })}
               </p>
             </a>

@@ -132,17 +132,17 @@ export function FilterMenu<T extends string>({
         aria-expanded={open}
         aria-controls={`${baseId}-list`}
         onClick={toggle}
-        className={`inline-flex h-9 max-w-[12rem] items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium transition-colors ${
+        className={`inline-flex h-8 max-w-[12rem] items-center gap-1.5 rounded-md px-2 text-[12px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
           active
-            ? "border-primary/50 bg-primary text-primary-foreground"
-            : "border-input bg-secondary text-muted-foreground hover:text-foreground"
+            ? "bg-secondary text-foreground"
+            : "text-muted-foreground hover:bg-accent hover:text-foreground"
         }`}
       >
         {icon}
         <span className="truncate">{selected?.label}</span>
         <ChevronDown
           aria-hidden="true"
-          className={`h-3.5 w-3.5 shrink-0 transition-transform ${open ? "rotate-180" : ""}`}
+          className={`h-3.5 w-3.5 shrink-0 opacity-60 transition-transform ${open ? "rotate-180" : ""}`}
         />
       </button>
 
@@ -156,7 +156,7 @@ export function FilterMenu<T extends string>({
             aria-label={label}
             tabIndex={-1}
             aria-activedescendant={`${baseId}-option-${activeIndex}`}
-            className={`absolute top-full z-50 mt-2 max-h-72 w-60 overflow-y-auto rounded-md border border-border bg-card py-1 shadow-lg focus:outline-none ${
+            className={`absolute top-full z-50 mt-1 max-h-72 w-56 overflow-y-auto rounded-lg border border-border bg-card py-1 shadow-lg focus:outline-none ${
               align === "right" ? "right-0" : "left-0"
             }`}
           >
@@ -171,7 +171,7 @@ export function FilterMenu<T extends string>({
                   onMouseEnter={() => setActiveIndex(index)}
                   onMouseDown={(event) => event.preventDefault()}
                   onClick={() => choose(index)}
-                  className={`flex cursor-pointer items-center justify-between gap-2 px-3 py-1.5 text-left text-sm transition-colors ${
+                  className={`flex cursor-pointer items-center justify-between gap-2 px-2.5 py-1.5 text-left text-[13px] transition-colors ${
                     index === activeIndex
                       ? "bg-accent text-accent-foreground"
                       : "text-muted-foreground"
