@@ -3,7 +3,6 @@ import {
   Search,
   Code2,
   Apple,
-  ArrowRight,
   ArrowDown,
   LayoutGrid,
   PenTool,
@@ -34,7 +33,6 @@ import { benefitTranslations, type BenefitTranslation } from "@/i18n/benefits.de
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Reveal } from "@/components/Reveal";
-import { AppleLogo } from "@/components/AppleLogo";
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Code2,
@@ -63,8 +61,6 @@ const pricingLabels: Record<Pricing, string> = {
 };
 
 const pricingFilters: (Pricing | "all")[] = ["all", "free", "freemium", "paid"];
-
-/** Official Apple logo mark — shared component. */
 
 function faviconUrl(url: string) {
   try {
@@ -170,16 +166,6 @@ function App() {
 
       {/* Hero */}
       <section className="mx-auto max-w-5xl px-6 pt-16 pb-10 text-center">
-        <Reveal delay={0} variant="down" className="mb-5 flex items-center justify-center">
-          <a
-            href="/mac-apps"
-            className="group inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-xs text-muted-foreground transition-colors hover:border-ring/50 hover:text-foreground"
-          >
-            <AppleLogo className="h-3 w-3 fill-current" />
-            {t("macAppsTitle")}
-            <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
-          </a>
-        </Reveal>
         <Reveal delay={80}>
         <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
           {t("heroTitle1")}
@@ -383,30 +369,6 @@ function App() {
             <p className="mt-1 text-sm text-muted-foreground">{t("noResultsHint")}</p>
           </div>
         )}
-      </section>
-
-      {/* Mac apps hint section */}
-      <section className="mx-auto max-w-5xl px-6 pb-12">
-        <Reveal variant="scale">
-        <a
-          href="/mac-apps"
-          className="group flex flex-col gap-4 rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-ring/40 hover:shadow-md sm:flex-row sm:items-center sm:gap-6"
-        >
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-            <AppleLogo className="h-6 w-6 fill-current" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <h2 className="font-semibold text-foreground transition-colors group-hover:text-primary">
-              {t("macAppsTitle")}
-            </h2>
-            <p className="mt-1 text-sm text-muted-foreground">{t("macAppsSubtitle")}</p>
-          </div>
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
-            {t("macAppsCta")}
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-          </span>
-        </a>
-        </Reveal>
       </section>
 
       <SiteFooter />

@@ -1,5 +1,4 @@
 import { useLocale } from "@/i18n/locale";
-import { AppleLogo } from "@/components/AppleLogo";
 import { ArrowUp } from "lucide-react";
 
 export function SiteFooter() {
@@ -54,13 +53,6 @@ export function SiteFooter() {
                   className="h-3.5 w-3.5 rounded grayscale opacity-80 transition-all hover:grayscale-0 hover:opacity-100"
                 />
                 savault.de
-              </a>
-              <a
-                href="/mac-apps"
-                className="inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
-              >
-                <AppleLogo className="h-3 w-3 fill-current" />
-                {locale === "de" ? "Mac-Apps" : "Mac Apps"}
               </a>
             </nav>
 
