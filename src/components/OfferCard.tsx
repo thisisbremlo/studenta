@@ -212,7 +212,7 @@ export function OfferCard({ benefit, locale }: { benefit: Benefit; locale: Local
           description={t("reportFormIntro", { offer: localized.name })}
           sourcePath={`/report/${benefit.id}`}
           initialSubject={
-            locale === "de" ? `Angebot prüfen: ${localized.name}` : `Offer check: ${localized.name}`
+            locale === "de" ? `Angebot veraltet: ${localized.name}` : `Offer check: ${localized.name}`
           }
           initialMessage={
             locale === "de"
