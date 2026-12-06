@@ -98,7 +98,7 @@ export function ImprintContent() {
           {ADDRESS.email}
         </a>
       </P>
-      <P className="text-muted-foreground/70">{de ? "Stand: September 2026" : "Last updated: September 2026"}</P>
+      <P className="text-muted-foreground/70">{de ? "Stand: Dezember 2026" : "Last updated: December 2026"}</P>
     </div>
   );
 }
@@ -146,22 +146,11 @@ export function PrivacyContent() {
           : "Where data is transferred to the United States, the transfer is based on the EU Standard Contractual Clauses (Art. 46 GDPR) and additional safeguards implemented by Cloudflare, including a Transfer Impact Assessment."}
       </P>
 
-      <H>{de ? "Externe Favicons (DuckDuckGo Icon Service)" : "External Favicons (DuckDuckGo Icon Service)"}</H>
+      <H>{de ? "Anbieter-Logos" : "Provider Logos"}</H>
       <P>
         {de
-          ? "Zur Darstellung der Anbieter-Logos in den Angebotskarten lädt diese Website Favicons vom DuckDuckGo Icon Service (icons.duckduckgo.com). Beim Laden dieser Bilder wird deine IP-Adresse an DuckDuckGo übertragen. Wenn du dies nicht möchtest, kannst du das Laden externer Bilder in deinen Browsereinstellungen blockieren."
-          : "To display provider logos on the offer cards, this website loads favicons from the DuckDuckGo Icon Service (icons.duckduckgo.com). When these images load, your IP address is transmitted to DuckDuckGo. If you do not want this, you can block the loading of external images in your browser settings."}
-      </P>
-      <P>
-        {de
-          ? "Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer ansprechenden Darstellung der Angebote)."
-          : "Legal basis: Art. 6(1)(f) GDPR (legitimate interest in a visually appealing presentation of the offers)."}
-      </P>
-      <P>
-        {de ? "Anbieter: DuckDuckGo, 20 Pocket Rd, Paoli, PA 19301, USA." : "Provider: DuckDuckGo, 20 Pocket Rd, Paoli, PA 19301, USA."}{" "}
-        <a href="https://duckduckgo.com/privacy" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground">
-          duckduckgo.com/privacy
-        </a>
+          ? "Die Anbieter-Logos werden direkt von dieser Website ausgeliefert. Beim Laden der Angebotskarten wird keine Verbindung zu DuckDuckGo oder einem anderen Logo-Dienst hergestellt."
+          : "Provider logos are served directly from this website. Loading the offer cards does not connect to DuckDuckGo or any other logo service."}
       </P>
 
       <H>{de ? "Externe Links zu Anbieter-Websites" : "External Links to Provider Websites"}</H>
@@ -181,8 +170,8 @@ export function PrivacyContent() {
       <H>{de ? "Cookies und Local Storage" : "Cookies and Local Storage"}</H>
       <P>
         {de
-          ? "Diese Website verwendet keine Marketing- oder Tracking-Cookies. Es kommt ausschließlich sogenannter Local Storage zum Einsatz, um deine Sprachauswahl (Deutsch/Englisch) und dein Design-Thema (hell/dunkel) lokal auf deinem Gerät zu speichern. Dies ist technisch notwendig für die von dir angeforderte Funktionalität und erfordert keine Einwilligung."
-          : "This website does not use marketing or tracking cookies. Only local storage is used to save your language selection (German/English) and theme preference (light/dark) locally on your device. This is technically necessary for the functionality you request and requires no consent."}
+          ? "Diese Website verwendet keine Marketing- oder Tracking-Cookies. Local Storage wird ausschließlich genutzt, um dein Design-Thema (hell/dunkel) und deine gespeicherte Angebotsliste lokal auf deinem Gerät zu halten. Deine Sprache steckt in der URL (z. B. /de/...). Das ist technisch notwendig für die von dir angeforderte Funktionalität und erfordert keine Einwilligung."
+          : "This website does not use marketing or tracking cookies. Local storage is used only to keep your theme preference (light/dark) and your saved offer list on your device. Your language is part of the URL (e.g. /de/...). This is technically necessary for the functionality you request and requires no consent."}
       </P>
 
       <H>{de ? "Keine Analyse-Tools" : "No Analytics"}</H>
@@ -195,15 +184,15 @@ export function PrivacyContent() {
       <H>{de ? "Datenweitergabe" : "Data Sharing"}</H>
       <P>
         {de
-          ? "Personenbezogene Daten werden nicht verkauft. Eine Weitergabe erfolgt nur an die oben genannten technischen Dienstleister (Hosting, Favicon-Auslieferung), soweit für den Betrieb der Website notwendig."
-          : "Personal data is not sold. It is only shared with the technical service providers named above (hosting, favicon delivery) where necessary to operate the website."}
+          ? "Personenbezogene Daten werden nicht verkauft. Eine Weitergabe erfolgt nur an den oben genannten technischen Dienstleister (Hosting), soweit für den Betrieb der Website notwendig."
+          : "Personal data is not sold. It is only shared with the technical service provider named above (hosting) where necessary to operate the website."}
       </P>
 
       <H>{de ? "Speicherdauer" : "Storage Duration"}</H>
       <P>
         {de
-          ? "Technische Server- und Sicherheits-Logs werden von Cloudflare nur temporär gespeichert. Deine lokalen Einstellungen (Sprache, Thema) verbleiben in deinem Browser, bis du sie selbst löschst."
-          : "Technical server and security logs are stored by Cloudflare only temporarily. Your local settings (language, theme) remain in your browser until you clear them yourself."}
+          ? "Technische Server- und Sicherheits-Logs werden von Cloudflare nur temporär gespeichert. Deine lokalen Einstellungen (Thema, gespeicherte Angebote) verbleiben in deinem Browser, bis du sie selbst löschst."
+          : "Technical server and security logs are stored by Cloudflare only temporarily. Your local settings (theme, saved offers) remain in your browser until you clear them yourself."}
       </P>
 
       <H>{de ? "Deine Rechte" : "Your Rights"}</H>
@@ -236,7 +225,7 @@ export function PrivacyContent() {
           ? "Diese Website nutzt SSL/TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennst du am „https://“ in der Adresszeile deines Browsers."
           : "This website uses SSL/TLS encryption. You can recognize an encrypted connection by the “https://” in your browser's address bar."}
       </P>
-      <P className="text-muted-foreground/70">{de ? "Stand: September 2026" : "Last updated: September 2026"}</P>
+      <P className="text-muted-foreground/70">{de ? "Stand: Dezember 2026" : "Last updated: December 2026"}</P>
     </div>
   );
 }
