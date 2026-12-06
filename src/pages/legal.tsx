@@ -11,16 +11,18 @@ const ADDRESS = {
 };
 
 function AddressBlock({ label }: { label: string }) {
+  const { locale } = useLocale();
+  const de = locale === "de";
   return (
     <div className="mb-3 rounded-md border border-border bg-card p-4 text-sm">
       <p className="mb-1 font-medium text-foreground">{label}</p>
       <p className="text-muted-foreground">{ADDRESS.name}</p>
       <p className="text-muted-foreground">{ADDRESS.street}</p>
       <p className="text-muted-foreground">
-        {ADDRESS.city}, {ADDRESS.country}
+        {ADDRESS.city}, {de ? "Deutschland" : ADDRESS.country}
       </p>
       <p className="mt-2 text-muted-foreground">
-        Email:{" "}
+        {de ? "E-Mail:" : "Email:"}{" "}
         <a href={`mailto:${ADDRESS.email}`} className="underline underline-offset-2 hover:text-foreground">
           {ADDRESS.email}
         </a>
@@ -38,7 +40,8 @@ export function ImprintContent() {
       <AddressBlock label={de ? "Anbieter" : "Website operator"} />
       <H>{de ? "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV" : "Responsible for Content According to § 18 Abs. 2 MStV"}</H>
       <p className="mb-3 text-sm text-muted-foreground">
-        {ADDRESS.name}, {ADDRESS.street}, {ADDRESS.city}, {ADDRESS.country}
+        {ADDRESS.name}, {ADDRESS.street}, {ADDRESS.city},{" "}
+        {de ? "Deutschland" : ADDRESS.country}
       </p>
 
       <H>{de ? "Zweck der Website" : "Website Purpose"}</H>
