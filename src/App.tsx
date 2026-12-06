@@ -2,7 +2,6 @@ import { useState, useMemo } from "react";
 import {
   Search,
   Code2,
-  Apple,
   ArrowDown,
   LayoutGrid,
   PenTool,
@@ -19,7 +18,6 @@ import {
   Theater,
   Laptop,
   Lock,
-  ExternalLink,
   Sparkles,
   ArrowUpRight,
   Filter,
@@ -52,12 +50,6 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Dumbbell,
   Theater,
   Laptop,
-};
-
-const pricingLabels: Record<Pricing, string> = {
-  free: "Free",
-  freemium: "Freemium",
-  paid: "Paid",
 };
 
 const pricingFilters: (Pricing | "all")[] = ["all", "free", "freemium", "paid"];
