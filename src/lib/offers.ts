@@ -124,12 +124,3 @@ export function formatMonth(value: string, locale: Locale): string {
   if (!year || !month || month < 1 || month > 12) return value;
   return `${MONTHS[locale][month - 1]} ${year}`;
 }
-
-export function reportHref(benefit: Benefit, locale: Locale): string {
-  const subject = locale === "de" ? `Angebot prüfen: ${benefit.name}` : `Offer check: ${benefit.name}`;
-  const body =
-    locale === "de"
-      ? `Hallo,\n\nbei diesem Angebot stimmt etwas nicht:\n\n${benefit.name}\n${benefit.url}\n\nWas hat sich geändert?\n`
-      : `Hi,\n\nsomething is off with this offer:\n\n${benefit.name}\n${benefit.url}\n\nWhat changed?\n`;
-  return `mailto:hi@bremlo.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}

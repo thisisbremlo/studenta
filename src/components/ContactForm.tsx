@@ -20,7 +20,19 @@ function mailtoHref(subject: string, body: string) {
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-export function ContactForm({ sourcePath, id }: { sourcePath: string; id?: string }) {
+export function ContactForm({
+  sourcePath,
+  id,
+  initialSubject = "",
+  initialMessage = "",
+  embedded = false,
+}: {
+  sourcePath: string;
+  id?: string;
+  initialSubject?: string;
+  initialMessage?: string;
+  embedded?: boolean;
+}) {
   const { locale } = useLocale();
   const de = locale === "de";
   const formId = useId();
@@ -28,8 +40,8 @@ export function ContactForm({ sourcePath, id }: { sourcePath: string; id?: strin
   const [values, setValues] = useState({
     name: "",
     email: "",
-    subject: "",
-    message: "",
+    subject: initialSubject,
+    message: initialMessage,
     website: "",
   });
   const [status, setStatus] = useState<Status>("idle");
@@ -109,7 +121,12 @@ export function ContactForm({ sourcePath, id }: { sourcePath: string; id?: strin
   }
 
   return (
-    <div id={id} className="mt-4 scroll-mt-24 rounded-lg border border-border bg-card p-5">
+    <div
+      id={id}
+      className={
+        embedded ? "mt-1" : "mt-4 scroll-mt-24 rounded-lg border border-border bg-card p-5"
+      }
+    >
       {status === "sent" ? (
         <div role="status" className="flex items-start gap-3">
           <CheckCircle2 aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />

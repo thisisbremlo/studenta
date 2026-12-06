@@ -106,6 +106,10 @@ const strings = {
     cardDetails: "How to claim",
     cardLastChecked: "Checked: {date}",
     cardReport: "Report outdated info",
+    reportFormTitle: "Report outdated info",
+    reportFormIntro:
+      "Tell me what changed for {offer}. The offer name and link are already in the message, so just add what is wrong.",
+    dialogClose: "Close",
     cardBundleGithub: "GitHub Student Pack",
     claimStepOpen: "Open the provider page and choose the student option.",
     claimStepStudentEmail: "Sign up with your university email address.",
@@ -245,6 +249,10 @@ const strings = {
     cardDetails: "So bekommst du es",
     cardLastChecked: "Geprüft: {date}",
     cardReport: "Veraltete Angabe melden",
+    reportFormTitle: "Veraltete Angabe melden",
+    reportFormIntro:
+      "Sag mir, was sich bei {offer} geändert hat. Name und Link stehen bereits in der Nachricht — ergänze einfach, was nicht mehr stimmt.",
+    dialogClose: "Schließen",
     cardBundleGithub: "GitHub Student Pack",
     claimStepOpen: "Öffne die Anbieterseite und wähle die Studien-Option.",
     claimStepStudentEmail: "Registriere dich mit deiner Hochschul-E-Mail-Adresse.",

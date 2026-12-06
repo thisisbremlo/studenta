@@ -220,8 +220,8 @@ export function GroundingPage({ location }: { location: AppLocation }) {
         </a>
         .{" "}
         {de
-          ? "Jede Angebotskarte enthält außerdem einen Melde-Link; für Menschen gibt es zusätzlich ein"
-          : "Every offer card also has a report link, and humans can use the"}{" "}
+          ? "Jede Angebotskarte öffnet außerdem ein Meldeformular, das mit Name und Link des Angebots vorausgefüllt ist; zusätzlich gibt es ein"
+          : "Every offer card opens a report form prefilled with the offer name and link, and humans can use the"}{" "}
         <a
           href={`${routePath({ name: "legal", kind: "imprint" }, locale)}#contact`}
           className="underline underline-offset-2 transition-colors hover:text-foreground"

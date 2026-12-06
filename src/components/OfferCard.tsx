@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowUpRight, Bookmark, BookmarkCheck, Sparkles, Tag } from "lucide-react";
 import type { Benefit } from "@/data/benefits";
 import { offerMeta, type Verification } from "@/data/offerMeta";
@@ -10,8 +10,8 @@ import {
   formatMonth,
   initialsOf,
   localizedBenefit,
-  reportHref,
 } from "@/lib/offers";
+import { ContactDialog } from "@/components/ContactDialog";
 import { toggleChecklist, useChecklist } from "@/lib/checklist";
 import { useMounted } from "@/lib/useMounted";
 
@@ -38,6 +38,8 @@ const CLAIM_STEP: Record<Verification, StringKey> = {
 export function OfferCard({ benefit, locale }: { benefit: Benefit; locale: Locale }) {
   const { t } = useLocale();
   const [iconFailed, setIconFailed] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
+  const reportButtonRef = useRef<HTMLButtonElement>(null);
   const mounted = useMounted();
   const savedList = useChecklist();
   const saved = mounted && savedList.includes(benefit.id);
@@ -50,6 +52,11 @@ export function OfferCard({ benefit, locale }: { benefit: Benefit; locale: Local
   const bundle = meta?.bundle;
   const checked = meta?.verifiedAt;
   const verificationStep = CLAIM_STEP[methods[0] ?? "none"] ?? "claimStepUnknown";
+
+  const closeReport = () => {
+    setReportOpen(false);
+    reportButtonRef.current?.focus();
+  };
 
   return (
     <article className="group relative flex h-full flex-col rounded-lg border border-border bg-card p-5 transition-all duration-200 focus-within:border-foreground/20 hover:border-foreground/20 hover:bg-accent">
@@ -186,15 +193,34 @@ export function OfferCard({ benefit, locale }: { benefit: Benefit; locale: Local
           </ol>
           <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
             {checked && <span>{t("cardLastChecked", { date: formatMonth(checked, locale) })}</span>}
-            <a
-              href={reportHref(benefit, locale)}
+            <button
+              ref={reportButtonRef}
+              type="button"
+              onClick={() => setReportOpen(true)}
               className="underline underline-offset-2 transition-colors hover:text-foreground"
             >
               {t("cardReport")}
-            </a>
+            </button>
           </div>
         </details>
       </div>
+
+      {reportOpen && (
+        <ContactDialog
+          onClose={closeReport}
+          title={t("reportFormTitle")}
+          description={t("reportFormIntro", { offer: localized.name })}
+          sourcePath={`/report/${benefit.id}`}
+          initialSubject={
+            locale === "de" ? `Angebot prüfen: ${localized.name}` : `Offer check: ${localized.name}`
+          }
+          initialMessage={
+            locale === "de"
+              ? `Bei diesem Angebot stimmt etwas nicht:\n\n${localized.name}\n${benefit.url}\n\nWas hat sich geändert?\n`
+              : `Something is off with this offer:\n\n${localized.name}\n${benefit.url}\n\nWhat changed?\n`
+          }
+        />
+      )}
     </article>
   );
 }

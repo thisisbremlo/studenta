@@ -67,3 +67,5 @@ Connect the GitHub repository in Cloudflare and the site deploys on every push t
 
 The imprint and privacy pages render `ContactForm`. It posts `application/x-www-form-urlencoded` fields (`source`, `name`, `email`, `subject`, `message`, `locale`, `page`, `submitted_at`) to
 `https://grabby.savault.de/submit?source=https://studenta.bremlo.uk/<slug>` as a cross-origin `no-cors` request, so no response is read back. Spam protection runs locally: a hidden `website` field, a 2.5 s minimum time between render and submit, and a 30 s per-browser rate limit. Every form also links `hi@bremlo.uk` with the typed message prefilled as a fallback.
+
+Offer cards open the same form in a `<dialog>` (mounted only while open) through `src/components/ContactDialog.tsx`, prefilled with the offer name and provider URL and posted with `source` set to `/report/<offer-id>`.
