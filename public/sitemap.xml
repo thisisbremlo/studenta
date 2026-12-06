@@ -19,6 +19,24 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://studenta.bremlo.uk/"/>
   </url>
   <url>
+    <loc>https://studenta.bremlo.uk/grounding</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studenta.bremlo.uk/grounding"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://studenta.bremlo.uk/de/grounding"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studenta.bremlo.uk/grounding"/>
+  </url>
+  <url>
+    <loc>https://studenta.bremlo.uk/de/grounding</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studenta.bremlo.uk/grounding"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://studenta.bremlo.uk/de/grounding"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studenta.bremlo.uk/grounding"/>
+  </url>
+  <url>
     <loc>https://studenta.bremlo.uk/packs/engineering</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>

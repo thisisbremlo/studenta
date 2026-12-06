@@ -53,6 +53,12 @@ export function SiteFooter() {
               >
                 {t("footerChecklist")}
               </a>
+              <a
+                href={routePath({ name: "grounding" }, locale)}
+                className="text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {t("footerAi")}
+              </a>
             </nav>
 
             <nav aria-label={t("footerNavProjects")} className="flex flex-col gap-2 text-sm">
@@ -110,6 +116,12 @@ export function SiteFooter() {
                 className="text-muted-foreground transition-colors hover:text-foreground"
               >
                 {locale === "de" ? "Datenschutz" : "Privacy Policy"}
+              </a>
+              <a
+                href={`${routePath({ name: "legal", kind: "imprint" }, locale)}#contact`}
+                className="text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {t("footerContact")}
               </a>
             </nav>
           </div>

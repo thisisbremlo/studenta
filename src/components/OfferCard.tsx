@@ -1,22 +1,19 @@
 import { useState } from "react";
 import { ArrowUpRight, Bookmark, BookmarkCheck, Sparkles, Tag } from "lucide-react";
 import type { Benefit } from "@/data/benefits";
-import type { Verification } from "@/data/offerMeta";
+import { offerMeta, type Verification } from "@/data/offerMeta";
 import type { Locale } from "@/lib/router";
 import { useLocale, type StringKey } from "@/i18n/locale";
 import {
-  bundleOf,
   categoryLabel,
   faviconFor,
   formatMonth,
   initialsOf,
   localizedBenefit,
-  metaFor,
-  regionsOf,
   reportHref,
-  verificationOf,
 } from "@/lib/offers";
 import { toggleChecklist, useChecklist } from "@/lib/checklist";
+import { useMounted } from "@/lib/useMounted";
 
 const VERIFICATION_LABEL: Record<Verification, StringKey> = {
   "student-email": "verificationStudentEmail",
@@ -38,24 +35,19 @@ const CLAIM_STEP: Record<Verification, StringKey> = {
   none: "claimStepNone",
 };
 
-const REGION_BADGE: Record<string, string | null> = {
-  DE: "DE",
-  EU: "EU",
-  US: "US",
-  global: null,
-};
-
 export function OfferCard({ benefit, locale }: { benefit: Benefit; locale: Locale }) {
   const { t } = useLocale();
   const [iconFailed, setIconFailed] = useState(false);
-  const saved = useChecklist().includes(benefit.id);
+  const mounted = useMounted();
+  const savedList = useChecklist();
+  const saved = mounted && savedList.includes(benefit.id);
 
   const localized = localizedBenefit(benefit, locale);
-  const meta = metaFor(benefit.id);
+  const meta = offerMeta[benefit.id];
   const favicon = faviconFor(benefit.url);
-  const regions = regionsOf(benefit.id).filter((region) => REGION_BADGE[region]);
-  const methods = verificationOf(benefit.id);
-  const bundle = bundleOf(benefit.id);
+  const regions = (meta?.regions ?? []).filter((region) => region !== "global");
+  const methods = meta?.verification ?? [];
+  const bundle = meta?.bundle;
   const checked = meta?.verifiedAt;
   const verificationStep = CLAIM_STEP[methods[0] ?? "none"] ?? "claimStepUnknown";
 
@@ -92,17 +84,18 @@ export function OfferCard({ benefit, locale }: { benefit: Benefit; locale: Local
             aria-pressed={saved}
             aria-label={saved ? t("checklistSaved") : t("checklistSave")}
             title={saved ? t("checklistSaved") : t("checklistSave")}
-            className={`relative z-20 -mr-1 inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors ${
+            className={`relative z-20 inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md border px-2 text-[11px] font-medium transition-all active:scale-95 ${
               saved
-                ? "text-emerald-600 hover:bg-emerald-500/10 dark:text-emerald-400"
-                : "text-muted-foreground/60 hover:bg-background/60 hover:text-foreground"
+                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/15 dark:text-emerald-400"
+                : "border-border bg-background/60 text-muted-foreground hover:border-foreground/20 hover:text-foreground"
             }`}
           >
             {saved ? (
-              <BookmarkCheck aria-hidden="true" className="h-4 w-4" />
+              <BookmarkCheck aria-hidden="true" className="h-3.5 w-3.5" />
             ) : (
-              <Bookmark aria-hidden="true" className="h-4 w-4" />
+              <Bookmark aria-hidden="true" className="h-3.5 w-3.5" />
             )}
+            <span>{saved ? t("checklistSaved") : t("checklistSaveShort")}</span>
           </button>
         </div>
       </div>
@@ -143,7 +136,7 @@ export function OfferCard({ benefit, locale }: { benefit: Benefit; locale: Local
               title={t(`region${region}` as StringKey)}
               className="rounded border border-border bg-muted/50 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground"
             >
-              {REGION_BADGE[region]}
+              {region}
             </span>
           ))}
           {methods.slice(0, 2).map((method) => (

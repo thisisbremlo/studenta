@@ -29,10 +29,7 @@ export function CategoryPage({
   const tips = locale === "de" ? copy.tipsDe : copy.tips;
   const Icon = categoryIcon(category?.icon ?? "LayoutGrid");
 
-  usePageMeta(location, {
-    title: `${title} — studenta.bremlo.uk`,
-    description,
-  });
+  usePageMeta(location);
 
   return (
     <div className="mx-auto max-w-5xl px-6 py-10">

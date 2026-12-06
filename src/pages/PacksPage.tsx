@@ -2,6 +2,7 @@ import { ArrowLeft, Check, Plus } from "lucide-react";
 import { benefits, type Benefit } from "@/data/benefits";
 import { packs } from "@/data/editorial";
 import { addToChecklist, useChecklist } from "@/lib/checklist";
+import { useMounted } from "@/lib/useMounted";
 import { routePath, type AppLocation } from "@/lib/router";
 import { usePageMeta } from "@/lib/seo";
 import { useLocale } from "@/i18n/locale";
@@ -11,10 +12,7 @@ import { OfferGrid } from "@/components/OfferGrid";
 export function PacksPage({ location }: { location: AppLocation }) {
   const { locale, t } = useLocale();
 
-  usePageMeta(location, {
-    title: `${t("packsTitle")} — studenta.bremlo.uk`,
-    description: t("packsSubtitle"),
-  });
+  usePageMeta(location);
 
   return (
     <div className="mx-auto max-w-5xl px-6 py-10">
@@ -54,7 +52,9 @@ export function PacksPage({ location }: { location: AppLocation }) {
 
 export function PackPage({ location, packId }: { location: AppLocation; packId: string }) {
   const { locale, t } = useLocale();
-  const saved = useChecklist();
+  const mounted = useMounted();
+  const liveSaved = useChecklist();
+  const saved = mounted ? liveSaved : [];
   const pack = packs.find((entry) => entry.id === packId);
 
   const offers: Benefit[] = pack
@@ -70,10 +70,7 @@ export function PackPage({ location, packId }: { location: AppLocation; packId: 
       : pack.description
     : t("packsSubtitle");
 
-  usePageMeta(location, {
-    title: `${title} — studenta.bremlo.uk`,
-    description,
-  });
+  usePageMeta(location);
 
   if (!pack) {
     return <PacksPage location={location} />;
@@ -107,7 +104,11 @@ export function PackPage({ location, packId }: { location: AppLocation; packId: 
             type="button"
             onClick={() => addToChecklist(pending)}
             disabled={pending.length === 0}
-            className="inline-flex items-center gap-1.5 rounded-md border border-border bg-secondary px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-accent disabled:cursor-default disabled:opacity-60"
+            className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors disabled:cursor-default disabled:opacity-60 ${
+              pending.length === 0
+                ? "border border-border bg-secondary text-foreground"
+                : "bg-primary text-primary-foreground hover:bg-primary/90"
+            }`}
           >
             {pending.length === 0 ? (
               <Check aria-hidden="true" className="h-3.5 w-3.5" />

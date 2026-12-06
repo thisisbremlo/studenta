@@ -1,3 +1,4 @@
+# AI crawlers are welcome. Machine-readable summary: https://studenta.bremlo.uk/llms.txt
 User-agent: *
 Allow: /
 

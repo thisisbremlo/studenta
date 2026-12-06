@@ -77,7 +77,7 @@ export function Reveal({
 
   return (
     // @ts-expect-error -- dynamic tag with a polymorphic ref
-    <Tag ref={ref} className={className} style={style}>
+    <Tag ref={ref} className={className} style={style} data-reveal="">
       {children}
     </Tag>
   );

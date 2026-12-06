@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, type ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 import { navigate, routePath, useLocation, type Locale } from "@/lib/router";
 
 export type { Locale } from "@/lib/router";
@@ -68,8 +68,29 @@ const strings = {
     categoryOtherTitle: "Other categories",
     checklistTitle: "My list",
     checklistSubtitle: "Saved offers with their stated yearly value — stored only on this device.",
+    checklistEyebrow: "Saved for later",
+    checklistLocalOnly: "On this device only",
+    checklistShare: "Share list",
+    checklistShareText: "My saved student benefits on studenta.bremlo.uk",
+    checklistSearchPlaceholder: "Search your list...",
+    checklistStatSaved: "Offers",
+    checklistStatCategories: "Categories",
+    checklistStatFree: "Free",
+    checklistSortRecent: "Recently saved",
+    checklistSortValue: "Highest value",
+    checklistOpen: "View offer",
+    checklistRemove: "Remove from list",
+    checklistImported: "{count} offers imported from a shared list.",
+    checklistImportedOne: "1 offer imported from a shared list.",
+    checklistDismiss: "Dismiss",
+    checklistShowing: "Showing {shown} of {total} offers",
+    checklistEmptyStart: "Start with a pack",
+    checklistHowItWorks: "How saving works",
+    checklistStep1: "Save offers you want to compare.",
+    checklistStep2: "Review value and verification in one place.",
+    checklistStep3: "Claim the offer on the provider's site.",
     checklistEmpty: "Nothing saved yet",
-    checklistEmptyHint: "Use the bookmark on any offer card to add it here.",
+    checklistEmptyHint: "Use Save on any offer card to add it here.",
     checklistClear: "Clear list",
     checklistCopy: "Copy link",
     checklistCopied: "Link copied",
@@ -79,6 +100,7 @@ const strings = {
       "Sum of the amounts the providers state, in their own currency. Monthly figures are annualised; amounts are not converted and not guaranteed.",
     checklistSave: "Add to my list",
     checklistSaved: "Saved",
+    checklistSaveShort: "Save",
     checklistBrowse: "Browse offers",
     checklistPacks: "View study packs",
     cardDetails: "How to claim",
@@ -98,14 +120,23 @@ const strings = {
     footerNavBrowse: "Browse",
     footerNavProjects: "Projects",
     footerNavLegal: "Legal",
+    footerContact: "Contact",
     footerAllOffers: "All offers",
     footerPacks: "Study packs",
     footerChecklist: "My list",
     footerCategories: "Categories",
+    footerAi: "For AI agents",
     footerNote: "Offers subject to change. Verify on the provider's website.",
     footerTagline:
       "Free and discounted student benefits — searchable and filterable, in English and German.",
     footerCopyright: "© {year} Benjamin Michael Bremer. All rights reserved.",
+    toastSaved: "Saved to My list",
+    toastSavedMany: "{count} offers added to My list",
+    toastRemoved: "Removed from My list",
+    toastCleared: "List cleared",
+    toastUndo: "Undo",
+    toastViewList: "View list",
+    toastDismiss: "Dismiss",
     toggleTheme: "Toggle theme",
     languageLabel: "Language",
     seoHomeTitle: "studenta.bremlo.uk — Free & Discounted Student Benefits",
@@ -176,8 +207,29 @@ const strings = {
     categoryOtherTitle: "Weitere Kategorien",
     checklistTitle: "Meine Liste",
     checklistSubtitle: "Gespeicherte Angebote mit angegebenem Jahreswert — nur auf diesem Gerät.",
+    checklistEyebrow: "Für später gespeichert",
+    checklistLocalOnly: "Nur auf diesem Gerät",
+    checklistShare: "Liste teilen",
+    checklistShareText: "Meine gespeicherten Studenten-Vorteile auf studenta.bremlo.uk",
+    checklistSearchPlaceholder: "Liste durchsuchen...",
+    checklistStatSaved: "Angebote",
+    checklistStatCategories: "Kategorien",
+    checklistStatFree: "Kostenlos",
+    checklistSortRecent: "Zuletzt gespeichert",
+    checklistSortValue: "Höchster Wert",
+    checklistOpen: "Angebot ansehen",
+    checklistRemove: "Aus der Liste entfernen",
+    checklistImported: "{count} Angebote aus einer geteilten Liste übernommen.",
+    checklistImportedOne: "1 Angebot aus einer geteilten Liste übernommen.",
+    checklistDismiss: "Schließen",
+    checklistShowing: "{shown} von {total} Angeboten",
+    checklistEmptyStart: "Mit einem Paket starten",
+    checklistHowItWorks: "So funktioniert das Speichern",
+    checklistStep1: "Speichere Angebote, die du vergleichen willst.",
+    checklistStep2: "Prüfe Wert und Nachweis an einem Ort.",
+    checklistStep3: "Löse das Angebot auf der Anbieterseite ein.",
     checklistEmpty: "Noch nichts gespeichert",
-    checklistEmptyHint: "Nutze das Lesezeichen auf einer Angebotskarte, um sie hier abzulegen.",
+    checklistEmptyHint: "Nutze „Merken“ auf einer Angebotskarte, um sie hier abzulegen.",
     checklistClear: "Liste leeren",
     checklistCopy: "Link kopieren",
     checklistCopied: "Link kopiert",
@@ -187,6 +239,7 @@ const strings = {
       "Summe der von den Anbietern genannten Beträge in ihrer jeweiligen Währung. Monatsbeträge sind auf das Jahr hochgerechnet; nicht umgerechnet und nicht garantiert.",
     checklistSave: "Zu meiner Liste",
     checklistSaved: "Gespeichert",
+    checklistSaveShort: "Merken",
     checklistBrowse: "Angebote durchsuchen",
     checklistPacks: "Studien-Pakete ansehen",
     cardDetails: "So bekommst du es",
@@ -206,14 +259,23 @@ const strings = {
     footerNavBrowse: "Entdecken",
     footerNavProjects: "Projekte",
     footerNavLegal: "Rechtliches",
+    footerContact: "Kontakt",
     footerAllOffers: "Alle Angebote",
     footerPacks: "Studien-Pakete",
     footerChecklist: "Meine Liste",
     footerCategories: "Kategorien",
+    footerAi: "Für KI-Agenten",
     footerNote: "Angebote können sich ändern. Bitte auf der Anbieter-Website prüfen.",
     footerTagline:
       "Gratis- und Rabattangebote für Studierende — durchsuchbar und filterbar, auf Deutsch und Englisch.",
     footerCopyright: "© {year} Benjamin Michael Bremer. Alle Rechte vorbehalten.",
+    toastSaved: "Zu „Meine Liste“ hinzugefügt",
+    toastSavedMany: "{count} Angebote zu „Meine Liste“ hinzugefügt",
+    toastRemoved: "Aus „Meine Liste“ entfernt",
+    toastCleared: "Liste geleert",
+    toastUndo: "Rückgängig",
+    toastViewList: "Liste ansehen",
+    toastDismiss: "Schließen",
     toggleTheme: "Design wechseln",
     languageLabel: "Sprache",
     seoHomeTitle: "studenta.bremlo.uk — Gratis & vergünstigte Studenten-Vorteile",
@@ -223,6 +285,20 @@ const strings = {
 } as const;
 
 export type StringKey = keyof (typeof strings)["en"];
+
+export function translate(
+  locale: Locale,
+  key: StringKey,
+  vars?: Record<string, string | number>,
+): string {
+  let text: string = strings[locale][key] ?? strings.en[key];
+  if (vars) {
+    for (const [name, value] of Object.entries(vars)) {
+      text = text.split(`{${name}}`).join(String(value));
+    }
+  }
+  return text;
+}
 
 interface LocaleContextValue {
   locale: Locale;
@@ -235,25 +311,14 @@ const LocaleContext = createContext<LocaleContextValue | null>(null);
 export function LocaleProvider({ locale, children }: { locale: Locale; children: ReactNode }) {
   const location = useLocation();
 
-  useEffect(() => {
-    document.documentElement.lang = locale;
-  }, [locale]);
-
   const setLocale = (next: Locale) => {
     if (next === locale) return;
     const target = routePath(location.route, next);
     navigate(`${target}${location.search}`);
   };
 
-  const t = (key: StringKey, vars?: Record<string, string | number>) => {
-    let text: string = strings[locale][key] ?? strings.en[key];
-    if (vars) {
-      for (const [name, value] of Object.entries(vars)) {
-        text = text.split(`{${name}}`).join(String(value));
-      }
-    }
-    return text;
-  };
+  const t = (key: StringKey, vars?: Record<string, string | number>) =>
+    translate(locale, key, vars);
 
   return (
     <LocaleContext.Provider value={{ locale, setLocale, t }}>{children}</LocaleContext.Provider>

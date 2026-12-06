@@ -346,8 +346,8 @@ export const packs: Pack[] = [
       "IDEs, CAD licences, cloud credits and CI minutes for building and shipping coursework projects. Start with the licence bundles, then add hosting and testing.",
     descriptionDe:
       "IDEs, CAD-Lizenzen, Cloud-Guthaben und CI-Minuten für Studien- und Bauprojekte. Starte mit den Lizenzpaketen und ergänze dann Hosting und Testing.",
-    audience: "For computer science, electrical and mechanical engineering students.",
-    audienceDe: "Für Studierende der Informatik, Elektrotechnik und des Maschinenbaus.",
+    audience: "Computer science, electrical and mechanical engineering students.",
+    audienceDe: "Studierende der Informatik, Elektrotechnik und des Maschinenbaus.",
     offerIds: [
       "github",
       "jetbrains",
@@ -371,8 +371,8 @@ export const packs: Pack[] = [
       "Flashcards, reference management, anatomy-ready 3D tools and literature access for exam phases and the first papers. Pair spaced repetition with a citation manager early.",
     descriptionDe:
       "Karteikarten, Literaturverwaltung, 3D-Tools und Literaturzugang für Prüfungsphasen und die ersten Arbeiten. Kombiniere Spaced Repetition früh mit einer Literaturverwaltung.",
-    audience: "For medicine, dentistry, pharmacy and health science students.",
-    audienceDe: "Für Studierende der Medizin, Zahnmedizin, Pharmazie und Gesundheitswissenschaften.",
+    audience: "Medicine, dentistry, pharmacy and health science students.",
+    audienceDe: "Studierende der Medizin, Zahnmedizin, Pharmazie und Gesundheitswissenschaften.",
     offerIds: [
       "studysmarter",
       "anki",
@@ -398,8 +398,8 @@ export const packs: Pack[] = [
       "Literature databases, citation tools, writing aids and case-prep apps for long reading semesters. Check whether your institute already licenses a database before paying.",
     descriptionDe:
       "Literaturdatenbanken, Zitierwerkzeuge, Schreibhilfen und Lern-Apps für lange Lesesemester. Prüfe vor dem Kauf, ob dein Institut eine Datenbank bereits lizenziert.",
-    audience: "For law students preparing for exams and seminar papers.",
-    audienceDe: "Für Jura-Studierende in der Prüfungsvorbereitung und bei Seminararbeiten.",
+    audience: "Law students preparing for exams and seminar papers.",
+    audienceDe: "Jura-Studierende in der Prüfungsvorbereitung und bei Seminararbeiten.",
     offerIds: [
       "jstor",
       "zotero",
@@ -423,8 +423,8 @@ export const packs: Pack[] = [
       "Spreadsheets, whiteboards, project tools and news access for group work, case studies and pitch decks. Set up shared workspaces before the first group project starts.",
     descriptionDe:
       "Tabellen, Whiteboards, Projekt-Tools und Nachrichtenzugang für Gruppenarbeit, Fallstudien und Pitches. Richte gemeinsame Workspaces ein, bevor das erste Gruppenprojekt startet.",
-    audience: "For business, economics and management students.",
-    audienceDe: "Für Studierende der BWL, VWL und des Managements.",
+    audience: "Business, economics and management students.",
+    audienceDe: "Studierende der BWL, VWL und des Managements.",
     offerIds: [
       "microsoft365",
       "notion",
@@ -448,8 +448,8 @@ export const packs: Pack[] = [
       "Creative suites, prototyping, 3D and icon libraries for coursework and portfolio pieces. Confirm the licence allows client work before you take on paid projects.",
     descriptionDe:
       "Kreativ-Suiten, Prototyping, 3D und Icon-Bibliotheken für Studienarbeiten und Portfolio. Prüfe, ob die Lizenz Kundenarbeit erlaubt, bevor du bezahlte Projekte annimmst.",
-    audience: "For design, media, architecture and game development students.",
-    audienceDe: "Für Studierende von Design, Medien, Architektur und Game Development.",
+    audience: "Design, media, architecture and game development students.",
+    audienceDe: "Studierende von Design, Medien, Architektur und Game Development.",
     offerIds: [
       "figma",
       "adobe",
@@ -474,8 +474,8 @@ export const packs: Pack[] = [
       "Bank account, health insurance, rail card and the everyday discounts that make the first semester cheaper. Work through the bureaucratic items first, then the fun ones.",
     descriptionDe:
       "Konto, Krankenversicherung, BahnCard und die Alltagsrabatte, die das erste Semester günstiger machen. Erledige zuerst die bürokratischen Punkte, dann die schönen.",
-    audience: "For international and first-semester students starting in Germany.",
-    audienceDe: "Für internationale und neue Studierende, die in Deutschland starten.",
+    audience: "International and first-semester students starting in Germany.",
+    audienceDe: "Internationale und neue Studierende, die in Deutschland starten.",
     offerIds: [
       "dkb",
       "ing",

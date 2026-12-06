@@ -37,9 +37,10 @@ export const VERIFICATION_VALUES: readonly VerificationFilter[] = [
   "none",
 ];
 export const PRICING_VALUES: readonly (Pricing | "all")[] = ["all", "free", "freemium", "paid"];
+export const SORT_VALUES: readonly SortKey[] = ["default", "savings", "name"];
 
+const CATEGORY_BY_ID = new Map(categories.map((category) => [category.id, category]));
 const CATEGORY_VALUES: readonly (Category | "all")[] = ["all", ...categories.map((c) => c.id)];
-const SORT_VALUES: readonly SortKey[] = ["default", "savings", "name"];
 
 function pick<T extends string>(value: string | null, allowed: readonly T[], fallback: T): T {
   return value && (allowed as readonly string[]).includes(value) ? (value as T) : fallback;
@@ -105,7 +106,7 @@ export function applyFilters(list: Benefit[], filters: FilterState, locale: Loca
     if (!query) return true;
 
     const localized = localizedBenefit(benefit, locale);
-    const category = categories.find((c) => c.id === benefit.category);
+    const category = CATEGORY_BY_ID.get(benefit.category);
     const haystack = [
       localized.name,
       localized.description,

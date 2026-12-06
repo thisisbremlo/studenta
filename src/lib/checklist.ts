@@ -4,11 +4,10 @@ const STORAGE_KEY = "studenta:checklist";
 
 function read(): string[] {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    return parsed.filter((id): id is string => typeof id === "string");
+    const parsed: unknown = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "[]");
+    return Array.isArray(parsed)
+      ? parsed.filter((id): id is string => typeof id === "string")
+      : [];
   } catch {
     return [];
   }
@@ -30,55 +29,122 @@ function persist() {
   emit();
 }
 
+// One listener for the whole page, not one per subscribed component.
+if (typeof window !== "undefined") {
+  window.addEventListener("storage", (event) => {
+    if (event.key !== STORAGE_KEY) return;
+    ids = read();
+    emit();
+  });
+}
+
 function subscribe(listener: () => void) {
   listeners.add(listener);
-  const onStorage = (event: StorageEvent) => {
-    if (event.key === STORAGE_KEY) {
-      ids = read();
-      listener();
-    }
-  };
-  window.addEventListener("storage", onStorage);
-  return () => {
-    listeners.delete(listener);
-    window.removeEventListener("storage", onStorage);
-  };
+  return () => listeners.delete(listener);
 }
 
-export function getChecklist(): string[] {
-  return ids;
-}
+const getSnapshot = () => ids;
 
 export function useChecklist(): string[] {
-  return useSyncExternalStore(subscribe, getChecklist, getChecklist);
+  return useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
+}
+
+type FeedbackKind = "saved" | "removed" | "cleared";
+
+export interface ChecklistFeedback {
+  kind: FeedbackKind;
+  ids: string[];
+  /** Original position for a single removed offer, so undo puts it back. */
+  index?: number;
+}
+
+let feedback: ChecklistFeedback | null = null;
+const feedbackListeners = new Set<() => void>();
+
+function emitFeedback() {
+  for (const listener of feedbackListeners) listener();
+}
+
+function setFeedback(next: ChecklistFeedback) {
+  feedback = next;
+  emitFeedback();
+}
+
+function subscribeFeedback(listener: () => void) {
+  feedbackListeners.add(listener);
+  return () => feedbackListeners.delete(listener);
+}
+
+const getFeedbackSnapshot = () => feedback;
+
+/** Last save/remove/clear action, used by the global undo toast. */
+export function useChecklistFeedback(): ChecklistFeedback | null {
+  return useSyncExternalStore(subscribeFeedback, getFeedbackSnapshot, getFeedbackSnapshot);
+}
+
+export function dismissChecklistFeedback() {
+  if (!feedback) return;
+  feedback = null;
+  emitFeedback();
+}
+
+/** Restore the previous state of the last action without emitting a new toast. */
+export function undoChecklistFeedback() {
+  const current = feedback;
+  if (!current) return;
+
+  if (current.kind === "saved") {
+    const removed = new Set(current.ids);
+    ids = ids.filter((id) => !removed.has(id));
+    persist();
+  } else if (current.kind === "removed" && typeof current.index === "number") {
+    const restored = current.ids.filter((id) => !ids.includes(id));
+    if (restored.length > 0) {
+      const next = [...ids];
+      next.splice(Math.min(current.index, next.length), 0, ...restored);
+      ids = next;
+      persist();
+    }
+  } else {
+    const restored = current.ids.filter((id) => !ids.includes(id));
+    if (restored.length > 0) {
+      // Put a cleared list back in front, preserving its original order.
+      ids = [...restored, ...ids];
+      persist();
+    }
+  }
+
+  feedback = null;
+  emitFeedback();
 }
 
 export function toggleChecklist(id: string) {
-  ids = ids.includes(id) ? ids.filter((entry) => entry !== id) : [...ids, id];
+  const wasSaved = ids.includes(id);
+  const index = wasSaved ? ids.indexOf(id) : undefined;
+  ids = wasSaved ? ids.filter((entry) => entry !== id) : [...ids, id];
   persist();
+  setFeedback({ kind: wasSaved ? "removed" : "saved", ids: [id], index });
 }
 
-export function addToChecklist(newIds: string[]) {
-  if (newIds.length === 0) return;
-  const next = new Set(ids);
-  for (const id of newIds) next.add(id);
-  ids = Array.from(next);
-  persist();
+interface AddOptions {
+  /** Suppress the toast, e.g. while importing a shared list. */
+  silent?: boolean;
 }
 
-export function removeFromChecklist(id: string) {
-  if (!ids.includes(id)) return;
-  ids = ids.filter((entry) => entry !== id);
+export function addToChecklist(newIds: string[], options: AddOptions = {}) {
+  const added = Array.from(new Set(newIds)).filter((id) => !ids.includes(id));
+  if (added.length === 0) return;
+
+  ids = [...ids, ...added];
   persist();
+  if (!options.silent) setFeedback({ kind: "saved", ids: added });
 }
 
 export function clearChecklist() {
   if (ids.length === 0) return;
+
+  const cleared = [...ids];
   ids = [];
   persist();
-}
-
-export function setChecklist(next: string[]) {
-  ids = Array.from(new Set(next));
-  persist();
+  setFeedback({ kind: "cleared", ids: cleared });
 }

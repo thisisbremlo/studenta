@@ -13,6 +13,10 @@ import { benefits, categories, type Category, type Pricing } from "@/data/benefi
 import { packs } from "@/data/editorial";
 import {
   DEFAULT_FILTERS,
+  PRICING_VALUES,
+  REGION_VALUES,
+  SORT_VALUES,
+  VERIFICATION_VALUES,
   applyFilters,
   filtersFromSearch,
   filtersToSearch,
@@ -22,7 +26,7 @@ import {
   type SortKey,
   type VerificationFilter,
 } from "@/lib/filters";
-import { replaceUrl, routePath, withSearch, type AppLocation } from "@/lib/router";
+import { replaceUrl, routePath, type AppLocation } from "@/lib/router";
 import { usePageMeta } from "@/lib/seo";
 import { useLocale, type StringKey } from "@/i18n/locale";
 import { categoryIcon } from "@/lib/icons";
@@ -74,7 +78,7 @@ export function HomePage({ location }: { location: AppLocation }) {
   const [filters, setFilters] = useState<FilterState>(() => filtersFromSearch(location.search));
   const lastSearch = useRef(location.search);
 
-  usePageMeta(location, { title: t("seoHomeTitle"), description: t("seoHomeDescription") });
+  usePageMeta(location);
 
   // Adopt external URL changes (back/forward, pasted links) without looping.
   useEffect(() => {
@@ -87,7 +91,8 @@ export function HomePage({ location }: { location: AppLocation }) {
   // Mirror the filters into the address bar so the view is shareable.
   useEffect(() => {
     const search = filtersToSearch(filters);
-    const href = withSearch(routePath({ name: "home" }, locale), search);
+    const base = routePath({ name: "home" }, locale);
+    const href = search ? `${base}${search}` : base;
     const timer = window.setTimeout(() => {
       lastSearch.current = search;
       replaceUrl(href);
@@ -111,21 +116,25 @@ export function HomePage({ location }: { location: AppLocation }) {
     }),
   ];
 
-  const pricingOptions: FilterOption<Pricing | "all">[] = (
-    ["all", "free", "freemium", "paid"] as const
-  ).map((value) => ({ value, label: t(PRICING_LABELS[value]) }));
+  const pricingOptions: FilterOption<Pricing | "all">[] = PRICING_VALUES.map((value) => ({
+    value,
+    label: t(PRICING_LABELS[value]),
+  }));
 
-  const regionOptions: FilterOption<RegionFilter>[] = (
-    ["all", "DE", "EU", "US", "global"] as const
-  ).map((value) => ({ value, label: t(REGION_LABELS[value]) }));
+  const regionOptions: FilterOption<RegionFilter>[] = REGION_VALUES.map((value) => ({
+    value,
+    label: t(REGION_LABELS[value]),
+  }));
 
-  const verificationOptions: FilterOption<VerificationFilter>[] = (
-    ["all", "student-email", "sheerid", "unidays", "isic", "student-id", "institution", "none"] as const
-  ).map((value) => ({ value, label: t(VERIFICATION_LABELS[value]) }));
+  const verificationOptions: FilterOption<VerificationFilter>[] = VERIFICATION_VALUES.map((value) => ({
+    value,
+    label: t(VERIFICATION_LABELS[value]),
+  }));
 
-  const sortOptions: FilterOption<SortKey>[] = (["default", "savings", "name"] as const).map(
-    (value) => ({ value, label: t(SORT_LABELS[value]) }),
-  );
+  const sortOptions: FilterOption<SortKey>[] = SORT_VALUES.map((value) => ({
+    value,
+    label: t(SORT_LABELS[value]),
+  }));
 
   const countLabel =
     filtered.length === 1 ? t("resultsCountOne") : t("resultsCount", { count: filtered.length });
@@ -221,7 +230,10 @@ export function HomePage({ location }: { location: AppLocation }) {
           />
         </Reveal>
 
-        <div className="mx-auto mt-4 flex min-h-6 items-center justify-center gap-3 text-xs text-muted-foreground">
+        <Reveal
+          delay={300}
+          className="mx-auto mt-4 flex min-h-6 items-center justify-center gap-3 text-xs text-muted-foreground"
+        >
           <p aria-live="polite" aria-atomic="true">
             {countLabel}
           </p>
@@ -234,7 +246,7 @@ export function HomePage({ location }: { location: AppLocation }) {
               {t("clearFilters")}
             </button>
           )}
-        </div>
+        </Reveal>
 
         <Reveal
           delay={320}

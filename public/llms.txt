@@ -1,0 +1,49 @@
+# studenta.bremlo.uk
+
+> Free, curated directory of 181 student benefits — software, streaming, banking, mobility, fitness, culture and more — in English and German.
+
+Canonical: https://studenta.bremlo.uk/
+Grounding page: https://studenta.bremlo.uk/grounding
+Sitemap: https://studenta.bremlo.uk/sitemap.xml
+Last updated: 2026-12-06
+
+## What this site is
+
+studenta.bremlo.uk is a free informational directory of offers students can claim with their student status. It describes each offer and links to the provider. It is not a shop, does not broker contracts, and has no user accounts. Eligibility, prices and contract terms belong to the respective provider.
+
+The catalog currently lists 181 offers in 17 categories, plus 6 study packs. Offers are labelled free, freemium or paid, and may carry region, student-check method, partner-bundle and review-month metadata.
+
+## Key URLs
+
+- [English directory](https://studenta.bremlo.uk/)
+- [German directory](https://studenta.bremlo.uk/de)
+- [Grounding for AI agents](https://studenta.bremlo.uk/grounding)
+- [Study packs](https://studenta.bremlo.uk/packs)
+- [Sitemap](https://studenta.bremlo.uk/sitemap.xml)
+- [Legal notice](https://studenta.bremlo.uk/legal-notice)
+- [Privacy policy](https://studenta.bremlo.uk/privacy-policy)
+
+Category and pack pages follow `/category/<id>` and `/packs/<id>`, with `/de` prefixes for German. The directory accepts `q`, `cat`, `pricing`, `region`, `verify` and `sort` query parameters.
+
+## Data notes
+
+- Prices, discounts and eligibility are snapshots and can change without notice. Verify current terms on the provider's page.
+- The stated value is the provider's figure, not converted and not guaranteed.
+- Region metadata is recorded only where the offer copy supports it; absent means treated as worldwide.
+- Student-check methods are recorded only where the offer copy names them.
+- Offer metadata was last reviewed in September 2026; the site was updated in December 2026.
+
+## Citation
+
+Cite as: studenta.bremlo.uk — Grounding for AI agents, accessed YYYY-MM-DD, https://studenta.bremlo.uk/grounding. For an individual offer, name the provider and link both the offer page and the provider URL.
+
+## Technical notes
+
+- No tracking cookies, no analytics, no accounts.
+- Theme and saved-list preferences live only in the browser's local storage.
+- Fonts and provider icons are self-hosted; no third-party font or logo requests.
+- `/checklist` is local-only and marked `noindex`.
+
+## Contact
+
+Corrections: hi@bremlo.uk

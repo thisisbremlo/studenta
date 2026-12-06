@@ -1,16 +1,6 @@
+import { ContactForm } from "@/components/ContactForm";
+import { H, Li, P } from "@/components/Prose";
 import { useLocale } from "@/i18n/locale";
-
-function H({ children }: { children: React.ReactNode }) {
-  return <h2 className="mt-8 mb-3 text-lg font-semibold text-foreground first:mt-0">{children}</h2>;
-}
-
-function P({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <p className={`mb-3 text-sm leading-relaxed text-muted-foreground ${className}`}>{children}</p>;
-}
-
-function Li({ children }: { children: React.ReactNode }) {
-  return <li className="mb-1.5 ml-4 list-disc text-sm leading-relaxed text-muted-foreground">{children}</li>;
-}
 
 const ADDRESS = {
   name: "Benjamin Michael Bremer",
@@ -91,13 +81,20 @@ export function ImprintContent() {
           : "The content, design, and works created by the operator of this website are subject to German copyright law. Duplication, editing, distribution, and any kind of use outside the limits of copyright law require the written consent of the respective author or creator. Third-party content (e.g., logos and trademarks of the listed providers) belongs to the respective rights holders and is used solely to identify the offers."}
       </P>
 
-      <H>{de ? "Kontakt" : "Contact"}</H>
+      <H>{de ? "Verbraucherstreitbeilegung" : "Consumer Dispute Resolution"}</H>
       <P>
-        {de ? "Bei Fragen zu dieser Website oder rechtlichen Angelegenheiten:" : "For inquiries regarding this website or legal matters:"}{" "}
-        <a href={`mailto:${ADDRESS.email}`} className="underline underline-offset-2 hover:text-foreground">
-          {ADDRESS.email}
-        </a>
+        {de
+          ? "Der Betreiber der Website ist nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen."
+          : "The website operator is neither obliged nor willing to participate in dispute resolution proceedings before a consumer arbitration board."}
       </P>
+
+      <H id="contact">{de ? "Kontakt" : "Contact"}</H>
+      <P>
+        {de
+          ? "Für Fragen zu dieser Website, zu einzelnen Angeboten oder zu rechtlichen Angelegenheiten nutze das Formular. Deine Nachricht wird an den Betreiber übermittelt und per E-Mail zugestellt. Wenn du lieber direkt schreibst, nutze die E-Mail-Adresse oben."
+          : "For questions about this website, an individual offer, or legal matters, use the form. Your message is submitted to the operator and delivered by email. If you prefer, write directly using the email address above."}
+      </P>
+      <ContactForm id="contact-form" sourcePath={de ? "/impressum" : "/legal-notice"} />
       <P className="text-muted-foreground/70">{de ? "Stand: Dezember 2026" : "Last updated: December 2026"}</P>
     </div>
   );
@@ -126,8 +123,8 @@ export function PrivacyContent() {
       <H>{de ? "Hosting und Auslieferung über Cloudflare" : "Hosting and Website Delivery via Cloudflare"}</H>
       <P>
         {de
-          ? "Diese Website wird über Cloudflare Pages ausgeliefert. Beim Besuch der Website werden technisch notwendige Verbindungsdaten wie IP-Adresse, Anfrage-Metadaten, Browser-Informationen, Zugriffszeit und angeforderte Ressourcen verarbeitet, um die Website sicher und zuverlässig auszuliefern, ihre Stabilität sicherzustellen und Missbrauch zu verhindern."
-          : "This website is hosted and delivered through Cloudflare Pages. When visiting the website, technically necessary connection data such as IP addresses, request metadata, browser information, access times, and requested resources are processed to deliver the website securely and reliably, ensure stability, and prevent abuse."}
+          ? "Diese Website wird über die Cloudflare-Plattform ausgeliefert. Beim Besuch der Website werden technisch notwendige Verbindungsdaten wie IP-Adresse, Anfrage-Metadaten, Browser-Informationen, Zugriffszeit und angeforderte Ressourcen verarbeitet, um die Website sicher und zuverlässig auszuliefern, ihre Stabilität sicherzustellen und Missbrauch zu verhindern."
+          : "This website is hosted and delivered through the Cloudflare platform. When visiting the website, technically necessary connection data such as IP addresses, request metadata, browser information, access times, and requested resources are processed to deliver the website securely and reliably, ensure stability, and prevent abuse."}
       </P>
       <P>
         {de
@@ -142,15 +139,15 @@ export function PrivacyContent() {
       </P>
       <P>
         {de
-          ? "Soweit Daten in die USA übertragen werden, erfolgt dies auf Grundlage der EU-Standardvertragsklauseln (Art. 46 DSGVO) sowie zusätzlicher Schutzmaßnahmen von Cloudflare, einschließlich eines Transfer Impact Assessments."
-          : "Where data is transferred to the United States, the transfer is based on the EU Standard Contractual Clauses (Art. 46 GDPR) and additional safeguards implemented by Cloudflare, including a Transfer Impact Assessment."}
+          ? "Soweit Daten in die USA übertragen werden, erfolgt dies auf Grundlage der EU-Standardvertragsklauseln (Art. 46 DSGVO) sowie zusätzlicher Schutzmaßnahmen von Cloudflare."
+          : "Where data is transferred to the United States, the transfer is based on the EU Standard Contractual Clauses (Art. 46 GDPR) and additional safeguards implemented by Cloudflare."}
       </P>
 
-      <H>{de ? "Anbieter-Logos" : "Provider Logos"}</H>
+      <H>{de ? "Schriften und Anbieter-Logos" : "Fonts and Provider Logos"}</H>
       <P>
         {de
-          ? "Die Anbieter-Logos werden direkt von dieser Website ausgeliefert. Beim Laden der Angebotskarten wird keine Verbindung zu DuckDuckGo oder einem anderen Logo-Dienst hergestellt."
-          : "Provider logos are served directly from this website. Loading the offer cards does not connect to DuckDuckGo or any other logo service."}
+          ? "Die Schriftart Inter und die Anbieter-Logos werden direkt von dieser Website ausgeliefert. Es werden keine Schriften von Google Fonts oder einem anderen externen Schrift-Dienst geladen und keine Verbindung zu DuckDuckGo oder einem anderen Logo-Dienst hergestellt."
+          : "The Inter typeface and the provider logos are served directly from this website. No fonts are loaded from Google Fonts or another third-party font service, and no connection is made to DuckDuckGo or any other logo service."}
       </P>
 
       <H>{de ? "Externe Links zu Anbieter-Websites" : "External Links to Provider Websites"}</H>
@@ -160,12 +157,18 @@ export function PrivacyContent() {
           : "The offer cards link to the external websites of the respective providers (e.g., Spotify, GitHub, Adobe). As soon as you visit one of these websites, that provider's privacy policy applies. I have no control over their data processing practices."}
       </P>
 
-      <H>{de ? "Keine Kontaktaufnahme über diese Website" : "No Contact Forms on This Website"}</H>
+      <H>{de ? "Kontaktformular und E-Mail" : "Contact Form and Email"}</H>
       <P>
         {de
-          ? "Diese Website bietet kein Kontaktformular und keine Anmeldung an. Wenn du mit mir in Kontakt treten möchtest, nutze bitte die E-Mail-Adresse im Impressum. Dabei verarbeite ich deine E-Mail-Adresse und deine Nachricht ausschließlich zur Bearbeitung deiner Anfrage (Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO)."
-          : "This website does not offer a contact form or sign-up. If you want to contact me, please use the email address in the legal notice. When you do, I process your email address and message solely to handle your inquiry (Art. 6(1)(b) or (f) GDPR)."}
+          ? "Für Anfragen steht auf dieser Website ein Kontaktformular zur Verfügung. Beim Absenden werden die von dir eingegebenen Angaben (Name, E-Mail-Adresse, Betreff und Nachricht) sowie die aufgerufene Seite, deine Sprache und der Zeitpunkt der Absendung an den Formular-Dienst unter grabby.savault.de übertragen und von dort per E-Mail an mich weitergeleitet. Diese Angaben verarbeite ich ausschließlich zur Bearbeitung deiner Anfrage. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO für Anfragen, die auf einen Vertrag oder vorvertragliche Maßnahmen gerichtet sind, im Übrigen Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Beantwortung von Anfragen). Eine Weitergabe an Dritte über den genannten Formular-Dienst und meinen E-Mail-Anbieter hinaus findet nicht statt."
+          : "This website provides a contact form for inquiries. When you submit it, the details you enter (name, email address, subject and message) plus the page you wrote from, your language and the submission time are transmitted to the form service at grabby.savault.de and forwarded from there to me by email. I use these details solely to handle your inquiry. The legal basis is Art. 6(1)(b) GDPR for inquiries aimed at a contract or pre-contractual measures, and otherwise Art. 6(1)(f) GDPR (legitimate interest in answering inquiries). No data is shared beyond that form service and my email provider."}
       </P>
+      <P>
+        {de
+          ? "Zum Schutz vor Spam prüft das Formular ein verstecktes Feld sowie die Zeit zwischen Aufruf und Absenden. Diese Prüfung läuft ausschließlich in deinem Browser; es wird kein CAPTCHA eines Drittanbieters geladen und kein Cookie gesetzt. Alternativ kannst du jederzeit direkt an hi@bremlo.uk schreiben."
+          : "To block spam, the form checks a hidden field and the time between page load and submission. This check runs entirely in your browser; no third-party CAPTCHA is loaded and no cookie is set. You can always write to hi@bremlo.uk directly instead."}
+      </P>
+      <ContactForm id="contact-form" sourcePath={de ? "/datenschutz" : "/privacy-policy"} />
 
       <H>{de ? "Cookies und Local Storage" : "Cookies and Local Storage"}</H>
       <P>
@@ -184,15 +187,15 @@ export function PrivacyContent() {
       <H>{de ? "Datenweitergabe" : "Data Sharing"}</H>
       <P>
         {de
-          ? "Personenbezogene Daten werden nicht verkauft. Eine Weitergabe erfolgt nur an den oben genannten technischen Dienstleister (Hosting), soweit für den Betrieb der Website notwendig."
-          : "Personal data is not sold. It is only shared with the technical service provider named above (hosting) where necessary to operate the website."}
+          ? "Personenbezogene Daten werden nicht verkauft. Eine Weitergabe erfolgt nur an den oben genannten technischen Dienstleister (Hosting), soweit für den Betrieb der Website notwendig. Kontaktanfragen werden über den Formular-Dienst unter grabby.savault.de übertragen und anschließend über den E-Mail-Anbieter des Betreibers zugestellt."
+          : "Personal data is not sold. It is only shared with the technical service provider named above (hosting) where necessary to operate the website. Contact inquiries are transmitted through the form service at grabby.savault.de and then delivered via the operator's email provider."}
       </P>
 
       <H>{de ? "Speicherdauer" : "Storage Duration"}</H>
       <P>
         {de
-          ? "Technische Server- und Sicherheits-Logs werden von Cloudflare nur temporär gespeichert. Deine lokalen Einstellungen (Thema, gespeicherte Angebote) verbleiben in deinem Browser, bis du sie selbst löschst."
-          : "Technical server and security logs are stored by Cloudflare only temporarily. Your local settings (theme, saved offers) remain in your browser until you clear them yourself."}
+          ? "Technische Server- und Sicherheits-Logs werden von Cloudflare nur temporär gespeichert. Deine lokalen Einstellungen (Thema, gespeicherte Angebote) verbleiben in deinem Browser, bis du sie selbst löschst. Kontaktanfragen werden gelöscht, sobald sie abschließend bearbeitet sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen."
+          : "Technical server and security logs are stored by Cloudflare only temporarily. Your local settings (theme, saved offers) remain in your browser until you clear them yourself. Contact inquiries are deleted once they have been fully handled and no statutory retention obligations apply."}
       </P>
 
       <H>{de ? "Deine Rechte" : "Your Rights"}</H>
@@ -206,10 +209,15 @@ export function PrivacyContent() {
         <Li>{de ? "Widerspruch gegen die Verarbeitung auf Grundlage berechtigter Interessen (Art. 21 DSGVO)" : "object to processing based on legitimate interests (Art. 21 GDPR)"}</Li>
       </ul>
       <P>
-        {de ? "Um deine Rechte auszuüben, kontaktiere mich bitte unter:" : "To exercise your rights, please contact me at:"}{" "}
+        {de ? "Um deine Rechte auszuüben, kontaktiere mich bitte unter" : "To exercise your rights, please contact me at"}{" "}
         <a href={`mailto:${ADDRESS.email}`} className="underline underline-offset-2 hover:text-foreground">
           {ADDRESS.email}
+        </a>{" "}
+        {de ? "oder über das" : "or use the"}{" "}
+        <a href="#contact-form" className="underline underline-offset-2 hover:text-foreground">
+          {de ? "Kontaktformular" : "contact form"}
         </a>
+        .
       </P>
 
       <H>{de ? "Beschwerderecht bei einer Aufsichtsbehörde" : "Right to Lodge a Complaint"}</H>

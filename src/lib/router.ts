@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { categories, type Category } from "@/data/benefits";
 
 export type Locale = "en" | "de";
@@ -9,19 +9,23 @@ export type Route =
   | { name: "packs" }
   | { name: "pack"; id: string }
   | { name: "checklist" }
+  | { name: "grounding" }
   | { name: "legal"; kind: "imprint" | "privacy" };
 
 export interface AppLocation {
   locale: Locale;
   route: Route;
-  /** Locale-independent path, e.g. "/packs/engineering". */
-  path: string;
   /** Raw query string including the leading "?", or "". */
   search: string;
 }
 
 const ROUTE_EVENT = "studenta:routechange";
-const CATEGORY_IDS = new Set<string>(categories.map((c) => c.id));
+const CATEGORY_IDS = new Set<string>(categories.map((category) => category.id));
+
+/** Lets the prerenderer render a fixed location instead of reading the DOM. */
+export const LocationContext = createContext<AppLocation | null>(null);
+
+const SSR_LOCATION: AppLocation = { locale: "en", route: { name: "home" }, search: "" };
 
 function parsePath(path: string): Route {
   if (path === "/") return { name: "home" };
@@ -32,12 +36,14 @@ function parsePath(path: string): Route {
     return { name: "category", category: segments[1] as Category };
   }
   if (segments[0] === "packs") {
-    if (segments[1]) return { name: "pack", id: segments[1] };
-    return { name: "packs" };
+    return segments[1] ? { name: "pack", id: segments[1] } : { name: "packs" };
   }
   if (path === "/checklist") return { name: "checklist" };
+  if (path === "/grounding") return { name: "grounding" };
   if (path === "/legal-notice" || path === "/impressum") return { name: "legal", kind: "imprint" };
-  if (path === "/privacy-policy" || path === "/datenschutz") return { name: "legal", kind: "privacy" };
+  if (path === "/privacy-policy" || path === "/datenschutz") {
+    return { name: "legal", kind: "privacy" };
+  }
 
   return { name: "home" };
 }
@@ -60,7 +66,7 @@ export function parseLocation(
   // German legal aliases are German-only URLs.
   if (path === "/impressum" || path === "/datenschutz") locale = "de";
 
-  return { locale, route: parsePath(path), path, search };
+  return { locale, route: parsePath(path), search };
 }
 
 export function routePath(route: Route, locale: Locale): string {
@@ -77,36 +83,33 @@ export function routePath(route: Route, locale: Locale): string {
       return `${prefix}/packs/${route.id}`;
     case "checklist":
       return `${prefix}/checklist`;
+    case "grounding":
+      return `${prefix}/grounding`;
     case "legal":
       if (route.kind === "imprint") return locale === "de" ? "/impressum" : "/legal-notice";
       return locale === "de" ? "/datenschutz" : "/privacy-policy";
   }
 }
 
-export function navigate(href: string, options: { replace?: boolean; scroll?: boolean } = {}) {
-  if (options.replace) {
-    window.history.replaceState(null, "", href);
-  } else {
-    window.history.pushState(null, "", href);
-  }
+export function navigate(href: string) {
+  window.history.pushState(null, "", href);
   window.dispatchEvent(new Event(ROUTE_EVENT));
-  if (!options.replace && options.scroll !== false) {
-    window.scrollTo({ top: 0, behavior: "auto" });
-  }
+  window.scrollTo({ top: 0, behavior: "auto" });
 }
 
-/**
- * Replace the current URL without notifying the router. Used while the user
- * types in the search field so the input does not lose focus or reset.
- */
+/** Replace the URL silently so typing in the search field keeps focus. */
 export function replaceUrl(href: string) {
   window.history.replaceState(null, "", href);
 }
 
 export function useLocation(): AppLocation {
-  const [location, setLocation] = useState<AppLocation>(() => parseLocation());
+  const provided = useContext(LocationContext);
+  const [location, setLocation] = useState<AppLocation>(() =>
+    typeof window === "undefined" ? SSR_LOCATION : parseLocation(),
+  );
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
     const update = () => setLocation(parseLocation());
     window.addEventListener("popstate", update);
     window.addEventListener(ROUTE_EVENT, update);
@@ -116,11 +119,7 @@ export function useLocation(): AppLocation {
     };
   }, []);
 
-  return location;
-}
-
-export function withSearch(path: string, search: string): string {
-  return search ? `${path}${search}` : path;
+  return provided ?? location;
 }
 
 export function absoluteUrl(path: string): string {

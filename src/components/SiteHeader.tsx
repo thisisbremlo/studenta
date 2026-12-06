@@ -3,8 +3,10 @@ import { Bookmark, Moon, Sun } from "lucide-react";
 import { useLocale, type Locale } from "@/i18n/locale";
 import { routePath, useLocation } from "@/lib/router";
 import { useChecklist } from "@/lib/checklist";
+import { useMounted } from "@/lib/useMounted";
 
 function getInitialDark() {
+  if (typeof window === "undefined") return true;
   return localStorage.getItem("theme") !== "light";
 }
 
@@ -12,6 +14,8 @@ export function SiteHeader() {
   const { locale, setLocale, t } = useLocale();
   const location = useLocation();
   const saved = useChecklist();
+  const mounted = useMounted();
+  const savedCount = mounted ? saved.length : 0;
   const [dark, setDark] = useState(getInitialDark);
 
   useEffect(() => {
@@ -60,21 +64,25 @@ export function SiteHeader() {
         <div className="flex shrink-0 items-center gap-2">
           <a
             href={checklistPath}
-            aria-label={`${t("navChecklist")}${saved.length > 0 ? ` (${saved.length})` : ""}`}
+            aria-label={`${t("navChecklist")}${savedCount > 0 ? ` (${savedCount})` : ""}`}
             aria-current={location.route.name === "checklist" ? "page" : undefined}
-            className="relative inline-flex h-6 items-center gap-1.5 rounded-md border border-border px-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+            className={`relative inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium transition-colors ${
+              savedCount > 0
+                ? "border-emerald-500/30 bg-emerald-500/10 text-foreground hover:bg-emerald-500/15"
+                : "border-border text-muted-foreground hover:bg-accent hover:text-foreground"
+            }`}
           >
-            <Bookmark aria-hidden="true" className="h-3 w-3" />
+            <Bookmark aria-hidden="true" className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">{t("navChecklist")}</span>
-            {saved.length > 0 && (
-              <span className="inline-flex min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold leading-4 text-primary-foreground">
-                {saved.length}
+            {savedCount > 0 && (
+              <span className="inline-flex min-w-4 items-center justify-center rounded-full bg-emerald-600 px-1 text-[10px] font-semibold leading-4 text-white dark:bg-emerald-500">
+                {savedCount}
               </span>
             )}
           </a>
 
           <div
-            className="flex overflow-hidden rounded-md border border-border"
+            className="flex h-8 overflow-hidden rounded-md border border-border"
             role="group"
             aria-label={t("languageLabel")}
           >
@@ -84,7 +92,7 @@ export function SiteHeader() {
                 type="button"
                 onClick={() => setLocale(l)}
                 aria-pressed={locale === l}
-                className={`px-2 py-1 text-xs font-semibold uppercase transition-colors ${
+                className={`inline-flex h-full items-center justify-center px-2.5 text-xs font-semibold uppercase transition-colors ${
                   locale === l
                     ? "bg-primary text-primary-foreground"
                     : "text-muted-foreground hover:text-foreground"
@@ -98,10 +106,11 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setDark((d) => !d)}
-            className="inline-flex h-6 w-8 items-center justify-center rounded-md border border-border transition-colors hover:bg-accent"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border transition-colors hover:bg-accent"
             aria-label={t("toggleTheme")}
           >
-            {dark ? <Sun aria-hidden="true" className="h-3.5 w-3.5" /> : <Moon aria-hidden="true" className="h-3.5 w-3.5" />}
+            <Sun aria-hidden="true" className="hidden h-3.5 w-3.5 dark:block" />
+            <Moon aria-hidden="true" className="block h-3.5 w-3.5 dark:hidden" />
           </button>
         </div>
       </div>

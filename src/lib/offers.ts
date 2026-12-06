@@ -1,32 +1,26 @@
 import { categories, type Benefit } from "@/data/benefits";
 import { benefitTranslations, type BenefitTranslation } from "@/i18n/benefits.de";
-import { offerMeta, type OfferMeta, type Region, type Verification } from "@/data/offerMeta";
 import { offerFavicons } from "@/data/favicons";
 import type { Locale } from "@/lib/router";
 
-export type LocalizedBenefit = Benefit & BenefitTranslation;
+type LocalizedBenefit = Benefit & BenefitTranslation;
 
 export function localizedBenefit(benefit: Benefit, locale: Locale): LocalizedBenefit {
-  const tr = benefitTranslations[locale]?.[benefit.id];
-  return { ...benefit, ...tr };
+  const translation = benefitTranslations[locale]?.[benefit.id];
+  return { ...benefit, ...translation };
 }
 
 export function categoryLabel(categoryId: Benefit["category"], locale: Locale): string {
-  const cat = categories.find((c) => c.id === categoryId);
-  return cat ? (locale === "de" ? cat.labelDe : cat.label) : categoryId;
-}
-
-export function hostOf(url: string): string | null {
-  try {
-    return new URL(url).hostname;
-  } catch {
-    return null;
-  }
+  const category = categories.find((entry) => entry.id === categoryId);
+  return category ? (locale === "de" ? category.labelDe : category.label) : categoryId;
 }
 
 export function faviconFor(url: string): string | null {
-  const host = hostOf(url);
-  return host ? (offerFavicons[host] ?? null) : null;
+  try {
+    return offerFavicons[new URL(url).hostname] ?? null;
+  } catch {
+    return null;
+  }
 }
 
 export function initialsOf(name: string): string {
@@ -39,34 +33,14 @@ export function initialsOf(name: string): string {
     .join("");
 }
 
-export function metaFor(id: string): OfferMeta | undefined {
-  return offerMeta[id];
-}
-
-export function regionsOf(id: string): Region[] {
-  return offerMeta[id]?.regions ?? ["global"];
-}
-
-export function verificationOf(id: string): Verification[] {
-  return offerMeta[id]?.verification ?? [];
-}
-
-export function bundleOf(id: string): "github-pack" | null {
-  return offerMeta[id]?.bundle ?? null;
-}
-
-export function verifiedAtOf(id: string): string | null {
-  return offerMeta[id]?.verifiedAt ?? null;
-}
-
-export interface StatedValue {
+interface StatedValue {
   amount: number;
   currency: "EUR" | "USD";
   per: "month" | "year" | "once";
 }
 
 /** Turn the provider's stated figure ("Save $17.99/month") into a number. */
-export function parseStatedValue(value: string): StatedValue | null {
+function parseStatedValue(value: string): StatedValue | null {
   const match = /([€$])\s?(\d[\d.,]*)\s*(k)?/i.exec(value);
   if (!match) return null;
 
@@ -122,10 +96,6 @@ export function annualStatedValue(benefit: Benefit): StatedValue | null {
   };
 }
 
-export function statedValueNumber(benefit: Benefit): number {
-  return annualStatedValue(benefit)?.amount ?? 0;
-}
-
 export function formatMoney(amount: number, currency: "EUR" | "USD", locale: Locale): string {
   return new Intl.NumberFormat(locale === "de" ? "de-DE" : "en-GB", {
     style: "currency",
@@ -143,13 +113,16 @@ export function sumStatedValues(offers: Benefit[]): { EUR: number; USD: number }
   return totals;
 }
 
+const MONTHS: Record<Locale, string[]> = {
+  en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  de: ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez."],
+};
+
+/** Deterministic month label — identical on the server and in the browser. */
 export function formatMonth(value: string, locale: Locale): string {
   const [year, month] = value.split("-").map(Number);
-  if (!year || !month) return value;
-  return new Intl.DateTimeFormat(locale === "de" ? "de-DE" : "en-GB", {
-    month: "short",
-    year: "numeric",
-  }).format(new Date(Date.UTC(year, month - 1, 1)));
+  if (!year || !month || month < 1 || month > 12) return value;
+  return `${MONTHS[locale][month - 1]} ${year}`;
 }
 
 export function reportHref(benefit: Benefit, locale: Locale): string {

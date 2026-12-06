@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
+import { ChecklistToast } from "@/components/ChecklistToast";
 import { SiteFooter } from "@/components/SiteFooter";
 import { useLocale } from "@/i18n/locale";
 import type { AppLocation } from "@/lib/router";
@@ -7,6 +8,7 @@ import { HomePage } from "@/pages/HomePage";
 import { CategoryPage } from "@/pages/CategoryPage";
 import { PacksPage, PackPage } from "@/pages/PacksPage";
 import { ChecklistPage } from "@/pages/ChecklistPage";
+import { GroundingPage } from "@/pages/GroundingPage";
 import { LegalPage } from "@/pages/LegalPage";
 
 function App({ location }: { location: AppLocation }) {
@@ -29,6 +31,9 @@ function App({ location }: { location: AppLocation }) {
     case "checklist":
       page = <ChecklistPage location={location} />;
       break;
+    case "grounding":
+      page = <GroundingPage location={location} />;
+      break;
     case "legal":
       page = <LegalPage location={location} kind={location.route.kind} />;
       break;
@@ -47,6 +52,7 @@ function App({ location }: { location: AppLocation }) {
         {page}
       </main>
       <SiteFooter />
+      <ChecklistToast />
     </div>
   );
 }

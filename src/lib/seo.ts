@@ -1,11 +1,6 @@
 import { useEffect } from "react";
+import { pageMeta, type PageMeta } from "@/lib/meta";
 import { absoluteUrl, routePath, type AppLocation } from "@/lib/router";
-
-export interface PageMeta {
-  title: string;
-  description: string;
-  noindex?: boolean;
-}
 
 function setNamedMeta(name: string, content: string) {
   let element = document.head.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
@@ -43,10 +38,10 @@ function setLink(rel: string, href: string, hreflang?: string) {
 
 /**
  * Keep title, description, canonical, hreflang and Open Graph tags in sync
- * with the current route. Static defaults live in index.html; this only
- * overrides them for the page being rendered.
+ * with the current route. The same metadata is baked into each prerendered
+ * HTML file at build time via `pageMeta`.
  */
-export function usePageMeta(location: AppLocation, meta: PageMeta) {
+export function usePageMeta(location: AppLocation, meta: PageMeta = pageMeta(location)) {
   const canonical = absoluteUrl(routePath(location.route, location.locale));
   const english = absoluteUrl(routePath(location.route, "en"));
   const german = absoluteUrl(routePath(location.route, "de"));
@@ -68,13 +63,5 @@ export function usePageMeta(location: AppLocation, meta: PageMeta) {
     setPropertyMeta("og:locale:alternate", location.locale === "de" ? "en_US" : "de_DE");
 
     document.documentElement.lang = location.locale;
-  }, [
-    canonical,
-    english,
-    german,
-    location.locale,
-    meta.title,
-    meta.description,
-    meta.noindex,
-  ]);
+  }, [canonical, english, german, location.locale, meta.title, meta.description, meta.noindex]);
 }
