@@ -6,6 +6,8 @@ export type { Locale } from "@/lib/router";
 const strings = {
   en: {
     skipToContent: "Skip to content",
+    homeLink: "studenta.bremlo.uk — Home",
+    navPrimary: "Primary",
     navOffers: "Offers",
     navCategories: "Categories",
     navPacks: "Study packs",
@@ -128,6 +130,8 @@ const strings = {
   },
   de: {
     skipToContent: "Zum Inhalt springen",
+    homeLink: "studenta.bremlo.uk — Startseite",
+    navPrimary: "Hauptnavigation",
     navOffers: "Angebote",
     navCategories: "Kategorien",
     navPacks: "Studien-Pakete",

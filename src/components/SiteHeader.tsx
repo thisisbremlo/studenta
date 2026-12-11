@@ -1,12 +1,12 @@
-import { useEffect, useState } from "react";
-import { Lunicon } from "@/components/Lunicon";
 import { useLocale } from "@/i18n/locale";
 import { routePath, useLocation } from "@/lib/router";
 import { useChecklist } from "@/lib/checklist";
 import { useMounted } from "@/lib/useMounted";
 
 const FOCUS_RING =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+
+const LINK_BASE = "text-[13px] transition-colors";
 
 export function SiteHeader() {
   const { locale, t } = useLocale();
@@ -14,77 +14,77 @@ export function SiteHeader() {
   const saved = useChecklist();
   const mounted = useMounted();
   const savedCount = mounted ? saved.length : 0;
-  const [progress, setProgress] = useState(0);
 
+  const route = location.route.name;
   const homePath = routePath({ name: "home" }, locale);
+  const packsPath = routePath({ name: "packs" }, locale);
   const checklistPath = routePath({ name: "checklist" }, locale);
-  const onChecklist = location.route.name === "checklist";
+  const onHome = route === "home";
+  const onPacks = route === "packs" || route === "pack";
+  const onChecklist = route === "checklist";
 
-  // Thin reading-progress hairline on the header's lower edge.
-  useEffect(() => {
-    let frame = 0;
-    const measure = () => {
-      frame = 0;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(max > 8 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
-    };
-    const onScroll = () => {
-      if (!frame) frame = window.requestAnimationFrame(measure);
-    };
-    measure();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, []);
+  // On subpages the home index is gone, so the header carries the three ways back.
+  const links: { href: string; label: string; active: boolean }[] = [
+    { href: `${homePath}#offers`, label: t("navOffers"), active: false },
+    { href: `${homePath}#categories`, label: t("navCategories"), active: false },
+    { href: packsPath, label: t("navPacks"), active: onPacks },
+  ];
 
   return (
-    <header className="sticky top-0 z-50 bg-background/85 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6 md:h-16">
+    <header className="sticky top-0 z-50 border-b border-border bg-background">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2 sm:h-16 sm:flex-nowrap sm:px-6 sm:py-0">
         <a
           href={homePath}
-          className={`group flex min-w-0 items-center gap-2.5 rounded-xl ${FOCUS_RING}`}
+          aria-label={t("homeLink")}
+          className={`flex min-w-0 items-center gap-2 ${FOCUS_RING}`}
         >
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border bg-card shadow-sm transition-colors group-hover:border-foreground/20">
-            <img src="/logo.svg" alt="" className="h-[18px] w-[18px]" />
-          </span>
-          <span className="truncate text-[13px] font-medium tracking-tight">
+          <img src="/logo.svg" alt="" className="h-5 w-5 shrink-0" />
+          <span
+            className={`truncate text-[13px] font-medium tracking-tight ${
+              onHome ? "" : "hidden sm:inline"
+            }`}
+          >
             studenta.bremlo.uk
           </span>
         </a>
+
+        {!onHome && (
+          <nav
+            aria-label={t("navPrimary")}
+            className="order-last flex w-full items-center gap-4 sm:order-none sm:w-auto"
+          >
+            {links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                aria-current={link.active ? "page" : undefined}
+                className={`${LINK_BASE} whitespace-nowrap ${FOCUS_RING} ${
+                  link.active
+                    ? "text-foreground underline decoration-1 underline-offset-4"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        )}
 
         <a
           href={checklistPath}
           aria-label={`${t("navChecklist")}${savedCount > 0 ? ` (${savedCount})` : ""}`}
           aria-current={onChecklist ? "page" : undefined}
-          className={`inline-flex h-9 shrink-0 items-center gap-2 rounded-full border px-3.5 text-[13px] font-medium transition-colors ${FOCUS_RING} ${
+          className={`${LINK_BASE} ${FOCUS_RING} inline-flex shrink-0 items-baseline gap-1 font-medium ${
             onChecklist
-              ? "border-transparent bg-primary text-primary-foreground shadow-sm"
-              : "border-border bg-card text-foreground hover:bg-accent"
+              ? "text-foreground underline decoration-1 underline-offset-4"
+              : "text-muted-foreground hover:text-foreground"
           }`}
         >
-          <Lunicon name="bookmark" className="h-4 w-4 shrink-0" />
-          <span className="hidden sm:inline">{t("navChecklist")}</span>
+          {t("navChecklist")}
           {savedCount > 0 && (
-            <span
-              className={`min-w-[20px] rounded-full px-1.5 text-center text-[11px] font-semibold tabular-nums ${
-                onChecklist ? "bg-primary-foreground/20" : "bg-ink/10 text-ink"
-              }`}
-            >
-              {savedCount}
-            </span>
+            <span className="tabular-nums text-muted-foreground">({savedCount})</span>
           )}
         </a>
-      </div>
-
-      <div aria-hidden="true" className="h-px w-full bg-border">
-        <div
-          className="h-px origin-left bg-ink transition-transform duration-150 ease-out"
-          style={{ transform: `scaleX(${progress})` }}
-        />
       </div>
     </header>
   );
