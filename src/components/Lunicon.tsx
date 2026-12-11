@@ -9,8 +9,9 @@ import { paths, type LuniconName } from "@/components/lunicons/paths";
 export function Lunicon({
   name,
   className,
+  tintOpacity = 0.4,
   ...props
-}: { name: LuniconName } & SVGProps<SVGSVGElement>) {
+}: { name: LuniconName; tintOpacity?: number } & SVGProps<SVGSVGElement>) {
   const [main, tint] = paths[name];
 
   return (
@@ -24,7 +25,7 @@ export function Lunicon({
       className={className}
       {...props}
     >
-      {tint ? <path opacity={0.4} d={tint} /> : null}
+      {tint ? <path opacity={tintOpacity} d={tint} /> : null}
       {main ? <path d={main} /> : null}
     </svg>
   );
