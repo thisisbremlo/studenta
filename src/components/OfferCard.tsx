@@ -25,16 +25,6 @@ const VERIFICATION_LABEL: Record<Verification, StringKey> = {
   none: "verificationNone",
 };
 
-const CLAIM_STEP: Record<Verification, StringKey> = {
-  "student-email": "claimStepStudentEmail",
-  sheerid: "claimStepSheerid",
-  unidays: "claimStepUnidays",
-  isic: "claimStepIsic",
-  "student-id": "claimStepStudentId",
-  institution: "claimStepInstitution",
-  none: "claimStepNone",
-};
-
 export function OfferCard({ benefit, locale }: { benefit: Benefit; locale: Locale }) {
   const { t } = useLocale();
   const [iconFailed, setIconFailed] = useState(false);
@@ -51,7 +41,6 @@ export function OfferCard({ benefit, locale }: { benefit: Benefit; locale: Local
   const methods = meta?.verification ?? [];
   const bundle = meta?.bundle;
   const checked = meta?.verifiedAt;
-  const verificationStep = CLAIM_STEP[methods[0] ?? "none"] ?? "claimStepUnknown";
 
   // One quiet meta line instead of a row of bordered chips.
   const metaBits = [
@@ -146,31 +135,21 @@ export function OfferCard({ benefit, locale }: { benefit: Benefit; locale: Local
           </p>
         </div>
 
-        <details className="relative z-20 mt-2 text-[11px] text-muted-foreground">
-          <summary className="inline-flex cursor-pointer select-none items-center rounded transition-colors hover:text-foreground">
-            {t("cardDetails")}
-          </summary>
-          <ol className="mt-2 list-decimal space-y-1 pl-4 marker:text-muted-foreground/60">
-            <li>{t("claimStepOpen")}</li>
-            <li>{t(verificationStep)}</li>
-            <li>{t("claimStepConfirm")}</li>
-          </ol>
-          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-            {checked && (
-              <span className="font-mono tabular-nums">
-                {t("cardLastChecked", { date: formatMonth(checked, locale) })}
-              </span>
-            )}
-            <button
-              ref={reportButtonRef}
-              type="button"
-              onClick={() => setReportOpen(true)}
-              className="underline underline-offset-2 transition-colors hover:text-foreground"
-            >
-              {t("cardReport")}
-            </button>
-          </div>
-        </details>
+        <div className="relative z-20 mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
+          {checked && (
+            <span className="tabular-nums">
+              {t("cardLastChecked", { date: formatMonth(checked, locale) })}
+            </span>
+          )}
+          <button
+            ref={reportButtonRef}
+            type="button"
+            onClick={() => setReportOpen(true)}
+            className="rounded underline underline-offset-2 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+          >
+            {t("cardReport")}
+          </button>
+        </div>
       </div>
 
       {reportOpen && (
