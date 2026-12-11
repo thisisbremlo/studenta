@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Lunicon } from "@/components/Lunicon";
+import type { LuniconName } from "@/components/lunicons/paths";
 import { benefits, categories, type Category, type Pricing } from "@/data/benefits";
 import { packs } from "@/data/editorial";
 import {
@@ -85,10 +86,18 @@ export function HomePage({ location }: { location: AppLocation }) {
     const href = search ? `${base}${search}` : base;
     const timer = window.setTimeout(() => {
       lastSearch.current = search;
-      replaceUrl(href);
+      // Keep a section anchor, so links like /#categories survive a reload.
+      replaceUrl(`${href}${window.location.hash}`);
     }, 180);
     return () => window.clearTimeout(timer);
   }, [filters, locale]);
+
+  // Sections render after the first paint, so jump to an anchor on a cold load.
+  useEffect(() => {
+    const id = window.location.hash.replace("#", "");
+    if (!id) return;
+    document.getElementById(id)?.scrollIntoView();
+  }, []);
 
   const filtered = useMemo(() => applyFilters(benefits, filters, locale), [filters, locale]);
 
@@ -128,6 +137,28 @@ export function HomePage({ location }: { location: AppLocation }) {
   const countLabel =
     filtered.length === 1 ? t("resultsCountOne") : t("resultsCount", { count: filtered.length });
 
+  // Three ways into the catalogue, above the search.
+  const entryCards: { href: string; icon: LuniconName; title: string; detail: string }[] = [
+    {
+      href: "#offers",
+      icon: "tag",
+      title: t("navOffers"),
+      detail: t("resultsCount", { count: benefits.length }),
+    },
+    {
+      href: "#categories",
+      icon: "layout-grid",
+      title: t("navCategories"),
+      detail: t("categoriesCount", { count: categories.length }),
+    },
+    {
+      href: routePath({ name: "packs" }, locale),
+      icon: "graduation-cap",
+      title: t("navPacks"),
+      detail: t("packsCount", { count: packs.length }),
+    },
+  ];
+
   return (
     <>
       <section className="mx-auto max-w-5xl px-6 pt-12 sm:pt-16">
@@ -140,7 +171,33 @@ export function HomePage({ location }: { location: AppLocation }) {
           </p>
         </Reveal>
 
-        <Reveal delay={60} className="mt-7 max-w-xl">
+        <Reveal delay={60} className="mt-7 grid gap-3 sm:grid-cols-3">
+          {entryCards.map((card) => (
+            <a
+              key={card.href}
+              href={card.href}
+              className="group relative flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-foreground/20 hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:block"
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary text-ink">
+                <Lunicon name={card.icon} className="h-5 w-5" />
+              </span>
+              <span className="min-w-0 flex-1 sm:mt-6 sm:block">
+                <span className="block text-[15px] font-medium text-foreground">
+                  {card.title}
+                </span>
+                <span className="mt-0.5 block text-[12px] text-muted-foreground">
+                  {card.detail}
+                </span>
+              </span>
+              <Lunicon
+                name="arrow-right"
+                className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground sm:absolute sm:right-4 sm:top-4"
+              />
+            </a>
+          ))}
+        </Reveal>
+
+        <Reveal delay={120} className="mt-4 max-w-xl">
           <div className="relative">
             <Lunicon
               name="search"
@@ -200,7 +257,7 @@ export function HomePage({ location }: { location: AppLocation }) {
         </Reveal>
       </section>
 
-      <section id="offers" className="mx-auto max-w-5xl scroll-mt-28 px-6 pb-8 md:scroll-mt-16">
+      <section id="offers" className="mx-auto max-w-5xl scroll-mt-16 px-6 pb-8">
         <Reveal className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-border pb-2 text-xs text-muted-foreground">
           <p aria-live="polite" aria-atomic="true" className="tabular-nums">
             {countLabel}
@@ -233,7 +290,7 @@ export function HomePage({ location }: { location: AppLocation }) {
 
       <section
         id="categories"
-        className="mx-auto max-w-5xl scroll-mt-28 border-t border-border px-6 py-10 md:scroll-mt-16"
+        className="mx-auto max-w-5xl scroll-mt-16 border-t border-border px-6 py-10"
       >
         <Reveal>
           <h2 className="text-lg font-semibold tracking-tight">{t("browseCategoriesTitle")}</h2>

@@ -6,7 +6,6 @@ export type { Locale } from "@/lib/router";
 const strings = {
   en: {
     skipToContent: "Skip to content",
-    navPrimary: "Primary",
     navOffers: "Offers",
     navCategories: "Categories",
     navPacks: "Study packs",
@@ -45,6 +44,8 @@ const strings = {
     sortName: "A–Z",
     resultsCount: "{count} offers",
     resultsCountOne: "1 offer",
+    categoriesCount: "{count} categories",
+    packsCount: "{count} study packs",
     noResults: "No offers found",
     noResultsHint: "Try a different search or filter.",
     clearFilters: "Reset filters",
@@ -127,7 +128,6 @@ const strings = {
   },
   de: {
     skipToContent: "Zum Inhalt springen",
-    navPrimary: "Hauptnavigation",
     navOffers: "Angebote",
     navCategories: "Kategorien",
     navPacks: "Studien-Pakete",
@@ -166,6 +166,8 @@ const strings = {
     sortName: "A–Z",
     resultsCount: "{count} Angebote",
     resultsCountOne: "1 Angebot",
+    categoriesCount: "{count} Kategorien",
+    packsCount: "{count} Studien-Pakete",
     noResults: "Keine Angebote gefunden",
     noResultsHint: "Versuche eine andere Suche oder einen anderen Filter.",
     clearFilters: "Filter zurücksetzen",
