@@ -1,11 +1,10 @@
 import { useMemo } from "react";
-import { ArrowLeft } from "lucide-react";
+import { Lunicon } from "@/components/Lunicon";
 import { benefits, categories, type Category } from "@/data/benefits";
 import { categoryCopy } from "@/data/editorial";
 import { routePath, type AppLocation } from "@/lib/router";
 import { usePageMeta } from "@/lib/seo";
 import { useLocale } from "@/i18n/locale";
-import { categoryIcon } from "@/lib/icons";
 import { Reveal } from "@/components/Reveal";
 import { OfferGrid } from "@/components/OfferGrid";
 
@@ -27,7 +26,7 @@ export function CategoryPage({
   const title = locale === "de" ? copy.titleDe : copy.title;
   const description = locale === "de" ? copy.descriptionDe : copy.description;
   const tips = locale === "de" ? copy.tipsDe : copy.tips;
-  const Icon = categoryIcon(category?.icon ?? "LayoutGrid");
+  const iconName = category?.icon ?? "layout-grid";
 
   usePageMeta(location);
 
@@ -37,13 +36,13 @@ export function CategoryPage({
         href={routePath({ name: "home" }, locale)}
         className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
       >
-        <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
+        <Lunicon name="arrow-left" className="h-3.5 w-3.5" />
         {t("categoryBack")}
       </a>
 
       <Reveal className="mt-5">
         <div className="flex items-start gap-3">
-          <Icon aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-muted-foreground" />
+          <Lunicon name={iconName} className="mt-1 h-5 w-5 shrink-0 text-muted-foreground" />
           <div>
             <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
@@ -83,14 +82,13 @@ export function CategoryPage({
           {categories
             .filter((entry) => entry.id !== categoryId)
             .map((entry) => {
-              const EntryIcon = categoryIcon(entry.icon);
               return (
                 <a
                   key={entry.id}
                   href={routePath({ name: "category", category: entry.id }, locale)}
                   className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[12px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                 >
-                  <EntryIcon aria-hidden="true" className="h-3.5 w-3.5" />
+                  <Lunicon name={entry.icon} className="h-3.5 w-3.5" />
                   {locale === "de" ? entry.labelDe : entry.label}
                 </a>
               );

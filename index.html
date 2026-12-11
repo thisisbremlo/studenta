@@ -9,6 +9,38 @@
     <meta name="description" content="181 curated student benefits: free and discounted software, streaming, banking, mobility, fitness and more. Filter by region, student check and stated value — in English and German." />
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Benjamin Michael Bremer" />
+
+    <!-- Language on first visit: German browser, German site; anything else, English.
+         A choice made with the language switch is stored and wins over this.
+         The key and paths here must match src/i18n/locale.tsx and src/lib/router.ts. -->
+    <script>
+      (function () {
+        var path = location.pathname === "/index.html" ? "/" : location.pathname;
+        var germanPath =
+          path === "/de" ||
+          path.indexOf("/de/") === 0 ||
+          path === "/impressum" ||
+          path === "/datenschutz";
+        if (germanPath) return;
+
+        var stored;
+        var language;
+        try {
+          stored = localStorage.getItem("studenta:locale");
+          language = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+        } catch (error) {
+          // No storage access: the choice could not stick, so keep English.
+          return;
+        }
+
+        var german = stored === "de" || (stored !== "en" && /^de\b/i.test(language));
+        if (!german) return;
+
+        var legal = { "/legal-notice": "/impressum", "/privacy-policy": "/datenschutz" };
+        var target = legal[path] || (path === "/" ? "/de" : "/de" + path);
+        location.replace(target + location.search + location.hash);
+      })();
+    </script>
     <link rel="canonical" href="https://studenta.bremlo.uk/" />
     <link rel="alternate" hreflang="en" href="https://studenta.bremlo.uk/" />
     <link rel="alternate" hreflang="de" href="https://studenta.bremlo.uk/de" />
@@ -86,8 +118,12 @@
   <body>
     <div id="root"></div>
     <script>
-      // Apply theme before first paint (default: dark)
-      document.documentElement.classList.toggle("dark", localStorage.getItem("theme") !== "light");
+      // Apply theme before first paint (default: dark). Key matches src/lib/theme.ts.
+      try {
+        document.documentElement.classList.toggle("dark", localStorage.getItem("theme") !== "light");
+      } catch (error) {
+        document.documentElement.classList.add("dark");
+      }
     </script>
     <noscript>
       <style>[data-reveal]{opacity:1!important;transform:none!important}</style>

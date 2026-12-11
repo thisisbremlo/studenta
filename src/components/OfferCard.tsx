@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Bookmark, BookmarkCheck } from "lucide-react";
+import { Lunicon } from "@/components/Lunicon";
 import type { Benefit } from "@/data/benefits";
 import { offerMeta, type Verification } from "@/data/offerMeta";
 import type { Locale } from "@/lib/router";
@@ -94,14 +94,10 @@ export function OfferCard({ benefit, locale }: { benefit: Benefit; locale: Local
             className={`relative z-20 -mr-1 inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               saved
                 ? "text-ink hover:bg-accent"
-                : "text-muted-foreground/70 hover:bg-accent hover:text-foreground"
+                : "text-foreground hover:bg-accent"
             }`}
           >
-            {saved ? (
-              <BookmarkCheck aria-hidden="true" className="h-4 w-4" />
-            ) : (
-              <Bookmark aria-hidden="true" className="h-4 w-4" />
-            )}
+            <Lunicon name={saved ? "bookmark-check" : "bookmark"} className="h-[18px] w-[18px]" />
           </button>
         </span>
       </div>

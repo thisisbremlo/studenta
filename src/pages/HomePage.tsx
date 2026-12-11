@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Search, Tag, X } from "lucide-react";
+import { Lunicon } from "@/components/Lunicon";
 import { benefits, categories, type Category, type Pricing } from "@/data/benefits";
 import { packs } from "@/data/editorial";
 import {
@@ -20,7 +20,6 @@ import {
 import { replaceUrl, routePath, type AppLocation } from "@/lib/router";
 import { usePageMeta } from "@/lib/seo";
 import { useLocale, type StringKey } from "@/i18n/locale";
-import { categoryIcon } from "@/lib/icons";
 import { Reveal } from "@/components/Reveal";
 import { FilterMenu, type FilterOption } from "@/components/FilterMenu";
 import { OfferGrid } from "@/components/OfferGrid";
@@ -96,13 +95,12 @@ export function HomePage({ location }: { location: AppLocation }) {
   const update = (patch: Partial<FilterState>) => setFilters((current) => ({ ...current, ...patch }));
 
   const categoryOptions: FilterOption<Category | "all">[] = [
-    { value: "all", label: t("categoryAll"), icon: <Tag aria-hidden="true" className="h-3.5 w-3.5" /> },
+    { value: "all", label: t("categoryAll"), icon: <Lunicon name="tag" className="h-3.5 w-3.5" /> },
     ...categories.map((category) => {
-      const Icon = categoryIcon(category.icon);
       return {
         value: category.id,
         label: locale === "de" ? category.labelDe : category.label,
-        icon: <Icon aria-hidden="true" className="h-3.5 w-3.5" />,
+        icon: <Lunicon name={category.icon} className="h-3.5 w-3.5" />,
       };
     }),
   ];
@@ -144,8 +142,8 @@ export function HomePage({ location }: { location: AppLocation }) {
 
         <Reveal delay={60} className="mt-7 max-w-xl">
           <div className="relative">
-            <Search
-              aria-hidden="true"
+            <Lunicon
+              name="search"
               className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
             />
             <input
@@ -164,7 +162,7 @@ export function HomePage({ location }: { location: AppLocation }) {
                 aria-label={t("clearFilters")}
                 className="absolute right-2 top-1/2 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               >
-                <X aria-hidden="true" className="h-3.5 w-3.5" />
+                <Lunicon name="x" className="h-3.5 w-3.5" />
               </button>
             )}
           </div>
@@ -202,7 +200,7 @@ export function HomePage({ location }: { location: AppLocation }) {
         </Reveal>
       </section>
 
-      <section id="offers" className="mx-auto max-w-5xl scroll-mt-16 px-6 pb-8">
+      <section id="offers" className="mx-auto max-w-5xl scroll-mt-28 px-6 pb-8 md:scroll-mt-16">
         <Reveal className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-border pb-2 text-xs text-muted-foreground">
           <p aria-live="polite" aria-atomic="true" className="tabular-nums">
             {countLabel}
@@ -235,7 +233,7 @@ export function HomePage({ location }: { location: AppLocation }) {
 
       <section
         id="categories"
-        className="mx-auto max-w-5xl scroll-mt-16 border-t border-border px-6 py-10"
+        className="mx-auto max-w-5xl scroll-mt-28 border-t border-border px-6 py-10 md:scroll-mt-16"
       >
         <Reveal>
           <h2 className="text-lg font-semibold tracking-tight">{t("browseCategoriesTitle")}</h2>
@@ -243,7 +241,6 @@ export function HomePage({ location }: { location: AppLocation }) {
         </Reveal>
         <div className="mt-4 grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
           {categories.map((category) => {
-            const Icon = categoryIcon(category.icon);
             const label = locale === "de" ? category.labelDe : category.label;
             return (
               <a
@@ -251,7 +248,7 @@ export function HomePage({ location }: { location: AppLocation }) {
                 href={routePath({ name: "category", category: category.id }, locale)}
                 className="flex items-center gap-2.5 border-b border-border py-2.5 text-[13px] transition-colors hover:text-foreground"
               >
-                <Icon aria-hidden="true" className="h-4 w-4 shrink-0 text-muted-foreground" />
+                <Lunicon name={category.icon} className="h-4 w-4 shrink-0 text-muted-foreground" />
                 <span className="min-w-0 flex-1 truncate text-foreground">{label}</span>
                 <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
                   {CATEGORY_COUNTS.get(category.id) ?? 0}

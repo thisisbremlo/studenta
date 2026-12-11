@@ -1,3 +1,5 @@
+import type { LuniconName } from "@/components/lunicons/paths";
+
 export type Category =
   | "development"
   | "ai"
@@ -32,24 +34,29 @@ export interface Benefit {
   featured?: boolean;
 }
 
-export const categories: { id: Category; label: string; labelDe: string; icon: string }[] = [
-  { id: "development", label: "Development", labelDe: "Entwicklung", icon: "Code2" },
-  { id: "ai", label: "AI & Coding", labelDe: "KI & Coding", icon: "Cpu" },
-  { id: "security", label: "Security", labelDe: "Sicherheit", icon: "Lock" },
-  { id: "productivity", label: "Productivity", labelDe: "Produktivität", icon: "LayoutGrid" },
-  { id: "design", label: "Design", labelDe: "Design", icon: "PenTool" },
-  { id: "entertainment", label: "Entertainment", labelDe: "Streaming", icon: "Headphones" },
-  { id: "cloud", label: "Cloud", labelDe: "Cloud", icon: "Cloud" },
-  { id: "learning", label: "Learning", labelDe: "Lernen", icon: "GraduationCap" },
-  { id: "shopping", label: "Shopping", labelDe: "Shopping", icon: "ShoppingBag" },
-  { id: "travel", label: "Travel", labelDe: "Reisen", icon: "Plane" },
-  { id: "food", label: "Food", labelDe: "Essen", icon: "UtensilsCrossed" },
-  { id: "finance", label: "Banking", labelDe: "Banking", icon: "Landmark" },
-  { id: "mobility", label: "Mobility", labelDe: "Mobilität", icon: "TrainFront" },
-  { id: "insurance", label: "Insurance", labelDe: "Versicherungen", icon: "ShieldCheck" },
-  { id: "fitness", label: "Fitness", labelDe: "Fitness", icon: "Dumbbell" },
-  { id: "culture", label: "Culture", labelDe: "Kultur", icon: "Theater" },
-  { id: "hardware", label: "Hardware", labelDe: "Hardware", icon: "Laptop" },
+export const categories: {
+  id: Category;
+  label: string;
+  labelDe: string;
+  icon: LuniconName;
+}[] = [
+  { id: "development", label: "Development", labelDe: "Entwicklung", icon: "code" },
+  { id: "ai", label: "AI & Coding", labelDe: "KI & Coding", icon: "cpu" },
+  { id: "security", label: "Security", labelDe: "Sicherheit", icon: "lock" },
+  { id: "productivity", label: "Productivity", labelDe: "Produktivität", icon: "layout-grid" },
+  { id: "design", label: "Design", labelDe: "Design", icon: "pen-tool" },
+  { id: "entertainment", label: "Entertainment", labelDe: "Streaming", icon: "headphones" },
+  { id: "cloud", label: "Cloud", labelDe: "Cloud", icon: "cloud" },
+  { id: "learning", label: "Learning", labelDe: "Lernen", icon: "graduation-cap" },
+  { id: "shopping", label: "Shopping", labelDe: "Shopping", icon: "shopping-bag" },
+  { id: "travel", label: "Travel", labelDe: "Reisen", icon: "plane" },
+  { id: "food", label: "Food", labelDe: "Essen", icon: "utensils" },
+  { id: "finance", label: "Banking", labelDe: "Banking", icon: "bank" },
+  { id: "mobility", label: "Mobility", labelDe: "Mobilität", icon: "train" },
+  { id: "insurance", label: "Insurance", labelDe: "Versicherungen", icon: "shield-check" },
+  { id: "fitness", label: "Fitness", labelDe: "Fitness", icon: "dumbbell" },
+  { id: "culture", label: "Culture", labelDe: "Kultur", icon: "ticket" },
+  { id: "hardware", label: "Hardware", labelDe: "Hardware", icon: "laptop" },
 ];
 
 export const benefits: Benefit[] = [

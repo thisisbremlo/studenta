@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { Check, ChevronDown } from "lucide-react";
+import { Lunicon } from "@/components/Lunicon";
 
 export interface FilterOption<T extends string> {
   value: T;
@@ -140,8 +140,8 @@ export function FilterMenu<T extends string>({
       >
         {icon}
         <span className="truncate">{selected?.label}</span>
-        <ChevronDown
-          aria-hidden="true"
+        <Lunicon
+          name="chevron-down"
           className={`h-3.5 w-3.5 shrink-0 opacity-60 transition-transform ${open ? "rotate-180" : ""}`}
         />
       </button>
@@ -181,7 +181,7 @@ export function FilterMenu<T extends string>({
                     {option.icon}
                     <span className="truncate">{option.label}</span>
                   </span>
-                  {isSelected && <Check aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />}
+                  {isSelected && <Lunicon name="check" className="h-3.5 w-3.5 shrink-0" />}
                 </li>
               );
             })}

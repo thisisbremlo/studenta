@@ -1,4 +1,4 @@
-import { ArrowLeft, Check, Plus } from "lucide-react";
+import { Lunicon } from "@/components/Lunicon";
 import { benefits, type Benefit } from "@/data/benefits";
 import { packs } from "@/data/editorial";
 import { addToChecklist, useChecklist } from "@/lib/checklist";
@@ -84,7 +84,7 @@ export function PackPage({ location, packId }: { location: AppLocation; packId: 
         href={routePath({ name: "packs" }, locale)}
         className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
       >
-        <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
+        <Lunicon name="arrow-left" className="h-3.5 w-3.5" />
         {t("packBack")}
       </a>
 
@@ -111,9 +111,9 @@ export function PackPage({ location, packId }: { location: AppLocation; packId: 
             }`}
           >
             {pending.length === 0 ? (
-              <Check aria-hidden="true" className="h-3.5 w-3.5" />
+              <Lunicon name="check" className="h-3.5 w-3.5" />
             ) : (
-              <Plus aria-hidden="true" className="h-3.5 w-3.5" />
+              <Lunicon name="plus" className="h-3.5 w-3.5" />
             )}
             {pending.length === 0 ? t("packAddedAll") : t("packAddAll")}
           </button>

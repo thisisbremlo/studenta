@@ -1,4 +1,4 @@
-import { Search } from "lucide-react";
+import { Lunicon } from "@/components/Lunicon";
 import type { Benefit } from "@/data/benefits";
 import type { Locale } from "@/lib/router";
 import { useLocale } from "@/i18n/locale";
@@ -17,7 +17,7 @@ export function OfferGrid({ offers, locale, emptyTitle, emptyHint }: OfferGridPr
   if (offers.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">
-        <Search aria-hidden="true" className="mb-3 h-5 w-5 text-muted-foreground/50" />
+        <Lunicon name="search" className="mb-3 h-5 w-5 text-muted-foreground/50" />
         <p className="text-sm font-medium text-foreground">{emptyTitle ?? t("noResults")}</p>
         <p className="mt-1 text-sm text-muted-foreground">{emptyHint ?? t("noResultsHint")}</p>
       </div>

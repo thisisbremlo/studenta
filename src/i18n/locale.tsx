@@ -68,42 +68,30 @@ const strings = {
     categoryTips: "What to know",
     categoryOtherTitle: "Other categories",
     checklistTitle: "My list",
-    checklistSubtitle: "Saved offers with their stated yearly value — stored only on this device.",
-    checklistEyebrow: "Saved for later",
+    checklistSubtitle: "Saved offers with their stated yearly value, stored only on this device.",
     checklistLocalOnly: "On this device only",
     checklistShare: "Share list",
     checklistShareText: "My saved student benefits on studenta.bremlo.uk",
     checklistSearchPlaceholder: "Search your list",
-    checklistStatSaved: "Offers",
-    checklistStatCategories: "Categories",
-    checklistStatFree: "Free",
     checklistSortRecent: "Recently saved",
     checklistSortValue: "Highest value",
-    checklistOpen: "View offer",
     checklistRemove: "Remove from list",
     checklistImported: "{count} offers imported from a shared list.",
     checklistImportedOne: "1 offer imported from a shared list.",
     checklistDismiss: "Dismiss",
     checklistShowing: "Showing {shown} of {total} offers",
     checklistEmptyStart: "Start with a pack",
-    checklistHowItWorks: "How saving works",
-    checklistStep1: "Save offers you want to compare.",
-    checklistStep2: "Review value and verification in one place.",
-    checklistStep3: "Claim the offer on the provider's site.",
     checklistEmpty: "Nothing saved yet",
-    checklistEmptyHint: "Use Save on any offer card to add it here.",
+    checklistEmptyHint:
+      "Use the bookmark on any offer. It shows up here with its stated value.",
     checklistClear: "Clear list",
     checklistCopy: "Copy link",
     checklistCopied: "Link copied",
-    checklistStated: "Stated value",
-    checklistNoStated: "No stated yearly value for these offers.",
-    checklistDisclaimer:
-      "Sum of the amounts the providers state, in their own currency. Monthly figures are annualised; amounts are not converted and not guaranteed.",
+    checklistValuesNote:
+      "Values are the providers' own figures. Check the current terms before you sign up.",
     checklistSave: "Add to my list",
     checklistSaved: "Saved",
-    checklistSaveShort: "Save",
     checklistBrowse: "Browse offers",
-    checklistPacks: "View study packs",
     cardDetails: "How to claim",
     cardLastChecked: "Checked: {date}",
     cardReport: "Report outdated info",
@@ -142,7 +130,7 @@ const strings = {
     toastUndo: "Undo",
     toastViewList: "View list",
     toastDismiss: "Dismiss",
-    toggleTheme: "Toggle theme",
+    themeDark: "Dark mode",
     languageLabel: "Language",
     seoHomeTitle: "studenta.bremlo.uk — Free & Discounted Student Benefits",
     seoHomeDescription:
@@ -212,42 +200,30 @@ const strings = {
     categoryTips: "Worauf du achten solltest",
     categoryOtherTitle: "Weitere Kategorien",
     checklistTitle: "Meine Liste",
-    checklistSubtitle: "Gespeicherte Angebote mit angegebenem Jahreswert — nur auf diesem Gerät.",
-    checklistEyebrow: "Für später gespeichert",
+    checklistSubtitle: "Gespeicherte Angebote mit angegebenem Jahreswert, nur auf diesem Gerät.",
     checklistLocalOnly: "Nur auf diesem Gerät",
     checklistShare: "Liste teilen",
     checklistShareText: "Meine gespeicherten Studenten-Vorteile auf studenta.bremlo.uk",
     checklistSearchPlaceholder: "Liste durchsuchen",
-    checklistStatSaved: "Angebote",
-    checklistStatCategories: "Kategorien",
-    checklistStatFree: "Kostenlos",
     checklistSortRecent: "Zuletzt gespeichert",
     checklistSortValue: "Höchster Wert",
-    checklistOpen: "Angebot ansehen",
     checklistRemove: "Aus der Liste entfernen",
     checklistImported: "{count} Angebote aus einer geteilten Liste übernommen.",
     checklistImportedOne: "1 Angebot aus einer geteilten Liste übernommen.",
     checklistDismiss: "Schließen",
     checklistShowing: "{shown} von {total} Angeboten",
     checklistEmptyStart: "Mit einem Paket starten",
-    checklistHowItWorks: "So funktioniert das Speichern",
-    checklistStep1: "Speichere Angebote, die du vergleichen willst.",
-    checklistStep2: "Prüfe Wert und Nachweis an einem Ort.",
-    checklistStep3: "Löse das Angebot auf der Anbieterseite ein.",
     checklistEmpty: "Noch nichts gespeichert",
-    checklistEmptyHint: "Nutze „Merken“ auf einer Angebotskarte, um sie hier abzulegen.",
+    checklistEmptyHint:
+      "Tippe bei einem Angebot auf das Lesezeichen. Es erscheint hier mit seinem angegebenen Wert.",
     checklistClear: "Liste leeren",
     checklistCopy: "Link kopieren",
     checklistCopied: "Link kopiert",
-    checklistStated: "Angegebener Wert",
-    checklistNoStated: "Für diese Angebote ist kein Jahreswert angegeben.",
-    checklistDisclaimer:
-      "Summe der von den Anbietern genannten Beträge in ihrer jeweiligen Währung. Monatsbeträge sind auf das Jahr hochgerechnet; nicht umgerechnet und nicht garantiert.",
+    checklistValuesNote:
+      "Die Werte stammen von den Anbietern. Prüfe die aktuellen Konditionen vor dem Abschluss.",
     checklistSave: "Zu meiner Liste",
     checklistSaved: "Gespeichert",
-    checklistSaveShort: "Merken",
     checklistBrowse: "Angebote durchsuchen",
-    checklistPacks: "Studien-Pakete ansehen",
     cardDetails: "So bekommst du es",
     cardLastChecked: "Geprüft: {date}",
     cardReport: "Veraltete Angabe melden",
@@ -286,7 +262,7 @@ const strings = {
     toastUndo: "Rückgängig",
     toastViewList: "Liste ansehen",
     toastDismiss: "Schließen",
-    toggleTheme: "Design wechseln",
+    themeDark: "Dunkles Design",
     languageLabel: "Sprache",
     seoHomeTitle: "studenta.bremlo.uk — Gratis & vergünstigte Studenten-Vorteile",
     seoHomeDescription:
@@ -318,11 +294,21 @@ interface LocaleContextValue {
 
 const LocaleContext = createContext<LocaleContextValue | null>(null);
 
+/** Stored language choice; the first-visit script in index.html reads the same key. */
+const LOCALE_KEY = "studenta:locale";
+
 export function LocaleProvider({ locale, children }: { locale: Locale; children: ReactNode }) {
   const location = useLocation();
 
   const setLocale = (next: Locale) => {
     if (next === locale) return;
+    // An explicit choice beats the browser language on the next visit.
+    // Keep this key in sync with the first-visit script in index.html.
+    try {
+      window.localStorage.setItem(LOCALE_KEY, next);
+    } catch {
+      // Private mode: the choice still applies to this page view.
+    }
     const target = routePath(location.route, next);
     navigate(`${target}${location.search}`);
   };

@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { BookmarkCheck, Trash2, X } from "lucide-react";
+import { Lunicon } from "@/components/Lunicon";
 import { useLocale } from "@/i18n/locale";
 import { routePath, useLocation } from "@/lib/router";
 import {
@@ -33,7 +33,7 @@ export function ChecklistToast() {
         ? t("toastRemoved")
         : t("toastCleared");
 
-  const Icon = feedback.kind === "saved" ? BookmarkCheck : Trash2;
+  const iconName = feedback.kind === "saved" ? "bookmark-check" : "trash";
 
   return (
     <div className="fixed inset-x-4 bottom-4 z-[70] sm:left-auto sm:right-6 sm:w-[23rem]">
@@ -49,7 +49,7 @@ export function ChecklistToast() {
               : "bg-muted text-muted-foreground"
           }`}
         >
-          <Icon aria-hidden="true" className="h-4 w-4" />
+          <Lunicon name={iconName} className="h-4 w-4" />
         </span>
 
         <div className="min-w-0 flex-1">
@@ -80,7 +80,7 @@ export function ChecklistToast() {
           aria-label={t("toastDismiss")}
           className="-mr-1 -mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
         >
-          <X aria-hidden="true" className="h-3.5 w-3.5" />
+          <Lunicon name="x" className="h-3.5 w-3.5" />
         </button>
       </div>
     </div>

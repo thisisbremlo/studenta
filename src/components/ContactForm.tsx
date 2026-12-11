@@ -1,5 +1,5 @@
 import { useId, useRef, useState, type ChangeEvent, type FormEvent } from "react";
-import { AlertTriangle, CheckCircle2, Loader2, Send } from "lucide-react";
+import { Lunicon } from "@/components/Lunicon";
 import { useLocale } from "@/i18n/locale";
 
 const WEBHOOK = "https://grabby.savault.de/submit";
@@ -127,7 +127,7 @@ export function ContactForm({
     >
       {status === "sent" ? (
         <div role="status" className="flex items-start gap-3">
-          <CheckCircle2 aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-ink" />
+          <Lunicon name="check-circle" className="mt-0.5 h-5 w-5 shrink-0 text-ink" />
           <div className="text-sm">
             <p className="font-medium text-foreground">
               {de ? "Nachricht gesendet." : "Message sent."}
@@ -247,7 +247,7 @@ export function ContactForm({
               role="alert"
               className="flex items-start gap-2 rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs leading-relaxed text-amber-800 dark:text-amber-300"
             >
-              <AlertTriangle aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+              <Lunicon name="alert-triangle" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
               <span>
                 {error}
                 {status === "failed" && (
@@ -270,9 +270,9 @@ export function ContactForm({
               className="inline-flex h-9 items-center gap-2 rounded-md bg-primary px-4 text-[13px] font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {sending ? (
-                <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />
+                <Lunicon name="loader" className="h-4 w-4 animate-spin" />
               ) : (
-                <Send aria-hidden="true" className="h-4 w-4" />
+                <Lunicon name="send" className="h-4 w-4" />
               )}
               {sending ? (de ? "Wird gesendet…" : "Sending…") : de ? "Nachricht senden" : "Send message"}
             </button>

@@ -1,24 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import {
-  ArrowRight,
-  Download,
-  Lock,
-  Search,
-  Share2,
-  Trash2,
-  X,
-} from "lucide-react";
+import { Lunicon } from "@/components/Lunicon";
 import { benefits, categories, type Category } from "@/data/benefits";
 import { packs } from "@/data/editorial";
 import { addToChecklist, clearChecklist, useChecklist } from "@/lib/checklist";
-import {
-  annualStatedValue,
-  categoryLabel,
-  formatMoney,
-  localizedBenefit,
-  sumStatedValues,
-} from "@/lib/offers";
-import { replaceUrl, routePath, type AppLocation } from "@/lib/router";
+import { annualStatedValue, categoryLabel, localizedBenefit } from "@/lib/offers";
+import { replaceUrl, routePath, type AppLocation, type Locale } from "@/lib/router";
 import { usePageMeta } from "@/lib/seo";
 import { useMounted } from "@/lib/useMounted";
 import { useLocale } from "@/i18n/locale";
@@ -71,14 +57,9 @@ export function ChecklistPage({ location }: { location: AppLocation }) {
   );
 
   const hasSaved = savedOffers.length > 0;
-  const totals = sumStatedValues(savedOffers);
-  const parts: string[] = [];
-  if (totals.EUR > 0) parts.push(formatMoney(totals.EUR, "EUR", locale));
-  if (totals.USD > 0) parts.push(formatMoney(totals.USD, "USD", locale));
 
-  const categoryCount = new Set(savedOffers.map((offer) => offer.category)).size;
-  const freeCount = savedOffers.filter((offer) => offer.pricing === "free").length;
-  const hasFilters = query.trim().length > 0 || category !== "all" || sort !== "recent";
+  // A sort never hides a row, so only a query or a category counts as narrowing.
+  const narrowed = query.trim().length > 0 || category !== "all";
 
   const presentCategories = useMemo(
     () =>
@@ -173,62 +154,54 @@ export function ChecklistPage({ location }: { location: AppLocation }) {
     await copyLink();
   };
 
+  const countLabel =
+    savedOffers.length === 1
+      ? t("resultsCountOne")
+      : t("resultsCount", { count: savedOffers.length });
+
   return (
     <div className="mx-auto max-w-5xl px-6 py-10">
-      <div className="flex flex-wrap items-start justify-between gap-4">
+      <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-border pb-4">
         <div>
-          <div className="flex items-baseline gap-2">
-            <h1 className="text-2xl font-semibold tracking-tight">{t("checklistTitle")}</h1>
-            {hasSaved && (
-              <span className="text-sm tabular-nums text-muted-foreground">
-                {savedOffers.length}
-              </span>
-            )}
-          </div>
-          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            {t("checklistSubtitle")}
+          <h1 className="text-2xl font-semibold tracking-tight">{t("checklistTitle")}</h1>
+          <p className="mt-1.5 text-[12px] text-muted-foreground">
+            {hasSaved ? `${countLabel} · ${t("checklistLocalOnly")}` : t("checklistLocalOnly")}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
-            <Lock aria-hidden="true" className="h-3.5 w-3.5" />
-            {t("checklistLocalOnly")}
-          </span>
-          {hasSaved && (
-            <>
-              <button
-                type="button"
-                onClick={shareList}
-                className="inline-flex h-8 items-center gap-1.5 rounded-md bg-primary px-3 text-[12px] font-medium text-primary-foreground transition-opacity hover:opacity-90"
-              >
-                <Share2 aria-hidden="true" className="h-3.5 w-3.5" />
-                {copied ? t("checklistCopied") : t("checklistShare")}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  clearChecklist();
-                  setImportedCount(0);
-                  resetFilters();
-                }}
-                className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-[12px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-              >
-                <Trash2 aria-hidden="true" className="h-3.5 w-3.5" />
-                {t("checklistClear")}
-              </button>
-            </>
-          )}
-        </div>
-      </div>
+        {hasSaved && (
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={shareList}
+              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border px-2.5 text-[12px] font-medium text-foreground transition-colors hover:bg-accent"
+            >
+              <Lunicon name="share" className="h-3.5 w-3.5" />
+              {copied ? t("checklistCopied") : t("checklistShare")}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                clearChecklist();
+                setImportedCount(0);
+                resetFilters();
+              }}
+              className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-[12px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+            >
+              <Lunicon name="trash" className="h-3.5 w-3.5" />
+              {t("checklistClear")}
+            </button>
+          </div>
+        )}
+      </header>
 
       {importedCount > 0 && (
         <div
           role="status"
-          className="mt-4 flex items-start gap-2.5 rounded-lg border border-border bg-secondary/60 px-3 py-2.5 text-[13px]"
+          className="mt-4 flex items-center gap-2 text-[12px] text-muted-foreground"
         >
-          <Download aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
-          <p className="flex-1 text-muted-foreground">
+          <Lunicon name="download" className="h-3.5 w-3.5 shrink-0" />
+          <p className="flex-1">
             {importedCount === 1
               ? t("checklistImportedOne")
               : t("checklistImported", { count: importedCount })}
@@ -237,44 +210,19 @@ export function ChecklistPage({ location }: { location: AppLocation }) {
             type="button"
             onClick={() => setImportedCount(0)}
             aria-label={t("checklistDismiss")}
-            className="-mr-1 -mt-1 inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+            className="-my-1 inline-flex h-6 w-6 items-center justify-center rounded-md transition-colors hover:bg-accent hover:text-foreground"
           >
-            <X aria-hidden="true" className="h-3.5 w-3.5" />
+            <Lunicon name="x" className="h-3.5 w-3.5" />
           </button>
         </div>
       )}
 
       {hasSaved ? (
         <>
-          <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-2 border-y border-border py-3">
-            {[
-              { label: t("checklistStatSaved"), value: savedOffers.length },
-              { label: t("checklistStatCategories"), value: categoryCount },
-              { label: t("checklistStatFree"), value: freeCount },
-            ].map((stat) => (
-              <div key={stat.label} className="flex items-baseline gap-2">
-                <dt className="text-[12px] text-muted-foreground">{stat.label}</dt>
-                <dd className="text-sm font-medium tabular-nums text-foreground">{stat.value}</dd>
-              </div>
-            ))}
-          </dl>
-
-          <div className="mt-3 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-            <div className="max-w-xl">
-              <p className="text-[12px] font-medium text-foreground">{t("checklistStated")}</p>
-              <p className="mt-0.5 text-[11px] leading-relaxed text-muted-foreground">
-                {parts.length > 0 ? t("checklistDisclaimer") : t("checklistNoStated")}
-              </p>
-            </div>
-            <p className="shrink-0 text-lg font-medium tabular-nums text-ink">
-              {parts.length > 0 ? parts.join(" + ") : "—"}
-            </p>
-          </div>
-
-          <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-center">
-            <div className="relative flex-1">
-              <Search
-                aria-hidden="true"
+          <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-center">
+            <div className="relative sm:max-w-xs sm:flex-1">
+              <Lunicon
+                name="search"
                 className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
               />
               <input
@@ -301,7 +249,7 @@ export function ChecklistPage({ location }: { location: AppLocation }) {
                 onChange={setSort}
                 active={sort !== "recent"}
               />
-              {hasFilters && (
+              {narrowed && (
                 <button
                   type="button"
                   onClick={resetFilters}
@@ -312,100 +260,92 @@ export function ChecklistPage({ location }: { location: AppLocation }) {
               )}
             </div>
           </div>
-          <p aria-live="polite" className="mt-2 text-[11px] tabular-nums text-muted-foreground">
-            {t("checklistShowing", { shown: visibleOffers.length, total: savedOffers.length })}
-          </p>
+
+          {narrowed && savedOffers.length > 1 && (
+            <p aria-live="polite" className="mt-2 text-[11px] tabular-nums text-muted-foreground">
+              {t("checklistShowing", {
+                shown: visibleOffers.length,
+                total: savedOffers.length,
+              })}
+            </p>
+          )}
 
           {visibleOffers.length > 0 ? (
-            <div className="mt-2 divide-y divide-border border-t border-border">
-              {visibleOffers.map((offer) => (
-                <SavedOfferRow key={offer.id} benefit={offer} locale={locale} />
-              ))}
-            </div>
+            <>
+              <div className="mt-3 divide-y divide-border border-t border-border">
+                {visibleOffers.map((offer) => (
+                  <SavedOfferRow key={offer.id} benefit={offer} locale={locale} />
+                ))}
+              </div>
+              <p className="mt-4 max-w-xl text-[11px] leading-relaxed text-muted-foreground">
+                {t("checklistValuesNote")}
+              </p>
+            </>
           ) : (
-            <div className="mt-4 flex flex-col items-center justify-center py-14 text-center">
-              <Search aria-hidden="true" className="mb-3 h-5 w-5 text-muted-foreground/50" />
+            <div className="py-12 text-center">
               <p className="text-sm font-medium text-foreground">{t("noResults")}</p>
-              <p className="mt-1 max-w-sm text-sm text-muted-foreground">{t("noResultsHint")}</p>
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="mt-4 rounded-md border border-border px-3 py-1.5 text-[12px] font-medium text-foreground transition-colors hover:bg-accent"
-              >
-                {t("clearFilters")}
-              </button>
+              <p className="mt-1 text-[13px] text-muted-foreground">{t("noResultsHint")}</p>
             </div>
           )}
         </>
       ) : (
-        <div className="mt-8 grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-          <div>
-            <h2 className="text-xl font-semibold tracking-tight">{t("checklistEmpty")}</h2>
-            <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
-              {t("checklistEmptyHint")}
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <a
-                href={`${routePath({ name: "home" }, locale)}#offers`}
-                className="inline-flex h-8 items-center gap-1.5 rounded-md bg-primary px-3 text-[12px] font-medium text-primary-foreground transition-opacity hover:opacity-90"
-              >
-                {t("checklistBrowse")}
-                <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
-              </a>
-              <a
-                href={routePath({ name: "packs" }, locale)}
-                className="inline-flex h-8 items-center rounded-md border border-border px-3 text-[12px] font-medium text-foreground transition-colors hover:bg-accent"
-              >
-                {t("checklistPacks")}
-              </a>
-            </div>
-
-            <ol className="mt-8 space-y-2 border-t border-border pt-4">
-              {[t("checklistStep1"), t("checklistStep2"), t("checklistStep3")].map((step, index) => (
-                <li key={step} className="flex gap-3 text-[12px] leading-relaxed text-muted-foreground">
-                  <span className="font-mono tabular-nums text-muted-foreground/70">{index + 1}</span>
-                  <span>{step}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <div>
-            <p className="text-[12px] font-medium text-foreground">{t("checklistEmptyStart")}</p>
-            <div className="mt-2 divide-y divide-border border-y border-border">
-              {packs.slice(0, 3).map((pack) => (
-                <a
-                  key={pack.id}
-                  href={routePath({ name: "pack", id: pack.id }, locale)}
-                  className="group flex items-center justify-between gap-3 py-2.5 transition-colors hover:text-foreground"
-                >
-                  <span className="min-w-0">
-                    <span className="block truncate text-[13px] font-medium text-foreground">
-                      {locale === "de" ? pack.titleDe : pack.title}
-                    </span>
-                    <span className="mt-0.5 block truncate text-[11px] text-muted-foreground">
-                      {locale === "de" ? pack.audienceDe : pack.audience}
-                    </span>
-                  </span>
-                  <span className="inline-flex shrink-0 items-center gap-1 text-[11px] tabular-nums text-muted-foreground">
-                    {pack.offerIds.length}
-                    <ArrowRight
-                      aria-hidden="true"
-                      className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
-                    />
-                  </span>
-                </a>
-              ))}
-            </div>
-            <a
-              href={routePath({ name: "packs" }, locale)}
-              className="mt-3 inline-block text-[12px] text-muted-foreground underline underline-offset-2 transition-colors hover:text-foreground"
-            >
-              {t("packsAll")}
-            </a>
-          </div>
-        </div>
+        <ChecklistEmptyState locale={locale} />
       )}
     </div>
+  );
+}
+
+/** Empty state: one plain explanation, one action, and three packs to start from. */
+function ChecklistEmptyState({ locale }: { locale: Locale }) {
+  const { t } = useLocale();
+
+  return (
+    <>
+      <div className="mt-12 max-w-md">
+        <h2 className="text-base font-medium text-foreground">{t("checklistEmpty")}</h2>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          {t("checklistEmptyHint")}
+        </p>
+        <a
+          href={`${routePath({ name: "home" }, locale)}#offers`}
+          className="mt-5 inline-flex h-8 items-center gap-1.5 rounded-md bg-primary px-3 text-[12px] font-medium text-primary-foreground transition-opacity hover:opacity-90"
+        >
+          {t("checklistBrowse")}
+          <Lunicon name="arrow-right" className="h-3.5 w-3.5" />
+        </a>
+      </div>
+
+      <section className="mt-12 max-w-xl border-t border-border pt-4">
+        <h2 className="text-[12px] font-medium text-foreground">{t("checklistEmptyStart")}</h2>
+        <ul className="mt-1 divide-y divide-border">
+          {packs.slice(0, 3).map((pack) => (
+            <li key={pack.id}>
+              <a
+                href={routePath({ name: "pack", id: pack.id }, locale)}
+                className="group flex items-baseline justify-between gap-4 py-2.5"
+              >
+                <span className="min-w-0">
+                  <span className="block text-[13px] text-foreground underline-offset-2 group-hover:underline">
+                    {locale === "de" ? pack.titleDe : pack.title}
+                  </span>
+                  <span className="mt-0.5 line-clamp-2 block text-[11px] leading-relaxed text-muted-foreground sm:line-clamp-1">
+                    {locale === "de" ? pack.audienceDe : pack.audience}
+                  </span>
+                </span>
+                <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">
+                  {t("packOfferCount", { count: pack.offerIds.length })}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a
+          href={routePath({ name: "packs" }, locale)}
+          className="mt-3 inline-block text-[12px] text-muted-foreground underline underline-offset-2 transition-colors hover:text-foreground"
+        >
+          {t("packsAll")}
+        </a>
+      </section>
+    </>
   );
 }
