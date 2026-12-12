@@ -124,7 +124,7 @@
 /* A short desktop window still keeps three lines of text and a few rows. */
 @media (max-height: 720px) and (min-width: 640px) {
   .offer-band {
-    height: 300px;
+    height: 284px;
   }
 }
 

@@ -127,7 +127,7 @@ export function OfferList({
     <div>
       <div ref={cardRef} className="sticky z-30" style={{ top: pinTop }}>
         {/* The band keeps one height, so a swap never moves the list below it. */}
-        <div className="offer-band relative flex h-[clamp(320px,46vh,420px)] flex-col bg-background pb-3 sm:h-[clamp(260px,36vh,392px)]">
+        <div className="offer-band relative flex h-[clamp(300px,46vh,420px)] flex-col bg-background pb-3 pt-3.5 sm:h-[clamp(288px,33vh,352px)]">
           <div
             key={active.id}
             className="offer-in flex min-h-0 max-h-full flex-col rounded-xl border hairline bg-card p-4 sm:p-5"
@@ -224,7 +224,7 @@ function OfferDetail({ benefit, locale, onReport }: OfferDetailProps) {
       );
       const margin = parseFloat(getComputedStyle(el).marginTop) || 0;
       // The band keeps one height, so the room does not move with the text.
-      const limit = band ? band.clientHeight - 12 : card.clientHeight;
+      const limit = band ? band.clientHeight - 26 : card.clientHeight;
       const room = limit - padding - rest - margin;
       if (natural > room + 2) {
         const next = `${Math.max(1, Math.floor(room / line)) * line}px`;

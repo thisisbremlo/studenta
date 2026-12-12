@@ -154,7 +154,7 @@ export function ContactForm({
           </div>
         </div>
       ) : (
-        <form noValidate onSubmit={onSubmit} className="relative space-y-4">
+        <form noValidate onSubmit={onSubmit} className="relative space-y-3 sm:space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor={`${formId}-name`} className={LABEL_CLASS}>
@@ -216,7 +216,7 @@ export function ContactForm({
               id={`${formId}-message`}
               name="message"
               required
-                              rows={7}
+                              rows={embedded ? 4 : 7}
               maxLength={4000}
               value={values.message}
               onChange={update("message")}
@@ -291,11 +291,13 @@ export function ContactForm({
             </p>
           </div>
 
-          <p className="text-[11px] leading-relaxed text-muted-foreground/80">
-            {de
-              ? "Deine Angaben werden nur zur Bearbeitung der Anfrage genutzt, nicht für Werbung und nicht weitergegeben. Der Spamschutz läuft lokal in deinem Browser."
-              : "Your details are used only to answer your message — no marketing, no sharing. The spam check runs locally in your browser."}
-          </p>
+          {!embedded && (
+            <p className="text-[11px] leading-relaxed text-muted-foreground/80">
+              {de
+                ? "Deine Angaben werden nur zur Bearbeitung der Anfrage genutzt, nicht für Werbung und nicht weitergegeben. Der Spamschutz läuft lokal in deinem Browser."
+                : "Your details are used only to answer your message — no marketing, no sharing. The spam check runs locally in your browser."}
+            </p>
+          )}
         </form>
       )}
     </div>

@@ -49,9 +49,9 @@ export function ContactDialog({
       ref={dialogRef}
       onClick={handleBackdropClick}
       aria-labelledby="contact-dialog-title"
-      className="w-[calc(100%-2rem)] max-w-xl rounded-xl border border-border bg-card p-0 text-foreground shadow-2xl backdrop:bg-black/45"
+      className="w-[calc(100%-1.5rem)] max-w-xl rounded-xl border border-border bg-card p-0 text-foreground shadow-2xl backdrop:bg-black/45"
     >
-      <div className="max-h-[85vh] overflow-y-auto p-5">
+      <div className="max-h-[min(80dvh,620px)] overflow-y-auto p-4 sm:p-5">
         <div className="mb-2 flex items-start justify-between gap-3">
           <h2 id="contact-dialog-title" className="text-[15px] font-medium text-foreground">
             {title}
