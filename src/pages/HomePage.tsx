@@ -233,7 +233,7 @@ export function HomePage({ location }: { location: AppLocation }) {
       {/* One line of controls, read as a sentence. */}
       <div
         ref={barRef}
-        className="relative sticky top-14 z-40 mt-6 border-y hairline bg-background/85 backdrop-blur sm:mt-10"
+        className="relative sticky top-14 z-40 mt-6 border-y hairline bg-background sm:mt-10"
       >
         <div className="no-scrollbar mx-auto flex max-w-6xl flex-nowrap items-center gap-x-2 overflow-x-auto px-5 py-1.5 sm:flex-wrap sm:overflow-visible">
           <FilterMenu
@@ -345,7 +345,7 @@ export function HomePage({ location }: { location: AppLocation }) {
         </div>
 
         {/* The open card pins under the filter line, not under the header. */}
-        <OfferList offers={filtered} locale={locale} pinTop={`${56 + barHeight + 2}px`} />
+        <OfferList offers={filtered} locale={locale} pinTop={`${56 + barHeight}px`} />
       </section>
 
       <section
