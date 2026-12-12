@@ -38,7 +38,8 @@ export function OfferRing({ cards }: { cards: RingCard[] }) {
       const turn = reduced ? 0 : window.scrollY * 0.0012;
 
       for (let i = 0; i < els.length; i += 1) {
-        const angle = turn + i * step;
+        // Cards come to the front in the order they are written.
+        const angle = turn - i * step;
         const x = radius * Math.sin(angle);
         const z = radius * (Math.cos(angle) - 1);
         const el = els[i];
@@ -53,7 +54,7 @@ export function OfferRing({ cards }: { cards: RingCard[] }) {
         el.tabIndex = off ? -1 : 0;
       }
 
-      const next = ((Math.round(-turn / step) % els.length) + els.length) % els.length;
+      const next = ((Math.round(turn / step) % els.length) + els.length) % els.length;
       if (next !== frontRef.current) {
         frontRef.current = next;
         setFront(next);
