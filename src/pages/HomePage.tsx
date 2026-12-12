@@ -230,85 +230,105 @@ export function HomePage({ location }: { location: AppLocation }) {
       {/* The three ways in and six offers, on a ring that turns with the scroll. */}
       <OfferRing cards={ringCards} />
 
-      {/* One line of controls, read as a sentence. */}
-      <div
-        ref={barRef}
-        className="relative sticky top-14 z-40 mt-6 border-y hairline bg-background sm:mt-10"
-      >
-        <div className="no-scrollbar mx-auto flex max-w-6xl flex-nowrap items-center gap-x-2 overflow-x-auto px-5 py-1.5 sm:flex-wrap sm:overflow-visible">
-          <FilterMenu
-            variant="inline"
-            label={t("filterCategory")}
-            value={filters.category}
-            options={categoryOptions}
-            onChange={(value) => update({ category: value })}
-            active={filters.category !== "all"}
-          />
-          <span className="shrink-0 text-[14px] text-muted-foreground">{t("barFrom")}</span>
-          <FilterMenu
-            variant="inline"
-            label={t("filterRegion")}
-            value={filters.region}
-            options={regionOptions}
-            onChange={(value) => update({ region: value })}
-            active={filters.region !== "all"}
-          />
-          <span className="shrink-0 text-[14px] text-muted-foreground">{t("barBy")}</span>
-          <FilterMenu
-            variant="inline"
-            label={t("filterSort")}
-            value={filters.sort}
-            options={sortOptions}
-            onChange={(value) => update({ sort: value })}
-            active={filters.sort !== "default"}
-          />
-
-          <span aria-hidden="true" className="mx-1 h-4 w-px shrink-0 bg-border" />
-
-          <span className="shrink-0 text-[14px] text-muted-foreground">{t("filterPricing")}</span>
-          <FilterMenu
-            variant="inline"
-            label={t("filterPricing")}
-            value={filters.pricing}
-            options={pricingOptions}
-            onChange={(value) => update({ pricing: value })}
-            active={filters.pricing !== "all"}
-          />
-          <span className="shrink-0 text-[14px] text-muted-foreground">{t("filterVerification")}</span>
-          <FilterMenu
-            variant="inline"
-            label={t("filterVerification")}
-            value={filters.verification}
-            options={verificationOptions}
-            onChange={(value) => update({ verification: value })}
-            active={filters.verification !== "all"}
-          />
-        </div>
-        {/* On a phone the line stays one row: the fade and the chevron say it runs on. */}
+      <div>
+        {/* One line of controls, read as a sentence. */}
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 flex w-12 items-center justify-end bg-gradient-to-l from-background via-background/85 to-transparent pr-1 sm:hidden"
+          ref={barRef}
+          className="relative sticky top-14 z-40 mt-6 border-y hairline bg-background sm:mt-10"
         >
-          <Lunicon name="chevron-down" className="h-3.5 w-3.5 -rotate-90 text-muted-foreground" />
-        </div>
-      </div>
+          <div className="no-scrollbar mx-auto flex max-w-6xl flex-nowrap items-center gap-x-2 overflow-x-auto px-5 py-1.5 sm:flex-wrap sm:overflow-visible">
+            <FilterMenu
+              variant="inline"
+              label={t("filterCategory")}
+              value={filters.category}
+              options={categoryOptions}
+              onChange={(value) => update({ category: value })}
+              active={filters.category !== "all"}
+            />
+            <span className="shrink-0 text-[14px] text-muted-foreground">{t("barFrom")}</span>
+            <FilterMenu
+              variant="inline"
+              label={t("filterRegion")}
+              value={filters.region}
+              options={regionOptions}
+              onChange={(value) => update({ region: value })}
+              active={filters.region !== "all"}
+            />
+            <span className="shrink-0 text-[14px] text-muted-foreground">{t("barBy")}</span>
+            <FilterMenu
+              variant="inline"
+              label={t("filterSort")}
+              value={filters.sort}
+              options={sortOptions}
+              onChange={(value) => update({ sort: value })}
+              active={filters.sort !== "default"}
+            />
 
-      <section id="offers" className="mx-auto max-w-6xl scroll-mt-28 px-5">
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-4">
-          <p aria-live="polite" aria-atomic="true" className="text-[13px] tabular-nums text-muted-foreground">
-            {countLabel}
-          </p>
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            {hasActiveFilters(filters) && (
-              <button
-                type="button"
-                onClick={() => setFilters(DEFAULT_FILTERS)}
-                className="inline-flex h-8 items-center rounded-md border border-border bg-card px-2.5 text-[12px] font-medium text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              >
-                {t("clearFilters")}
-              </button>
-            )}
-            <label className="relative hidden items-center md:flex">
+            <span aria-hidden="true" className="mx-1 h-4 w-px shrink-0 bg-border" />
+
+            <span className="shrink-0 text-[14px] text-muted-foreground">{t("filterPricing")}</span>
+            <FilterMenu
+              variant="inline"
+              label={t("filterPricing")}
+              value={filters.pricing}
+              options={pricingOptions}
+              onChange={(value) => update({ pricing: value })}
+              active={filters.pricing !== "all"}
+            />
+            <span className="shrink-0 text-[14px] text-muted-foreground">{t("filterVerification")}</span>
+            <FilterMenu
+              variant="inline"
+              label={t("filterVerification")}
+              value={filters.verification}
+              options={verificationOptions}
+              onChange={(value) => update({ verification: value })}
+              active={filters.verification !== "all"}
+            />
+          </div>
+          {/* On a phone the line stays one row: the fade and the chevron say it runs on. */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 flex w-12 items-center justify-end bg-gradient-to-l from-background via-background/85 to-transparent pr-1 sm:hidden"
+          >
+            <Lunicon name="chevron-down" className="h-3.5 w-3.5 -rotate-90 text-muted-foreground" />
+          </div>
+        </div>
+
+        <section id="offers" className="mx-auto max-w-6xl scroll-mt-28 px-5">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-4">
+            <p aria-live="polite" aria-atomic="true" className="text-[13px] tabular-nums text-muted-foreground">
+              {countLabel}
+            </p>
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              {hasActiveFilters(filters) && (
+                <button
+                  type="button"
+                  onClick={() => setFilters(DEFAULT_FILTERS)}
+                  className="inline-flex h-8 items-center rounded-md border border-border bg-card px-2.5 text-[12px] font-medium text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                >
+                  {t("clearFilters")}
+                </button>
+              )}
+              <label className="relative hidden items-center md:flex">
+                <Lunicon
+                  name="search"
+                  className="pointer-events-none absolute left-0 h-4 w-4 text-muted-foreground"
+                />
+                <input
+                  type="search"
+                  value={filters.q}
+                  onChange={(event) => update({ q: event.target.value })}
+                  placeholder={t("searchPlaceholder")}
+                  aria-label={t("searchLabel")}
+                  autoComplete="off"
+                  className="h-9 w-44 border-b border-transparent bg-transparent pl-6 pr-1 text-[14px] outline-none transition-colors placeholder:text-muted-foreground focus:border-foreground/30 [&::-webkit-search-cancel-button]:hidden"
+                />
+              </label>
+            </div>
+          </div>
+
+          <div className="pb-6 md:hidden">
+            <label className="relative flex items-center">
               <Lunicon
                 name="search"
                 className="pointer-events-none absolute left-0 h-4 w-4 text-muted-foreground"
@@ -320,33 +340,15 @@ export function HomePage({ location }: { location: AppLocation }) {
                 placeholder={t("searchPlaceholder")}
                 aria-label={t("searchLabel")}
                 autoComplete="off"
-                className="h-9 w-44 border-b border-transparent bg-transparent pl-6 pr-1 text-[14px] outline-none transition-colors placeholder:text-muted-foreground focus:border-foreground/30 [&::-webkit-search-cancel-button]:hidden"
+                className="h-10 w-full border-b hairline bg-transparent pl-6 pr-1 text-[14px] outline-none transition-colors placeholder:text-muted-foreground focus:border-foreground/30 [&::-webkit-search-cancel-button]:hidden"
               />
             </label>
           </div>
-        </div>
 
-        <div className="pb-6 md:hidden">
-          <label className="relative flex items-center">
-            <Lunicon
-              name="search"
-              className="pointer-events-none absolute left-0 h-4 w-4 text-muted-foreground"
-            />
-            <input
-              type="search"
-              value={filters.q}
-              onChange={(event) => update({ q: event.target.value })}
-              placeholder={t("searchPlaceholder")}
-              aria-label={t("searchLabel")}
-              autoComplete="off"
-              className="h-10 w-full border-b hairline bg-transparent pl-6 pr-1 text-[14px] outline-none transition-colors placeholder:text-muted-foreground focus:border-foreground/30 [&::-webkit-search-cancel-button]:hidden"
-            />
-          </label>
-        </div>
-
-        {/* The open card pins under the filter line, not under the header. */}
-        <OfferList offers={filtered} locale={locale} pinTop={`${56 + barHeight}px`} />
-      </section>
+          {/* The open card pins under the filter line, not under the header. */}
+          <OfferList offers={filtered} locale={locale} pinTop={`${56 + barHeight}px`} />
+        </section>
+      </div>
 
       <section
         id="categories"
