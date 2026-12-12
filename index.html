@@ -51,8 +51,8 @@
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="apple-touch-icon" href="/logo.svg" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#171311" />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#fcfcfc" />
+    <meta name="color-scheme" content="light dark" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -132,11 +132,11 @@
   <body>
     <div id="root"></div>
     <script>
-      // Apply theme before first paint (default: dark). Key matches src/lib/theme.ts.
+      // Apply theme before first paint (default: light). Key matches src/lib/theme.ts.
       try {
-        document.documentElement.classList.toggle("dark", localStorage.getItem("theme") !== "light");
+        document.documentElement.classList.toggle("dark", localStorage.getItem("theme") === "dark");
       } catch (error) {
-        document.documentElement.classList.add("dark");
+        document.documentElement.classList.remove("dark");
       }
     </script>
     <noscript>

@@ -17,9 +17,14 @@ export function LegalPage({
   usePageMeta(location);
 
   return (
-    <div className="mx-auto max-w-3xl px-6 py-12">
-      <h1 className="page-title mb-8">{heading}</h1>
-      {kind === "imprint" ? <ImprintContent /> : <PrivacyContent />}
+    <div className="mx-auto max-w-6xl px-5 py-10 sm:py-14">
+      <p className="text-[12px] text-muted-foreground">
+        {locale === "de" ? "Rechtliches" : "Legal"}
+      </p>
+      <h1 className="page-title mt-1.5">{heading}</h1>
+      <div className="mt-8 max-w-[68ch]">
+        {kind === "imprint" ? <ImprintContent /> : <PrivacyContent />}
+      </div>
     </div>
   );
 }

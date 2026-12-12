@@ -7,12 +7,12 @@ import { useEffect, useState } from "react";
 export const THEME_KEY = "theme";
 
 function readDark(): boolean {
-  if (typeof window === "undefined") return true;
+  if (typeof window === "undefined") return false;
   try {
-    return window.localStorage.getItem(THEME_KEY) !== "light";
+    return window.localStorage.getItem(THEME_KEY) === "dark";
   } catch {
-    // Storage blocked: keep the dark default.
-    return true;
+    // Storage blocked: keep the light default.
+    return false;
   }
 }
 

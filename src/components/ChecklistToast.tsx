@@ -40,7 +40,7 @@ export function ChecklistToast() {
       <div
         role="status"
         aria-live="polite"
-        className="save-toast flex items-start gap-3 rounded-xl border border-border bg-card p-3.5 shadow-lg shadow-black/5 dark:shadow-black/40"
+        className="save-toast flex items-start gap-3 rounded-lg border hairline bg-card p-3 shadow-[0_8px_28px_rgba(0,0,0,0.10)]"
       >
         <span
           className={`mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${

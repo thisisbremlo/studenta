@@ -6,7 +6,7 @@ import { routePath, type AppLocation } from "@/lib/router";
 import { usePageMeta } from "@/lib/seo";
 import { useLocale } from "@/i18n/locale";
 import { Reveal } from "@/components/Reveal";
-import { OfferGrid } from "@/components/OfferGrid";
+import { OfferList } from "@/components/OfferList";
 
 export function CategoryPage({
   location,
@@ -31,7 +31,7 @@ export function CategoryPage({
   usePageMeta(location);
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-10">
+    <div className="mx-auto max-w-6xl px-5 py-10 sm:py-14">
       <a
         href={routePath({ name: "home" }, locale)}
         className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
@@ -73,12 +73,12 @@ export function CategoryPage({
       </Reveal>
 
       <div className="mt-8">
-        <OfferGrid offers={offers} locale={locale} />
+        <OfferList offers={offers} locale={locale} />
       </div>
 
-      <section className="mt-12 border-t border-border pt-8">
-        <h2 className="text-base font-semibold tracking-tight">{t("categoryOtherTitle")}</h2>
-        <div className="mt-3 flex flex-wrap gap-2">
+      <section className="mt-14 border-t hairline pt-8">
+        <h2 className="text-[16px] font-semibold">{t("categoryOtherTitle")}</h2>
+        <div className="mt-3 flex flex-wrap gap-1">
           {categories
             .filter((entry) => entry.id !== categoryId)
             .map((entry) => {

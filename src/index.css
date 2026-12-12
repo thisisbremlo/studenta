@@ -1,159 +1,109 @@
-/* Inter (SIL OFL 1.1) is self-hosted: no request to Google Fonts. */
-@font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("/fonts/inter-latin.woff2") format("woff2");
-}
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@keyframes save-toast-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
+@layer base {
+  /* One neutral ramp, ink text, no colour in the chrome.
+     Light is the default; dark is the same sheet at night. */
+  :root {
+    --background: 0 0% 99%;
+    --foreground: 0 0% 7%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 7%;
+    --primary: 0 0% 7%;
+    --primary-foreground: 0 0% 99%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 7%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 42%;
+    --accent: 0 0% 95%;
+    --accent-foreground: 0 0% 7%;
+    --border: 0 0% 90%;
+    --input: 0 0% 86%;
+    --ring: 0 0% 20%;
+    --ink: 0 0% 7%;
+    --radius: 0.5rem;
   }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
 
-@layer utilities {
-  .save-toast {
-    animation: save-toast-in 180ms ease-out;
+  .dark {
+    --background: 0 0% 5%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 96%;
+    --primary: 0 0% 96%;
+    --primary-foreground: 0 0% 7%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 0 0% 11%;
+    --muted-foreground: 0 0% 62%;
+    --accent: 0 0% 14%;
+    --accent-foreground: 0 0% 96%;
+    --border: 0 0% 16%;
+    --input: 0 0% 22%;
+    --ring: 0 0% 80%;
+    --ink: 0 0% 96%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  ::selection {
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .save-toast {
-      animation: none;
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
     }
-  }
-
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-/* Minimal themed scrollbar on desktop (md+); hidden on touch/mobile */
-@media (min-width: 768px) {
-  .no-scrollbar {
-    -ms-overflow-style: auto;
-    scrollbar-width: thin;
-    scrollbar-color: hsl(var(--muted-foreground) / 0.3) transparent;
-  }
-  .no-scrollbar::-webkit-scrollbar {
-    display: block;
-    height: 5px;
-  }
-  .no-scrollbar::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  .no-scrollbar::-webkit-scrollbar-thumb {
-    background-color: hsl(var(--muted-foreground) / 0.3);
-    border-radius: 9999px;
-  }
-  .no-scrollbar::-webkit-scrollbar-thumb:hover {
-    background-color: hsl(var(--muted-foreground) / 0.5);
   }
 }
 
 @layer components {
-  /* Arc's page title: 34px on phones, 40px from sm up, tight and semibold. */
   .page-title {
-    font-size: 2.125rem;
-    line-height: 1.1;
-    font-weight: 650;
-    letter-spacing: -0.035em;
+    font-size: 2rem;
+    line-height: 1.05;
+    font-weight: 500;
+    letter-spacing: -0.038em;
   }
 
   @media (min-width: 640px) {
     .page-title {
-      font-size: 2.5rem;
+      font-size: 2.75rem;
     }
   }
 
-  /* Arc's soft product-object depth, in both themes. */
-  .card-shadow {
-    box-shadow: 0 18px 48px hsl(var(--foreground) / 0.07);
-  }
-
-  .dark .card-shadow {
-    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+  /* The wordmark line: one size, tight, never bold. */
+  .wordmark {
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 0.92;
   }
 }
 
-@layer base {
-  /* Arc: warm canvas, charcoal ink, one coral action colour.
-     Light is Arc's off-white stage; dark is the same warm stage at night. */
-  :root {
-    --background: 33 57% 95%;
-    --foreground: 15 9% 13%;
-    --card: 30 60% 99%;
-    --card-foreground: 15 9% 13%;
-    --primary: 7 100% 67%;
-    --primary-foreground: 15 35% 10%;
-    --secondary: 32 30% 93%;
-    --secondary-foreground: 15 9% 13%;
-    --muted: 32 26% 94%;
-    --muted-foreground: 22 6% 41%;
-    --accent: 32 30% 92%;
-    --accent-foreground: 15 9% 13%;
-    --border: 31 22% 86%;
-    --input: 31 20% 82%;
-    --ring: 7 78% 48%;
-    --ink: 15 9% 13%;
-    --radius: 1rem;
+@layer utilities {
+  .hairline {
+    border-color: hsl(var(--foreground) / 0.1);
   }
 
-  .dark {
-    --background: 20 13% 8%;
-    --foreground: 33 40% 93%;
-    --card: 20 12% 11%;
-    --card-foreground: 33 40% 93%;
-    --primary: 7 100% 70%;
-    --primary-foreground: 20 25% 8%;
-    --secondary: 22 11% 15%;
-    --secondary-foreground: 33 40% 93%;
-    --muted: 22 10% 14%;
-    --muted-foreground: 28 11% 66%;
-    --accent: 22 11% 17%;
-    --accent-foreground: 33 40% 93%;
-    --border: 22 12% 21%;
-    --input: 22 11% 25%;
-    --ring: 7 95% 68%;
-    --ink: 33 40% 93%;
+  .no-scrollbar {
+    scrollbar-width: none;
   }
 
-  /* No horizontal scrolling on phones/tablets.
-     `clip` is used because (unlike `hidden`) it keeps position: sticky working. */
-  html,
-  body {
-    overflow-x: hidden;
-    overflow-x: clip;
-  }
-
-  * {
-    border-color: hsl(var(--border));
-  }
-
-  body {
-    background-color: hsl(var(--background));
-    color: hsl(var(--foreground));
-    font-feature-settings: "rlig" 1, "calt" 1;
-    -webkit-font-smoothing: antialiased;
-    overflow-wrap: break-word;
-  }
-
-  ::selection {
-    background: hsl(var(--primary) / 0.28);
-    color: hsl(var(--foreground));
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }

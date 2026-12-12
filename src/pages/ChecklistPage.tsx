@@ -160,8 +160,8 @@ export function ChecklistPage({ location }: { location: AppLocation }) {
       : t("resultsCount", { count: savedOffers.length });
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-10">
-      <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-border pb-4">
+    <div className="mx-auto max-w-6xl px-5 py-10 sm:py-14">
+      <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b hairline pb-4">
         <div>
           <h1 className="page-title">{t("checklistTitle")}</h1>
           <p className="mt-1.5 text-[12px] text-muted-foreground">
@@ -223,7 +223,7 @@ export function ChecklistPage({ location }: { location: AppLocation }) {
             <div className="relative sm:max-w-xs sm:flex-1">
               <Lunicon
                 name="search"
-                className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
+                className="pointer-events-none absolute left-0 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
               />
               <input
                 type="search"
@@ -231,7 +231,7 @@ export function ChecklistPage({ location }: { location: AppLocation }) {
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={t("checklistSearchPlaceholder")}
                 aria-label={t("checklistSearchPlaceholder")}
-                className="h-9 w-full rounded-md border border-input bg-card pl-9 pr-3 text-[13px] outline-none transition-colors placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/15"
+                className="h-9 w-full border-b border-transparent bg-transparent pl-6 pr-2 text-[14px] outline-none transition-colors placeholder:text-muted-foreground focus:border-foreground/30 [&::-webkit-search-cancel-button]:hidden"
               />
             </div>
             <div className="flex flex-wrap items-center gap-1">
@@ -272,7 +272,7 @@ export function ChecklistPage({ location }: { location: AppLocation }) {
 
           {visibleOffers.length > 0 ? (
             <>
-              <div className="mt-3 divide-y divide-border border-t border-border">
+              <div className="mt-4 divide-y divide-border border-t hairline">
                 {visibleOffers.map((offer) => (
                   <SavedOfferRow key={offer.id} benefit={offer} locale={locale} />
                 ))}
@@ -308,15 +308,15 @@ function ChecklistEmptyState({ locale }: { locale: Locale }) {
         </p>
         <a
           href={`${routePath({ name: "home" }, locale)}#offers`}
-          className="mt-5 inline-flex h-9 items-center gap-1.5 rounded-full bg-primary px-4 text-[12px] font-semibold text-primary-foreground transition-colors hover:brightness-95"
+          className="mt-5 inline-flex h-9 items-center gap-1.5 rounded-md bg-primary px-4 text-[12px] font-medium text-primary-foreground transition-colors hover:opacity-90"
         >
           {t("checklistBrowse")}
           <Lunicon name="arrow-right" className="h-3.5 w-3.5" />
         </a>
       </div>
 
-      <section className="mt-12 max-w-xl border-t border-border pt-4">
-        <h2 className="text-[12px] font-medium text-foreground">{t("checklistEmptyStart")}</h2>
+      <section className="mt-12 max-w-xl border-t hairline pt-4">
+        <h2 className="text-[12px] text-muted-foreground">{t("checklistEmptyStart")}</h2>
         <ul className="mt-1 divide-y divide-border">
           {packs.slice(0, 3).map((pack) => (
             <li key={pack.id}>

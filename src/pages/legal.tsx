@@ -14,19 +14,24 @@ function AddressBlock({ label }: { label: string }) {
   const { locale } = useLocale();
   const de = locale === "de";
   return (
-    <div className="mb-3 rounded-md border border-border bg-card p-4 text-sm">
-      <p className="mb-1 font-medium text-foreground">{label}</p>
-      <p className="text-muted-foreground">{ADDRESS.name}</p>
-      <p className="text-muted-foreground">{ADDRESS.street}</p>
-      <p className="text-muted-foreground">
-        {ADDRESS.city}, {de ? "Deutschland" : ADDRESS.country}
-      </p>
-      <p className="mt-2 text-muted-foreground">
-        {de ? "E-Mail:" : "Email:"}{" "}
-        <a href={`mailto:${ADDRESS.email}`} className="underline underline-offset-2 hover:text-foreground">
-          {ADDRESS.email}
-        </a>
-      </p>
+    <div className="mb-8 border-y hairline py-4">
+      <p className="text-[12px] text-muted-foreground">{label}</p>
+      <div className="mt-1.5 text-[14px] leading-[1.7] text-foreground">
+        <p>{ADDRESS.name}</p>
+        <p>{ADDRESS.street}</p>
+        <p>
+          {ADDRESS.city}, {de ? "Deutschland" : ADDRESS.country}
+        </p>
+        <p className="mt-2">
+          {de ? "E-Mail:" : "Email:"}{" "}
+          <a
+            href={`mailto:${ADDRESS.email}`}
+            className="underline underline-offset-4 transition-colors hover:text-muted-foreground"
+          >
+            {ADDRESS.email}
+          </a>
+        </p>
+      </div>
     </div>
   );
 }
@@ -39,7 +44,7 @@ export function ImprintContent() {
       <H>{de ? "Angaben gemäß § 5 DDG" : "Information According to § 5 DDG"}</H>
       <AddressBlock label={de ? "Anbieter" : "Website operator"} />
       <H>{de ? "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV" : "Responsible for Content According to § 18 Abs. 2 MStV"}</H>
-      <p className="mb-3 text-sm text-muted-foreground">
+      <p className="mb-4 text-[14px] leading-[1.7] text-muted-foreground">
         {ADDRESS.name}, {ADDRESS.street}, {ADDRESS.city},{" "}
         {de ? "Deutschland" : ADDRESS.country}
       </p>

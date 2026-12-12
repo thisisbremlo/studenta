@@ -15,8 +15,8 @@ export function ChangelogPage({ location }: { location: AppLocation }) {
   const [year, month, day] = SITE_UPDATED.split("-");
 
   return (
-    <div className="mx-auto max-w-3xl px-6 py-12">
-      <p className="text-[11px] text-muted-foreground">
+    <div className="mx-auto max-w-6xl px-5 py-10 sm:py-14">
+      <p className="text-[12px] text-muted-foreground">
         {de ? "Register" : "Record"}
       </p>
       <h1 className="page-title mt-1.5">
@@ -33,19 +33,19 @@ export function ChangelogPage({ location }: { location: AppLocation }) {
       </p>
 
       {groups.map((group) => (
-        <section key={group.month} className="mt-8 border-t border-border pt-6">
+        <section key={group.month} className="mt-10 border-t hairline pt-6">
           <div className="flex items-baseline justify-between gap-4">
-            <h2 className="text-[17px] font-semibold tracking-tight">
+            <h2 className="text-[16px] font-medium tracking-[-0.01em]">
               {formatMonth(group.month, locale)}
             </h2>
-            <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">
+            <span className="shrink-0 text-[12px] tabular-nums text-muted-foreground">
               {de
                 ? `${group.offers.length} Angebote`
                 : `${group.offers.length} offers`}
             </span>
           </div>
 
-          <ul className="mt-3 grid gap-x-8 gap-y-1.5 text-[13px] sm:grid-cols-2">
+          <ul className="mt-4 grid gap-x-10 gap-y-1.5 text-[13.5px] sm:grid-cols-2 lg:grid-cols-3">
             {group.offers.map((offer) => (
               <li key={offer.id} className="flex items-baseline justify-between gap-3">
                 <a
@@ -56,7 +56,7 @@ export function ChangelogPage({ location }: { location: AppLocation }) {
                 >
                   {localizedBenefit(offer, locale).name}
                 </a>
-                <span className="shrink-0 text-[11px] text-muted-foreground">
+                <span className="shrink-0 text-[12px] text-muted-foreground">
                   {categoryLabel(offer.category, locale)}
                 </span>
               </li>
@@ -66,8 +66,8 @@ export function ChangelogPage({ location }: { location: AppLocation }) {
       ))}
 
       {unchecked.length > 0 && (
-        <section className="mt-8 border-t border-border pt-6">
-          <h2 className="text-[17px] font-semibold tracking-tight">
+        <section className="mt-10 border-t hairline pt-6">
+          <h2 className="text-[16px] font-medium tracking-[-0.01em]">
             {de ? "Ohne Prüfdatum" : "Without a review date"}
           </h2>
           <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
@@ -78,7 +78,7 @@ export function ChangelogPage({ location }: { location: AppLocation }) {
         </section>
       )}
 
-      <p className="mt-10 border-t border-border pt-4 text-[12px] leading-relaxed text-muted-foreground">
+      <p className="mt-12 border-t hairline pt-4 text-[12px] leading-relaxed text-muted-foreground">
         {de ? "Den Weg zurück ins Verzeichnis: " : "Back to the directory: "}{" "}
         <a
           href={routePath({ name: "home" }, locale)}

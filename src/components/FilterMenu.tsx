@@ -17,6 +17,8 @@ interface FilterMenuProps<T extends string> {
   align?: "left" | "right";
   /** Highlight the trigger because it differs from the default. */
   active?: boolean;
+  /** "inline" reads as a word in a sentence, not as a control. */
+  variant?: "chip" | "inline";
 }
 
 /**
@@ -31,6 +33,7 @@ export function FilterMenu<T extends string>({
   icon,
   align = "left",
   active = false,
+  variant = "chip",
 }: FilterMenuProps<T>) {
   const [open, setOpen] = useState(false);
   const selectedIndex = Math.max(
@@ -132,10 +135,14 @@ export function FilterMenu<T extends string>({
         aria-expanded={open}
         aria-controls={`${baseId}-list`}
         onClick={toggle}
-        className={`inline-flex h-8 max-w-[12rem] items-center gap-1.5 rounded-full border px-3 text-[12px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-          active
-            ? "border-border bg-card text-foreground shadow-[0_1px_2px_rgba(37,33,31,0.06)]"
-            : "border-border/60 text-muted-foreground hover:bg-accent hover:text-foreground"
+        className={`inline-flex shrink-0 items-center gap-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+          variant === "inline"
+            ? `h-9 max-w-[13rem] text-[15px] ${active ? "font-medium text-foreground" : "text-foreground hover:text-muted-foreground"}`
+            : `h-8 max-w-[12rem] rounded-md border px-3 text-[12px] font-medium ${
+                active
+                  ? "border-foreground/25 bg-card text-foreground"
+                  : "border-transparent text-muted-foreground hover:bg-accent hover:text-foreground"
+              }`
         }`}
       >
         {icon}
@@ -156,7 +163,7 @@ export function FilterMenu<T extends string>({
             aria-label={label}
             tabIndex={-1}
             aria-activedescendant={`${baseId}-option-${activeIndex}`}
-            className={`no-scrollbar absolute top-full z-50 mt-1 max-h-72 w-56 overflow-y-auto rounded-lg border border-border bg-card py-1 shadow-lg focus:outline-none ${
+            className={`no-scrollbar absolute top-full z-50 mt-1 max-h-72 w-60 overflow-y-auto rounded-xl border border-border bg-card py-1 shadow-[0_12px_40px_rgba(0,0,0,0.10)] focus:outline-none ${
               align === "right" ? "right-0" : "left-0"
             }`}
           >

@@ -20,8 +20,8 @@ export function VerificationPage({ location }: { location: AppLocation }) {
   ).length;
 
   return (
-    <div className="mx-auto max-w-3xl px-6 py-12">
-      <p className="text-[11px] text-muted-foreground">
+    <div className="mx-auto max-w-6xl px-5 py-10 sm:py-14">
+      <p className="text-[12px] text-muted-foreground">
         {de ? "Studienstatus" : "Student status"}
       </p>
       <h1 className="page-title mt-1.5">
@@ -45,12 +45,12 @@ export function VerificationPage({ location }: { location: AppLocation }) {
         const examples = offers.slice(0, 4).map((offer) => localizedBenefit(offer, locale).name);
 
         return (
-          <section key={method.id} className="mt-8 border-t border-border pt-6">
+          <section key={method.id} className="mt-10 max-w-3xl border-t hairline pt-6">
             <div className="flex items-baseline justify-between gap-4">
-              <h2 className="text-[17px] font-semibold tracking-tight">
+              <h2 className="text-[16px] font-medium tracking-[-0.01em]">
                 {method.title[locale]}
               </h2>
-              <span className="shrink-0 text-[11px] text-muted-foreground">
+              <span className="shrink-0 text-[12px] text-muted-foreground">
                 {method.duration[locale]}
               </span>
             </div>
@@ -96,6 +96,7 @@ export function VerificationPage({ location }: { location: AppLocation }) {
         );
       })}
 
+      <div className="mt-12 max-w-3xl border-t hairline pt-6">
       <H>{de ? "Welcher Nachweis ist der richtige?" : "Which check should you use?"}</H>
       <P>
         {de
@@ -111,6 +112,7 @@ export function VerificationPage({ location }: { location: AppLocation }) {
           ? ". Anbieter können ihren Ablauf jederzeit ändern. Maßgeblich ist immer die Seite des Anbieters."
           : ". Providers can change their flow at any time. The provider's own page is always decisive."}
       </P>
+      </div>
     </div>
   );
 }

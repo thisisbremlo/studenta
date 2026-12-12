@@ -7,7 +7,7 @@ import { routePath, type AppLocation } from "@/lib/router";
 import { usePageMeta } from "@/lib/seo";
 import { useLocale } from "@/i18n/locale";
 import { Reveal } from "@/components/Reveal";
-import { OfferGrid } from "@/components/OfferGrid";
+import { OfferList } from "@/components/OfferList";
 
 export function PacksPage({ location }: { location: AppLocation }) {
   const { locale, t } = useLocale();
@@ -79,7 +79,7 @@ export function PackPage({ location, packId }: { location: AppLocation; packId: 
   const pending = pack.offerIds.filter((id) => !saved.includes(id));
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-10">
+    <div className="mx-auto max-w-6xl px-5 py-10 sm:py-14">
       <a
         href={routePath({ name: "packs" }, locale)}
         className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
@@ -104,7 +104,7 @@ export function PackPage({ location, packId }: { location: AppLocation; packId: 
             type="button"
             onClick={() => addToChecklist(pending)}
             disabled={pending.length === 0}
-            className={`inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[12px] font-semibold transition-colors disabled:cursor-default disabled:opacity-60 ${
+            className={`inline-flex h-9 items-center gap-1.5 rounded-md px-3.5 text-[12px] font-medium transition-colors disabled:cursor-default disabled:opacity-60 ${
               pending.length === 0
                 ? "border border-border text-foreground"
                 : "bg-primary text-primary-foreground hover:opacity-90"
@@ -121,7 +121,7 @@ export function PackPage({ location, packId }: { location: AppLocation; packId: 
       </Reveal>
 
       <div className="mt-8">
-        <OfferGrid offers={offers} locale={locale} />
+        <OfferList offers={offers} locale={locale} />
       </div>
     </div>
   );

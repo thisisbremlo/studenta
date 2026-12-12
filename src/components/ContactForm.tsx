@@ -11,8 +11,8 @@ const RATE_KEY = "contact:last-submission";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const FIELD_CLASS =
-  "mt-1.5 w-full rounded-md border border-input bg-secondary/50 px-3 py-2 text-[13px] text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-ring focus:ring-2 focus:ring-ring/15";
-const LABEL_CLASS = "block text-xs font-medium text-foreground";
+  "mt-1.5 w-full rounded-md border border-input bg-transparent px-3 py-2 text-[14px] text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-foreground/40 focus:ring-2 focus:ring-ring/10";
+const LABEL_CLASS = "block text-[12px] text-muted-foreground";
 
 type Status = "idle" | "sending" | "sent" | "name" | "email" | "message" | "rate" | "failed";
 
@@ -123,7 +123,7 @@ export function ContactForm({
   return (
     <div
       id={id}
-      className={embedded ? "mt-1" : "mt-4 scroll-mt-24 rounded-xl border border-border bg-card p-5"}
+      className={embedded ? "mt-1" : "mt-4 scroll-mt-24 border-y hairline py-5"}
     >
       {status === "sent" ? (
         <div role="status" className="flex items-start gap-3">
@@ -267,7 +267,7 @@ export function ContactForm({
             <button
               type="submit"
               disabled={sending}
-              className="inline-flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-[13px] font-semibold text-primary-foreground transition-colors hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:cursor-not-allowed disabled:opacity-90"
+              className="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-5 text-[13px] font-medium text-primary-foreground transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:cursor-not-allowed disabled:opacity-90"
             >
               {sending ? (
                 <Lunicon
