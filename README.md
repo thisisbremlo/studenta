@@ -45,6 +45,7 @@ Each page is a dynamic import (`src/pages/load.tsx`), so the browser loads only 
 
 ## Deployment (Cloudflare Workers static assets)
 
+- **Install command:** `bun install --frozen-lockfile` — Cloudflare installs from `bun.lock`, so run `bun install` after any change to `package.json`. A new package added with npm only leaves `bun.lock` stale, and the deploy stops before the build starts.
 - **Build command:** `bun run build` (or `npm run build`) — includes the prerender step
 - **Output directory:** `dist` (only this directory is deployed; `dist-ssr` is build-only)
 - `wrangler.toml` sets `not_found_handling = "404-page"`, so unknown paths answer with the prerendered 404 page and a 404 status.
