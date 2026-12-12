@@ -70,6 +70,19 @@ export function HomePage({ location }: { location: AppLocation }) {
   const [filters, setFilters] = useState<FilterState>(() => filtersFromSearch(location.search));
   const lastSearch = useRef(location.search);
 
+  // The filter line wraps on wider screens, so the open card reads its height.
+  const barRef = useRef<HTMLDivElement>(null);
+  const [barHeight, setBarHeight] = useState(50);
+  useEffect(() => {
+    const bar = barRef.current;
+    if (!bar) return;
+    const measure = () => setBarHeight(bar.offsetHeight);
+    const observer = new ResizeObserver(measure);
+    observer.observe(bar);
+    measure();
+    return () => observer.disconnect();
+  }, []);
+
   usePageMeta(location);
 
   // Adopt external URL changes (back/forward, pasted links) without looping.
@@ -220,7 +233,10 @@ export function HomePage({ location }: { location: AppLocation }) {
       <OfferRing cards={ringCards} />
 
       {/* One line of controls, read as a sentence. */}
-      <div className="sticky top-14 z-40 mt-6 border-y hairline bg-background/85 backdrop-blur sm:mt-10">
+      <div
+        ref={barRef}
+        className="relative sticky top-14 z-40 mt-6 border-y hairline bg-background/85 backdrop-blur sm:mt-10"
+      >
         <div className="no-scrollbar mx-auto flex max-w-6xl flex-nowrap items-center gap-x-2 overflow-x-auto px-5 py-1.5 sm:flex-wrap sm:overflow-visible">
           <FilterMenu
             variant="inline"
@@ -230,7 +246,7 @@ export function HomePage({ location }: { location: AppLocation }) {
             onChange={(value) => update({ category: value })}
             active={filters.category !== "all"}
           />
-          <span className="text-[14px] text-muted-foreground">{t("barFrom")}</span>
+          <span className="shrink-0 text-[14px] text-muted-foreground">{t("barFrom")}</span>
           <FilterMenu
             variant="inline"
             label={t("filterRegion")}
@@ -239,7 +255,7 @@ export function HomePage({ location }: { location: AppLocation }) {
             onChange={(value) => update({ region: value })}
             active={filters.region !== "all"}
           />
-          <span className="hidden text-[14px] text-muted-foreground sm:inline">{t("barBy")}</span>
+          <span className="shrink-0 text-[14px] text-muted-foreground">{t("barBy")}</span>
           <FilterMenu
             variant="inline"
             label={t("filterSort")}
@@ -249,21 +265,33 @@ export function HomePage({ location }: { location: AppLocation }) {
             active={filters.sort !== "default"}
           />
 
-          <label className="relative ml-auto hidden items-center md:flex">
-            <Lunicon
-              name="search"
-              className="pointer-events-none absolute left-0 h-4 w-4 text-muted-foreground"
-            />
-            <input
-              type="search"
-              value={filters.q}
-              onChange={(event) => update({ q: event.target.value })}
-              placeholder={t("searchPlaceholder")}
-              aria-label={t("searchLabel")}
-              autoComplete="off"
-              className="h-9 w-44 border-b border-transparent bg-transparent pl-6 pr-1 text-[14px] outline-none transition-colors placeholder:text-muted-foreground focus:border-foreground/30 [&::-webkit-search-cancel-button]:hidden"
-            />
-          </label>
+          <span aria-hidden="true" className="mx-1 h-4 w-px shrink-0 bg-border" />
+
+          <span className="shrink-0 text-[14px] text-muted-foreground">{t("filterPricing")}</span>
+          <FilterMenu
+            variant="inline"
+            label={t("filterPricing")}
+            value={filters.pricing}
+            options={pricingOptions}
+            onChange={(value) => update({ pricing: value })}
+            active={filters.pricing !== "all"}
+          />
+          <span className="shrink-0 text-[14px] text-muted-foreground">{t("filterVerification")}</span>
+          <FilterMenu
+            variant="inline"
+            label={t("filterVerification")}
+            value={filters.verification}
+            options={verificationOptions}
+            onChange={(value) => update({ verification: value })}
+            active={filters.verification !== "all"}
+          />
+        </div>
+        {/* On a phone the line stays one row: the fade and the chevron say it runs on. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 flex w-12 items-center justify-end bg-gradient-to-l from-background via-background/85 to-transparent pr-1 sm:hidden"
+        >
+          <Lunicon name="chevron-down" className="h-3.5 w-3.5 -rotate-90 text-muted-foreground" />
         </div>
       </div>
 
@@ -272,30 +300,31 @@ export function HomePage({ location }: { location: AppLocation }) {
           <p aria-live="polite" aria-atomic="true" className="text-[13px] tabular-nums text-muted-foreground">
             {countLabel}
           </p>
-          <div className="flex flex-wrap items-center gap-1">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             {hasActiveFilters(filters) && (
               <button
                 type="button"
                 onClick={() => setFilters(DEFAULT_FILTERS)}
-                className="mr-2 text-[12px] text-muted-foreground underline underline-offset-2 transition-colors hover:text-foreground"
+                className="inline-flex h-8 items-center rounded-md border border-border bg-card px-2.5 text-[12px] font-medium text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 {t("clearFilters")}
               </button>
             )}
-            <FilterMenu
-              label={t("filterPricing")}
-              value={filters.pricing}
-              options={pricingOptions}
-              onChange={(value) => update({ pricing: value })}
-              active={filters.pricing !== "all"}
-            />
-            <FilterMenu
-              label={t("filterVerification")}
-              value={filters.verification}
-              options={verificationOptions}
-              onChange={(value) => update({ verification: value })}
-              active={filters.verification !== "all"}
-            />
+            <label className="relative hidden items-center md:flex">
+              <Lunicon
+                name="search"
+                className="pointer-events-none absolute left-0 h-4 w-4 text-muted-foreground"
+              />
+              <input
+                type="search"
+                value={filters.q}
+                onChange={(event) => update({ q: event.target.value })}
+                placeholder={t("searchPlaceholder")}
+                aria-label={t("searchLabel")}
+                autoComplete="off"
+                className="h-9 w-44 border-b border-transparent bg-transparent pl-6 pr-1 text-[14px] outline-none transition-colors placeholder:text-muted-foreground focus:border-foreground/30 [&::-webkit-search-cancel-button]:hidden"
+              />
+            </label>
           </div>
         </div>
 
@@ -318,7 +347,7 @@ export function HomePage({ location }: { location: AppLocation }) {
         </div>
 
         {/* The open card pins under the filter line, not under the header. */}
-        <OfferList offers={filtered} locale={locale} pinTop="6.75rem" />
+        <OfferList offers={filtered} locale={locale} pinTop={`${56 + barHeight + 2}px`} />
       </section>
 
       <section
@@ -361,7 +390,7 @@ export function HomePage({ location }: { location: AppLocation }) {
             </p>
             <a
               href={packsPath}
-              className="mt-3 inline-flex items-center gap-1 text-[13px] underline decoration-1 underline-offset-4 hover:decoration-2"
+              className="mt-3 inline-flex h-8 items-center gap-1 rounded-md border border-border bg-card px-2.5 text-[12px] font-medium text-foreground transition-colors hover:bg-accent"
             >
               {t("packsAll")}
               <span aria-hidden="true">↗</span>

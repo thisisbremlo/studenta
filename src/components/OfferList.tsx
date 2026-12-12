@@ -127,7 +127,7 @@ export function OfferList({
     <div>
       <div ref={cardRef} className="sticky z-30" style={{ top: pinTop }}>
         {/* The band keeps one height, so a swap never moves the list below it. */}
-        <div className="relative flex h-[clamp(320px,46vh,420px)] flex-col bg-background pb-3 sm:h-[clamp(240px,30vh,360px)]">
+        <div className="offer-band relative flex h-[clamp(320px,46vh,420px)] flex-col bg-background pb-3 sm:h-[clamp(260px,36vh,392px)]">
           <div
             key={active.id}
             className="offer-in flex min-h-0 max-h-full flex-col rounded-xl border hairline bg-card p-4 sm:p-5"
@@ -203,6 +203,49 @@ interface OfferDetailProps {
 function OfferDetail({ benefit, locale, onReport }: OfferDetailProps) {
   const { t } = useLocale();
   const [iconFailed, setIconFailed] = useState(false);
+  // The text area holds whole lines only, so its last line is never cut in half.
+  const descRef = useRef<HTMLParagraphElement>(null);
+  const [descScrolls, setDescScrolls] = useState(false);
+  useEffect(() => {
+    const el = descRef.current;
+    const card = el?.closest<HTMLElement>(".offer-in");
+    if (!el || !card) return;
+    let frame = 0;
+    const snap = () => {
+      frame = 0;
+      const line = parseFloat(getComputedStyle(el).lineHeight) || 23;
+      const natural = el.scrollHeight;
+      const box = getComputedStyle(card);
+      const band = card.closest(".offer-band");
+      const padding = parseFloat(box.paddingTop) + parseFloat(box.paddingBottom);
+      const rest = Array.from(card.children).reduce(
+        (sum, child) => (child === el ? sum : sum + child.getBoundingClientRect().height),
+        0,
+      );
+      const margin = parseFloat(getComputedStyle(el).marginTop) || 0;
+      // The band keeps one height, so the room does not move with the text.
+      const limit = band ? band.clientHeight - 12 : card.clientHeight;
+      const room = limit - padding - rest - margin;
+      if (natural > room + 2) {
+        const next = `${Math.max(1, Math.floor(room / line)) * line}px`;
+        if (el.style.height !== next) el.style.height = next;
+      } else if (el.style.height) {
+        el.style.height = "";
+      }
+      setDescScrolls(el.scrollHeight - el.clientHeight > 2);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(snap);
+    };
+    snap();
+    const observer = new ResizeObserver(schedule);
+    observer.observe(card);
+    return () => {
+      observer.disconnect();
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [benefit.id, locale]);
+
   const mounted = useMounted();
   const savedList = useChecklist();
   const saved = mounted && savedList.includes(benefit.id);
@@ -267,12 +310,17 @@ function OfferDetail({ benefit, locale, onReport }: OfferDetailProps) {
 
       {/* The text scrolls on its own, so a long offer stays readable and the
           card keeps its height for the next one. */}
-      <p className="mt-3 min-h-0 flex-1 overflow-y-auto pr-1 text-[14px] leading-[1.65] text-muted-foreground">
+      <p
+        ref={descRef}
+        className={`mt-3 min-h-0 shrink overflow-y-auto pr-1 text-[14px] leading-[1.65] text-muted-foreground ${
+          descScrolls ? "desc-fade" : ""
+        }`}
+      >
         {localized.description}
       </p>
 
-      <div className="mt-3 shrink-0">
-        <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 border-t hairline pt-3 sm:grid-cols-4">
+      <div className="mt-auto shrink-0 pt-3">
+        <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1.5 border-t hairline pt-2.5 sm:grid-cols-4">
           <div>
             <dt className="text-[12px] text-muted-foreground">{t("factPrice")}</dt>
             <dd className="text-[13px] leading-5 text-foreground">{localized.value}</dd>
@@ -301,19 +349,21 @@ function OfferDetail({ benefit, locale, onReport }: OfferDetailProps) {
           </div>
         </dl>
 
-        <div className="mt-2 flex items-center justify-between gap-x-4 border-t hairline pt-2">
+        <div className="mt-2 flex items-center justify-between gap-x-3 border-t hairline pt-2">
           <button
             type="button"
             onClick={onReport}
-            className="text-[11px] text-muted-foreground underline underline-offset-2 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card sm:text-[12px]"
+            aria-label={t("cardReport")}
+            title={t("cardReport")}
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
           >
-            {t("cardReport")}
+            <Lunicon name="info" className="h-4 w-4" />
           </button>
           <a
             href={benefit.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[13px] font-medium underline decoration-1 underline-offset-4 transition-colors hover:decoration-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-card sm:text-[14px]"
+            className="group inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md bg-primary px-3.5 text-[13px] font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
           >
             {t("visitSite")}
             <span

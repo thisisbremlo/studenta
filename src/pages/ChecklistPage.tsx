@@ -253,7 +253,7 @@ export function ChecklistPage({ location }: { location: AppLocation }) {
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="inline-flex h-8 items-center rounded-md px-2 text-[12px] text-muted-foreground underline underline-offset-2 transition-colors hover:text-foreground"
+                  className="inline-flex h-8 items-center rounded-md border border-border bg-card px-2.5 text-[12px] font-medium text-foreground transition-colors hover:bg-accent"
                 >
                   {t("clearFilters")}
                 </button>
@@ -341,7 +341,7 @@ function ChecklistEmptyState({ locale }: { locale: Locale }) {
         </ul>
         <a
           href={routePath({ name: "packs" }, locale)}
-          className="mt-3 inline-block text-[12px] text-muted-foreground underline underline-offset-2 transition-colors hover:text-foreground"
+          className="mt-3 inline-flex h-8 items-center rounded-md border border-border bg-card px-2.5 text-[12px] font-medium text-foreground transition-colors hover:bg-accent"
         >
           {t("packsAll")}
         </a>

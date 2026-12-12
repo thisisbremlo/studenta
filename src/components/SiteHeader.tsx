@@ -1,3 +1,4 @@
+import { Lunicon } from "@/components/Lunicon";
 import { useLocale } from "@/i18n/locale";
 import { routePath, useLocation } from "@/lib/router";
 import { useChecklist } from "@/lib/checklist";
@@ -58,19 +59,24 @@ export function SiteHeader() {
               </a>
             ))}
 
+          {/* The saved list reads as a control, not as one more word in the line. */}
           <a
             href={checklistPath}
             aria-label={`${t("navChecklist")}${savedCount > 0 ? ` (${savedCount})` : ""}`}
+            title={t("navChecklist")}
             aria-current={onChecklist ? "page" : undefined}
-            className={`${LINK} ${FOCUS_RING} ${
-              onChecklist ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+            className={`inline-flex h-9 items-center gap-1.5 rounded-md border px-2.5 text-[13px] font-medium transition-colors ${FOCUS_RING} ${
+              onChecklist
+                ? "border-foreground/25 bg-secondary text-foreground"
+                : "border-border bg-card text-foreground hover:bg-accent"
             }`}
           >
-            {t("navChecklist")}
+            <Lunicon
+              name={savedCount > 0 ? "bookmark-check" : "bookmark"}
+              className="h-4 w-4 shrink-0 text-muted-foreground"
+            />
             {savedCount > 0 && (
-              <span className="ml-1 text-[12px] tabular-nums text-muted-foreground">
-                {savedCount}
-              </span>
+              <span className="text-[12px] tabular-nums text-muted-foreground">{savedCount}</span>
             )}
           </a>
         </nav>

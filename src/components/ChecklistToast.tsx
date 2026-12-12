@@ -59,7 +59,7 @@ export function ChecklistToast() {
               <a
                 href={routePath({ name: "checklist" }, locale)}
                 onClick={dismissChecklistFeedback}
-                className="font-medium text-muted-foreground underline underline-offset-2 transition-colors hover:text-foreground"
+                className="inline-flex h-7 items-center rounded-md border border-border px-2 text-[11px] font-medium text-foreground transition-colors hover:bg-accent"
               >
                 {t("toastViewList")}
               </a>
@@ -67,7 +67,7 @@ export function ChecklistToast() {
             <button
               type="button"
               onClick={undoChecklistFeedback}
-              className="font-medium text-foreground underline underline-offset-2 transition-colors hover:text-muted-foreground"
+              className="inline-flex h-7 items-center rounded-md bg-secondary px-2 text-[11px] font-medium text-foreground transition-colors hover:bg-accent"
             >
               {t("toastUndo")}
             </button>
