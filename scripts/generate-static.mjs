@@ -32,12 +32,12 @@ const escape = (value) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
-const latestReview =
-  Object.values(data.offerMeta)
-    .map((meta) => meta.verifiedAt)
-    .filter(Boolean)
-    .sort()
-    .at(-1) ?? data.updated;
+const reviews = Object.values(data.offerMeta)
+  .map((meta) => meta.verifiedAt)
+  .filter(Boolean)
+  .sort();
+const latestReview = reviews.at(-1) ?? data.updated;
+const earliestReview = reviews[0] ?? data.updated;
 
 /* ---------------------------------------------------------------- sitemap */
 
@@ -137,7 +137,7 @@ Category and pack pages follow \`/category/<id>\` and \`/packs/<id>\`, with \`/d
 - The stated value is the provider's figure, not converted and not guaranteed.
 - Region metadata is recorded only where the offer copy supports it; absent means treated as worldwide.
 - Student-check methods are recorded only where the offer copy names them.
-- Offer metadata was last reviewed in ${latestReview}; the site was updated in ${data.updated}.
+- Offer metadata was reviewed between ${earliestReview} and ${latestReview} — each offer carries its own month; the site itself was updated in ${data.updated}.
 
 ## Using the data
 
@@ -169,6 +169,7 @@ const dataset = {
     "Free, curated directory of student benefits in English and German. Offers, prices and eligibility belong to the providers.",
   updated: data.updated,
   lastReviewed: latestReview,
+  reviewedBetween: { from: earliestReview, to: latestReview },
   license: {
     name: "CC BY 4.0",
     url: "https://creativecommons.org/licenses/by/4.0/",

@@ -357,7 +357,6 @@ export const packs: Pack[] = [
       "notion",
       "microsoft365",
       "azure",
-      "digitalocean",
       "browserstack",
       "travisci",
       "blender",

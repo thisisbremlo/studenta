@@ -18,7 +18,7 @@ export const benefitTranslations: Record<Locale, Record<string, BenefitTranslati
     github: {
       tagline: "Pro-Tools, gratis für Studierende",
       description:
-        "Kostenloses GitHub Pro mit Copilot Pro, JetBrains-IDEs, gratis Domains, Cloud-Guthaben und über 100 Partner-Angeboten. Das wertvollste Studentenpaket für Entwickler:innen.",
+        "Kostenloses GitHub Pro mit Copilot Student, JetBrains-IDEs, gratis Domains, Cloud-Guthaben und über 100 Partner-Angeboten. Das wertvollste Studentenpaket für Entwickler:innen.",
       offer: "Kostenlos während des Studiums",
     },
     jetbrains: {
@@ -30,7 +30,7 @@ export const benefitTranslations: Record<Locale, Record<string, BenefitTranslati
     copilot: {
       tagline: "KI-Pair-Programming",
       description:
-        "KI-gestützte Codevervollständigung in VS Code, JetBrains und Neovim. Im GitHub Student Developer Pack ohne Aufpreis enthalten.",
+        "KI-gestützte Codevervollständigung in VS Code, JetBrains und Neovim. Kostenlos mit verifiziertem Studienkonto über das GitHub Student Developer Pack.",
       offer: "Kostenlos während des Studiums",
     },
     cursor: {
@@ -55,11 +55,10 @@ export const benefitTranslations: Record<Locale, Record<string, BenefitTranslati
       value: "ca. 200 $ Wert",
     },
     awseducate: {
-      tagline: "AWS-Labs und Guthaben zum Lernen",
+      tagline: "AWS-Labs und Abzeichen zum Lernen",
       description:
-        "Gratis-Lerninhalte, Labs und AWS-Guthaben bzw. Free-Tier-Zugang je nach Berechtigung. Kein unbegrenztes kostenloses AWS — über das enthaltene Guthaben hinaus können Kosten entstehen.",
-      offer: "Gratis-Lernen + AWS-Guthaben",
-      value: "Je nach Programm",
+        "Kostenlose Selbstlernkurse, Labs und digitale Abzeichen, offen für alle Lernenden mit E-Mail-Adresse. AWS-Guthaben gehören derzeit nicht zu Educate; kostenpflichtige Dienste bleiben kostenpflichtig.",
+      offer: "Gratis lernen",
     },
     gcpedu: {
       tagline: "Studenten-Guthaben für Google Cloud",
@@ -164,7 +163,7 @@ export const benefitTranslations: Record<Locale, Record<string, BenefitTranslati
       description:
         "Kostenlose Mitgliedschaft mit Markenrabatten in Mode, Tech, Food und Fitness — Nike, adidas, ASOS, McFit und viele mehr. Rabatte variieren je nach Marke und Land.",
       offer: "Mitgliedschaft gratis",
-      value: "Rabatte bei 100+ Marken",
+      value: "Rabatte bei 300+ Marken",
     },
     studentbeans: {
       tagline: "Gratis-Studenten-Rabattportal",
@@ -258,11 +257,11 @@ export const benefitTranslations: Record<Locale, Record<string, BenefitTranslati
       value: "0 $",
     },
     perplexity: {
-      tagline: "KI-Rechercheassistent, 50% günstiger",
+      tagline: "KI-Rechercheassistent, halber Preis",
       description:
-        "KI-Antwort-Engine mit fortschrittlichen Modellen. Studierende und Lehrende bekommen 50% Rabatt auf den Pro-Tarif nach SheerID-Verifizierung — rund 9 $/Monat statt 20 $.",
-      offer: "50% Rabatt (statt 20 $/Monat)",
-      value: "11 $/Monat sparen",
+        "KI-Antwort-Engine mit fortschrittlichen Modellen. Studierende und Lehrende bekommen Education Pro für 10 $/Monat statt 20 $ nach SheerID-Verifizierung, jährlich erneut geprüft.",
+      offer: "Education Pro, 10 $/Monat",
+      value: "Halber Pro-Preis",
     },
     microsoft365: {
       tagline: "Word, Excel, PowerPoint & 1 TB OneDrive",
@@ -283,16 +282,17 @@ export const benefitTranslations: Record<Locale, Record<string, BenefitTranslati
       offer: "Kostenlos während des Studiums",
     },
     adobe: {
-      tagline: "Über 60% Rabatt auf die komplette Suite",
+      tagline: "Studentenpreis auf die komplette Suite",
       description:
         "Photoshop, Illustrator, InDesign, Premiere Pro, After Effects, Lightroom und über 20 weitere Creative-Apps. Verifizierung über die .edu-E-Mail per SheerID.",
-      offer: "Über 60% Rabatt",
+      offer: "Studentenpreis, erstes Jahr",
+      value: "19,99 $/Monat im ersten Jahr, danach 39,99 $",
     },
     canva: {
-      tagline: "Pro-Design-Tools, kostenlos",
+      tagline: "Pro-Design-Tools für Schulen",
       description:
-        "Canva Pro mit über 100 Millionen Fotos, Videos, Audio und Grafiken. Erstelle Präsentationen, Social-Media-Posts, Poster und mehr — gratis für Studierende und Lehrende.",
-      offer: "Kostenlos während des Studiums",
+        "Canva Pro mit über 100 Millionen Fotos, Videos, Audio und Grafiken. Gratis für Lehrkräfte der Klassen 1–12 und ihre Klassen; Studierende an Hochschulen nutzen Canva Free, wenn ihre Hochschule kein Education-Konto bereitstellt.",
+      offer: "Gratis für Schulen",
     },
     autodesk: {
       tagline: "AutoCAD, Maya, Fusion 360 & mehr",
@@ -307,11 +307,11 @@ export const benefitTranslations: Record<Locale, Record<string, BenefitTranslati
       offer: "Kostenlos während des Studiums",
     },
     spotify: {
-      tagline: "Musik + TV im Bundle",
+      tagline: "Musik, werbefrei und günstiger",
       description:
-        "Werbefreies Spotify Premium plus Hulu (mit Werbung) zum vergünstigten Gesamtpreis. Erster Monat gratis, dann 6,99 $/Monat. Bis zu 4 Jahre nutzbar.",
-      offer: "6,99 €/Monat (statt 24,98 €)",
-      value: "17,99 €/Monat sparen",
+        "Werbefreies Spotify Premium für Studierende. Erster Monat gratis, danach 6,99 €/Monat statt 12,99 €. Bis zu 4 Jahre nutzbar, Nachweis jährlich erneut.",
+      offer: "6,99 €/Monat (statt 12,99 €)",
+      value: "6 €/Monat sparen",
     },
     applemusic: {
       tagline: "100 Mio. Songs + Apple TV+, gratis",
@@ -347,12 +347,6 @@ export const benefitTranslations: Record<Locale, Record<string, BenefitTranslati
         "Filme, Serien und Live-Sport von Paramount im Stream. Studierende bekommen 50% Rabatt auf jeden Tarif für die ersten 12 Monate — ab 4,50 $/Monat.",
       offer: "50% Rabatt (ab 4,50 $/Monat)",
       value: "50% sparen",
-    },
-    digitalocean: {
-      tagline: "200 $ Cloud-Hosting-Guthaben",
-      description:
-        "Droplets hochfahren, Kubernetes verwalten und Apps deployen mit 200 $ DigitalOcean-Cloudguthaben. Im GitHub Student Developer Pack enthalten.",
-      offer: "200 $ Gratis-Guthaben",
     },
     azure: {
       tagline: "100 $ Azure-Guthaben",
@@ -391,11 +385,11 @@ export const benefitTranslations: Record<Locale, Record<string, BenefitTranslati
       offer: "3-Monats-Abo gratis",
     },
     codecademy: {
-      tagline: "35% Rabatt auf Pro",
+      tagline: "Pro zum Studentenpreis",
       description:
-        "Interaktive Programmierkurse in Python, JavaScript, Java, C++, SQL und mehr. 35% Rabatt auf das Pro-Abo mit Studierendenverifizierung.",
-      offer: "35% Rabatt auf Pro",
-      value: "~140 $/Jahr sparen",
+        "Interaktive Programmierkurse in Python, JavaScript, Java, C++, SQL und mehr. Verifizierte Studierende zahlen 150 $/Jahr für Pro statt 479 $.",
+      offer: "150 $/Jahr (statt 479 $)",
+      value: "~329 $/Jahr sparen",
     },
     nytimes: {
       tagline: "Digitaler Zugang für 1 $/Woche",
@@ -565,13 +559,6 @@ export const benefitTranslations: Record<Locale, Record<string, BenefitTranslati
       offer: "12–13 € Rabatt (einmalig)",
       value: "~12 € sparen",
     },
-    mcdonalds: {
-      tagline: "10 € Rabatt auf Lieferung",
-      description:
-        "McDonald's über Lieferando als Studierende:r bestellen und einmalig 10 € Rabatt auf die Lieferung bekommen.",
-      offer: "10 € Rabatt (einmalig)",
-      value: "10 € sparen",
-    },
     ing: {
       tagline: "Kostenloses Girokonto für Studierende",
       description:
@@ -603,9 +590,9 @@ export const benefitTranslations: Record<Locale, Record<string, BenefitTranslati
     bahncard: {
       tagline: "50% auf jede Zugfahrt",
       description:
-        "Studierende zahlen nur rund 60 €/Jahr statt 127 € für die BahnCard 50 — halber Preis auf alle DB-Fahrten, hat sich nach wenigen Fahrten amortisiert.",
-      offer: "~60 €/Jahr (statt 127 €)",
-      value: "~53% sparen",
+        "Studierende unter 27 zahlen 79,90 €/Jahr statt 244 € für die My BahnCard 50 — halber Preis auf Flexpreis, 25 % auf Sparpreis. Nach wenigen Fahrten ist sie bezahlt.",
+      offer: "ab 79,90 €/Jahr (unter 27)",
+      value: "~67 % günstiger",
     },
     sixt: {
       tagline: "Sondertarife für Mietwagen",
@@ -647,19 +634,12 @@ export const benefitTranslations: Record<Locale, Record<string, BenefitTranslati
       offer: "Kein Studentenrabatt",
       value: "Ab 8,99 €/Monat",
     },
-    audible: {
-      tagline: "50% auf Hörbücher",
-      description:
-        "Ein Hörbuch-Credit pro Monat plus exklusive Originale. Studierende zahlen 4,99 €/Monat statt 9,99 € — halber Preis während des Studiums.",
-      offer: "4,99 €/Monat (statt 9,99 €)",
-      value: "50% sparen",
-    },
     skyticket: {
-      tagline: "50% auf Sport & Serien",
+      tagline: "Filme und Serien, ein Jahr lang halb so teuer",
       description:
-        "Bundesliga, F1 und Sky-Originale live im Stream. Studierende zahlen 14,99 €/Monat statt 29,99 €.",
-      offer: "14,99 €/Monat (statt 29,99 €)",
-      value: "50% sparen",
+        "WOW, früher Sky Ticket: Studierende bekommen Filme und Serien zwölf Monate lang für 4,98 €/Monat, 50 % Rabatt, über UNiDAYS. Live-Sport gibt es mit 40 % Rabatt.",
+      offer: "4,98 €/Monat für 12 Monate",
+      value: "50 % für ein Jahr",
     },
     jstor: {
       tagline: "Fachzeitschriften, kostenloser Tarif",
@@ -866,7 +846,7 @@ export const benefitTranslations: Record<Locale, Record<string, BenefitTranslati
       description:
         "Visueller Git-Client mit intuitiver Oberfläche und mächtigem Merge-Conflict-Editor. Studierende erhalten 6 Monate gratis über das GitHub Student Pack, danach 80 % Rabatt.",
       offer: "6 Monate gratis, dann 80 % Rabatt",
-      value: "48 $/Jahr gespart",
+      value: "6 Monate gratis, dann 75–80 % Rabatt",
     },
     termius: {
       tagline: "SSH-Client für Desktop und Mobilgeräte",

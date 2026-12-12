@@ -67,7 +67,7 @@ export const benefits: Benefit[] = [
     pricing: "free",
     tagline: "Pro tools, free for students",
     description:
-      "Free GitHub Pro with Copilot Pro, JetBrains IDEs, free domains, cloud credits, and 100+ partner offers. The single most valuable student pack for developers.",
+      "Free GitHub Pro with Copilot Student, JetBrains IDEs, free domains, cloud credits, and 100+ partner offers. The single most valuable student pack for developers.",
     offer: "Free while enrolled",
     url: "https://education.github.com/pack",
     value: "$200k+ in partner offers",
@@ -88,12 +88,12 @@ export const benefits: Benefit[] = [
   },
   {
     id: "copilot",
-    name: "GitHub Copilot Pro",
+    name: "GitHub Copilot Student",
     category: "development",
     pricing: "free",
     tagline: "AI pair programming",
     description:
-      "AI-powered code completion in VS Code, JetBrains, and Neovim. Included with the GitHub Student Developer Pack at no cost.",
+      "AI-powered code completion in VS Code, JetBrains, and Neovim. Free with a verified student account through the GitHub Student Developer Pack.",
     offer: "Free while enrolled",
     url: "https://github.com/features/copilot",
     value: "$10/month",
@@ -139,12 +139,12 @@ export const benefits: Benefit[] = [
     name: "AWS Educate",
     category: "cloud",
     pricing: "freemium",
-    tagline: "AWS labs and credits for learners",
+    tagline: "AWS labs and badges for learners",
     description:
-      "Free learning content, labs, and AWS credits or free-tier access depending on eligibility. Not unlimited free AWS usage — charges can apply beyond the included credits.",
-    offer: "Free learning + AWS credits",
+      "Free self-paced courses, hands-on labs and digital badges, open to any learner with an email address. AWS credits are not part of Educate right now, so billed services stay billed.",
+    offer: "Free learning",
     url: "https://aws.amazon.com/education/awseducate/",
-    value: "Varies by program",
+    value: "$0",
   },
   {
     id: "gcpedu",
@@ -179,7 +179,7 @@ export const benefits: Benefit[] = [
     description:
       "The industry-standard API platform for building, testing, and documenting APIs. The Student Expert program and certification are free where offered.",
     offer: "Free program + certification",
-    url: "https://www.postman.com/student/",
+    url: "https://www.postman.com/student-program/",
     value: "$0",
   },
   {
@@ -324,7 +324,7 @@ export const benefits: Benefit[] = [
       "Free membership that unlocks brand discounts across fashion, tech, food, and fitness — Nike, adidas, ASOS, McFit, and many more. Discounts vary by brand and country.",
     offer: "Free membership",
     url: "https://www.myunidays.com/",
-    value: "Discounts at 100+ brands",
+    value: "Discounts at 300+ brands",
   },
   {
     id: "studentbeans",
@@ -451,12 +451,12 @@ export const benefits: Benefit[] = [
     name: "Perplexity Education Pro",
     category: "development",
     pricing: "paid",
-    tagline: "AI research assistant, 50% off",
+    tagline: "AI research assistant, half price",
     description:
-      "AI-powered answer engine with advanced models. Students and educators get 50% off the Pro plan after SheerID verification — roughly $9/month instead of $20.",
-    offer: "50% off (was $20/month)",
-    url: "https://www.perplexity.ai/education",
-    value: "Save $11/month",
+      "AI-powered answer engine with advanced models. Students and educators get Education Pro for $10/month instead of $20 after SheerID verification, re-checked once a year.",
+    offer: "Education Pro, $10/month",
+    url: "https://www.perplexity.ai/students",
+    value: "Half the Pro price",
   },
   {
     id: "microsoft365",
@@ -501,24 +501,24 @@ export const benefits: Benefit[] = [
     name: "Adobe Creative Cloud",
     category: "design",
     pricing: "paid",
-    tagline: "60%+ off the full suite",
+    tagline: "Student price on the full suite",
     description:
-      "Photoshop, Illustrator, InDesign, Premiere Pro, After Effects, Lightroom, and 20+ more creative apps. Verify with your .edu email through SheerID.",
-    offer: "60%+ off",
+      "Photoshop, Illustrator, InDesign, Premiere Pro, After Effects, Lightroom, and 20+ more creative apps. Students and teachers verify their status through SheerID.",
+    offer: "Student price, first year",
     url: "https://www.adobe.com/creativecloud/buy/students.html",
-    value: "$65.99/month → $19.97/month",
+    value: "$19.99/month for year one, then $39.99",
   },
   {
     id: "canva",
     name: "Canva for Education",
     category: "design",
     pricing: "free",
-    tagline: "Pro design tools, free",
+    tagline: "Pro design tools for schools",
     description:
-      "Canva Pro with 100+ million photos, videos, audio, and graphics. Create presentations, social media, posters, and more — free for students and educators.",
-    offer: "Free while enrolled",
+      "Canva Pro with 100+ million photos, videos, audio, and graphics. Free for K–12 teachers and their classes; university students get Canva Free unless their institution provides Education.",
+    offer: "Free for schools",
     url: "https://www.canva.com/education/",
-    value: "$15/month",
+    value: "$0",
   },
   {
     id: "autodesk",
@@ -546,15 +546,15 @@ export const benefits: Benefit[] = [
   },
   {
     id: "spotify",
-    name: "Spotify Premium Student + Hulu",
+    name: "Spotify Premium Student",
     category: "entertainment",
     pricing: "paid",
     tagline: "Music + TV, bundled",
     description:
-      "Ad-free Spotify Premium plus Hulu (With Ads) for a single discounted price. First month free, then $6.99/month. Eligible for up to 4 years.",
-    offer: "$6.99/month (was $24.98)",
+      "Ad-free Spotify Premium for students. First month free, then €6.99/month instead of €12.99. Eligible for up to 4 years, re-checked once a year.",
+    offer: "€6.99/month (was €12.99)",
     url: "https://www.spotify.com/student",
-    value: "Save $17.99/month",
+    value: "Save €6/month",
     featured: true,
   },
   {
@@ -616,18 +616,6 @@ export const benefits: Benefit[] = [
     offer: "50% off (from $4.50/mo)",
     url: "https://www.paramountplus.com/student",
     value: "Save 50%",
-  },
-  {
-    id: "digitalocean",
-    name: "DigitalOcean Cloud Credits",
-    category: "cloud",
-    pricing: "free",
-    tagline: "$200 in cloud hosting",
-    description:
-      "Spin up droplets, manage Kubernetes, and deploy apps with $200 in DigitalOcean cloud credits. Included in the GitHub Student Developer Pack.",
-    offer: "$200 free credits",
-    url: "https://education.github.com/pack",
-    value: "$200",
   },
   {
     id: "azure",
@@ -706,12 +694,12 @@ export const benefits: Benefit[] = [
     name: "Codecademy Pro",
     category: "learning",
     pricing: "paid",
-    tagline: "35% off Pro",
+    tagline: "Pro at the student price",
     description:
-      "Interactive coding courses in Python, JavaScript, Java, C++, SQL, and more. Get 35% off the Pro subscription with student verification.",
-    offer: "35% off Pro",
-    url: "https://www.codecademy.com/pages/student-discount",
-    value: "Save ~$140/year",
+      "Interactive coding courses in Python, JavaScript, Java, C++, SQL, and more. Verified students pay $150/year for Pro instead of $479.",
+    offer: "$150/year (was $479)",
+    url: "https://www.codecademy.com/student-center",
+    value: "Save ~$329/year",
   },
   {
     id: "nytimes",
@@ -866,7 +854,7 @@ export const benefits: Benefit[] = [
     description:
       "Coursera's financial aid can make an individual course — including its graded certificate — free after approval. Applications are reviewed per course and take about two weeks.",
     offer: "Free (per-course application)",
-    url: "https://www.coursera.org/financial-aid",
+    url: "https://www.coursera.support/s/article/learner-000001455",
     value: "$49–99/course saved",
   },
   {
@@ -1026,18 +1014,6 @@ export const benefits: Benefit[] = [
     value: "Save ~€12",
   },
   {
-    id: "mcdonalds",
-    name: "McDonald's via Lieferando",
-    category: "food",
-    pricing: "paid",
-    tagline: "€10 off delivery",
-    description:
-      "Order McDonald's through Lieferando as a student and get a one-time €10 discount on your delivery.",
-    offer: "€10 off (one-time)",
-    url: "https://www.lieferando.de",
-    value: "Save €10",
-  },
-  {
     id: "ing",
     name: "ING Girokonto",
     category: "finance",
@@ -1090,12 +1066,12 @@ export const benefits: Benefit[] = [
     name: "Deutsche Bahn BahnCard 50",
     category: "mobility",
     pricing: "paid",
-    tagline: "50% off every train ride",
+    tagline: "Half price on every train ride",
     description:
-      "Students pay only about €60/year instead of €127 for the BahnCard 50 — half price on all DB journeys, pays for itself in a few trips.",
-    offer: "~€60/year (was €127)",
+      "Under-27 students pay €79.90/year instead of €244 for the My BahnCard 50 — half price on flexible fares, 25% on saver fares. It pays for itself in a few trips.",
+    offer: "From €79.90/year (under 27)",
     url: "https://www.bahn.de",
-    value: "Save ~53%",
+    value: "~67% cheaper",
     featured: true,
   },
   {
@@ -1171,28 +1147,16 @@ export const benefits: Benefit[] = [
     value: "From €8.99/month",
   },
   {
-    id: "audible",
-    name: "Audible Student",
-    category: "entertainment",
-    pricing: "paid",
-    tagline: "50% off audiobooks",
-    description:
-      "One audiobook credit per month plus exclusive originals. Students pay €4.99/month instead of €9.99 — half price while enrolled.",
-    offer: "€4.99/month (was €9.99)",
-    url: "https://www.audible.de",
-    value: "Save 50%",
-  },
-  {
     id: "skyticket",
-    name: "Sky Ticket Student",
+    name: "WOW Student",
     category: "entertainment",
     pricing: "paid",
-    tagline: "50% off sports & shows",
+    tagline: "Films and series, half price for a year",
     description:
-      "Bundesliga, F1, and Sky original series streamed live. Students pay €14.99/month instead of €29.99.",
-    offer: "€14.99/month (was €29.99)",
-    url: "https://www.sky.de",
-    value: "Save 50%",
+      "WOW, formerly Sky Ticket, gives students films and series for €4.98/month for twelve months, 50% off, through UNiDAYS. Live sport is available at 40% off.",
+    offer: "€4.98/month for 12 months",
+    url: "https://www.wowtv.de/unidays",
+    value: "50% off for a year",
   },
   {
     id: "jstor",
@@ -1480,7 +1444,7 @@ export const benefits: Benefit[] = [
     description:
       "Surface laptops, tablets, and accessories at student pricing via Microsoft's education store — typically 5–10% off.",
     offer: "5–10% off",
-    url: "https://www.microsoft.com/de-de/store/b/education",
+    url: "https://www.microsoft.com/de-de/store/b/student",
     value: "Save ~10%",
   },
   {
@@ -1553,7 +1517,7 @@ export const benefits: Benefit[] = [
       "Visual Git client with an intuitive interface and a powerful merge-conflict editor. Students get 6 months free via the GitHub Student Pack, then 80% off.",
     offer: "6 months free, then 80% off",
     url: "https://www.gitkraken.com",
-    value: "Save $48/year",
+    value: "6 months free, then 75–80% off",
   },
   {
     id: "termius",
@@ -1924,7 +1888,7 @@ export const benefits: Benefit[] = [
     description:
       "Google's most capable AI models plus 2 TB of storage in the One AI Premium bundle. 12 months free for students, region-limited — check availability.",
     offer: "12 months free (region-limited)",
-    url: "https://one.google.com/education",
+    url: "https://one.google.com/ai-student",
     value: "$20/month",
   },
   {
