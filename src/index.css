@@ -50,6 +50,8 @@
 
   html {
     -webkit-tap-highlight-color: transparent;
+    /* Rows swing sideways with the scroll; never let them raise a scrollbar. */
+    overflow-x: clip;
   }
 
   body {

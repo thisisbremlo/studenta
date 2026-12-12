@@ -27,13 +27,15 @@ const VERIFICATION_LABEL: Record<Verification, StringKey> = {
 
 /**
  * The catalogue as one list of names: a row opens into the full record.
- * Rows that are not open step back, so the open offer is the only thing
- * on the line.
+ * Rows ride a shallow arc with the scroll: the offer nearest the middle of the
+ * screen sits farthest out and at full ink, its neighbours fall back and fade.
+ * The travel, the reach and the fade follow portfolios.here, measured there.
  */
 export function OfferList({ offers, locale }: { offers: Benefit[]; locale: Locale }) {
   const { t } = useLocale();
   const [openId, setOpenId] = useState<string | null>(() => offers[0]?.id ?? null);
   const open = openId && offers.some((offer) => offer.id === openId) ? openId : null;
+  const listRef = useRef<HTMLUListElement>(null);
 
   // A finger that scrolls the list must not open a row on its way.
   const lastScroll = useRef(0);
@@ -46,6 +48,70 @@ export function OfferList({ offers, locale }: { offers: Benefit[]; locale: Local
   }, []);
   const scrolledRecently = () => performance.now() - lastScroll.current < 250;
 
+  // The arc: each row swings out sideways by its distance from the middle of
+  // the screen, and loses ink the farther it sits. Positions are cached, so a
+  // scroll frame writes styles only and never measures the page.
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    let rows: HTMLElement[] = [];
+    let tops: number[] = [];
+    let heights: number[] = [];
+    let syncedAt = 0;
+    let frame = 0;
+    let room = 0;
+
+    const sync = () => {
+      rows = Array.prototype.slice.call(list.children) as HTMLElement[];
+      const y = window.scrollY;
+      tops = rows.map((row) => row.getBoundingClientRect().top + y);
+      heights = rows.map((row) => row.getBoundingClientRect().height);
+      // Free space to the right of the list, so a row never runs off the screen.
+      room = document.documentElement.clientWidth - list.getBoundingClientRect().right;
+      syncedAt = performance.now();
+    };
+
+    const paint = () => {
+      frame = 0;
+      if (!rows.length) return;
+      // An opening panel changes the heights, so re-measure now and then.
+      if (performance.now() - syncedAt > 400) sync();
+      const focus = window.scrollY + window.innerHeight / 2;
+      const reach = Math.max(window.innerHeight / 2, 260);
+      const travel = Math.min(107, window.innerWidth * 0.084, Math.max(8, room - 4));
+      for (let index = 0; index < rows.length; index += 1) {
+        const distance = tops[index] + heights[index] / 2 - focus;
+        const weight = 1 - (distance / reach) ** 2;
+        const row = rows[index];
+        if (weight <= 0) {
+          if (row.style.opacity) {
+            row.style.translate = "";
+            row.style.opacity = "";
+          }
+          continue;
+        }
+        row.style.translate = `${(travel * weight).toFixed(1)}px`;
+        row.style.opacity = `${weight ** 0.8}`.slice(0, 6);
+      }
+    };
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
+
+    sync();
+    paint();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    const settle = window.setTimeout(schedule, 300);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.clearTimeout(settle);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [offers, openId]);
+
   if (offers.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-24 text-center">
@@ -56,14 +122,13 @@ export function OfferList({ offers, locale }: { offers: Benefit[]; locale: Local
   }
 
   return (
-    <ul className="border-b hairline">
+    <ul ref={listRef} className="border-b hairline">
       {offers.map((offer) => (
         <OfferRow
           key={offer.id}
           benefit={offer}
           locale={locale}
           open={open === offer.id}
-          steppedBack={open !== null && open !== offer.id}
           scrolledRecently={scrolledRecently}
           onToggle={() => setOpenId((current) => (current === offer.id ? null : offer.id))}
         />
@@ -76,12 +141,11 @@ interface OfferRowProps {
   benefit: Benefit;
   locale: Locale;
   open: boolean;
-  steppedBack: boolean;
   scrolledRecently: () => boolean;
   onToggle: () => void;
 }
 
-function OfferRow({ benefit, locale, open, steppedBack, scrolledRecently, onToggle }: OfferRowProps) {
+function OfferRow({ benefit, locale, open, scrolledRecently, onToggle }: OfferRowProps) {
   const { t } = useLocale();
   const [iconFailed, setIconFailed] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
@@ -152,7 +216,7 @@ function OfferRow({ benefit, locale, open, steppedBack, scrolledRecently, onTogg
   };
 
   return (
-    <li className={`border-t hairline transition-opacity duration-200 ${steppedBack ? "opacity-45 hover:opacity-100 focus-within:opacity-100" : ""}`}>
+    <li className="border-t hairline">
       <button
         type="button"
         onPointerDown={(event) => {
