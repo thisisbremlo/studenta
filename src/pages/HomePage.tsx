@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Lunicon } from "@/components/Lunicon";
+import type { LuniconName } from "@/components/lunicons/paths";
 import { benefits, categories, type Category, type Pricing } from "@/data/benefits";
 import { packs } from "@/data/editorial";
 import {
@@ -136,20 +137,23 @@ export function HomePage({ location }: { location: AppLocation }) {
   const countLabel =
     filtered.length === 1 ? t("resultsCountOne") : t("resultsCount", { count: filtered.length });
 
-  // Three ways into the catalogue, above the search: a small table of contents.
-  const entries: { href: string; title: string; detail: string }[] = [
+  // Three ways into the catalogue, above the search.
+  const entryCards: { href: string; icon: LuniconName; title: string; detail: string }[] = [
     {
       href: "#offers",
+      icon: "tag",
       title: t("navOffers"),
       detail: t("resultsCount", { count: benefits.length }),
     },
     {
       href: "#categories",
+      icon: "layout-grid",
       title: t("navCategories"),
       detail: t("categoriesCount", { count: categories.length }),
     },
     {
       href: routePath({ name: "packs" }, locale),
+      icon: "graduation-cap",
       title: t("navPacks"),
       detail: t("packsCount", { count: packs.length }),
     },
@@ -167,28 +171,30 @@ export function HomePage({ location }: { location: AppLocation }) {
           </p>
         </Reveal>
 
-        <Reveal delay={60} className="mt-8 border-y border-border">
-          <div className="grid sm:grid-cols-3 sm:divide-x sm:divide-border">
-            {entries.map((entry, index) => (
-              <a
-                key={entry.href}
-                href={entry.href}
-                className="group flex items-baseline gap-4 rounded border-b border-border py-4 last:border-b-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:border-b-0 sm:px-5 sm:py-5 sm:first:pl-0 sm:last:pr-0"
-              >
-                <span className="w-5 shrink-0 text-[11px] tabular-nums text-muted-foreground transition-colors group-hover:text-ink">
-                  {String(index + 1).padStart(2, "0")}
+        <Reveal delay={60} className="mt-7 grid gap-3 sm:grid-cols-3">
+          {entryCards.map((card) => (
+            <a
+              key={card.href}
+              href={card.href}
+              className="group relative flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-foreground/20 hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:block"
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary text-ink">
+                <Lunicon name={card.icon} className="h-5 w-5" />
+              </span>
+              <span className="min-w-0 flex-1 sm:mt-6 sm:block">
+                <span className="block text-[15px] font-medium text-foreground">
+                  {card.title}
                 </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[17px] font-medium tracking-tight text-foreground underline-offset-4 group-hover:underline">
-                    {entry.title}
-                  </span>
-                  <span className="mt-1 block text-[12px] text-muted-foreground">
-                    {entry.detail}
-                  </span>
+                <span className="mt-0.5 block text-[12px] text-muted-foreground">
+                  {card.detail}
                 </span>
-              </a>
-            ))}
-          </div>
+              </span>
+              <Lunicon
+                name="arrow-right"
+                className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground sm:absolute sm:right-4 sm:top-4"
+              />
+            </a>
+          ))}
         </Reveal>
 
         <Reveal delay={120} className="mt-4 max-w-xl">
