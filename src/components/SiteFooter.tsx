@@ -4,21 +4,10 @@ import { routePath } from "@/lib/router";
 import { useTheme } from "@/lib/theme";
 
 /** Other sites by the same author, shown in the footer. */
-const PROJECTS: {
-  href: string;
-  label: string;
-  icon: string;
-  /** Light glyphs read on the dark footer; dark ones need a flip. */
-  invertOnDark?: boolean;
-}[] = [
-  { href: "https://bremlo.uk", label: "bremlo.uk", icon: "/offers/bremlo.ico", invertOnDark: true },
-  { href: "https://savault.de", label: "savault.de", icon: "/offers/savault.ico" },
-  {
-    href: "https://tweetfolio.fyi",
-    label: "tweetfolio.fyi",
-    icon: "/offers/tweetfolio.ico",
-    invertOnDark: true,
-  },
+const PROJECTS = [
+  { href: "https://bremlo.uk", label: "bremlo.uk" },
+  { href: "https://savault.de", label: "savault.de" },
+  { href: "https://tweetfolio.fyi", label: "tweetfolio.fyi" },
 ];
 
 export function SiteFooter() {
@@ -44,7 +33,7 @@ export function SiteFooter() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-x-10 gap-y-8 sm:grid-cols-4">
             <nav aria-label={t("footerNavBrowse")} className="flex flex-col gap-1.5">
               <span className={columnTitle}>{t("footerNavBrowse")}</span>
               <a href={homePath} className={item}>
@@ -61,8 +50,8 @@ export function SiteFooter() {
               </a>
             </nav>
 
-            <nav aria-label={t("footerNavProjects")} className="flex flex-col gap-1.5">
-              <span className={columnTitle}>{t("footerNavProjects")}</span>
+            <nav aria-label={t("footerNavInfo")} className="flex flex-col gap-1.5">
+              <span className={columnTitle}>{t("footerNavInfo")}</span>
               <a href={routePath({ name: "verification" }, locale)} className={item}>
                 {t("footerVerification")}
               </a>
@@ -72,25 +61,18 @@ export function SiteFooter() {
               <a href={routePath({ name: "grounding" }, locale)} className={item}>
                 {t("footerAi")}
               </a>
-              {PROJECTS.slice(0, 3).map((project) => (
+            </nav>
+
+            <nav aria-label={t("footerNavProjects")} className="flex flex-col gap-1.5">
+              <span className={columnTitle}>{t("footerNavProjects")}</span>
+              {PROJECTS.map((project) => (
                 <a
                   key={project.href}
                   href={project.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`${item} inline-flex items-center gap-2`}
+                  className={item}
                 >
-                  <img
-                    src={project.icon}
-                    alt=""
-                    loading="lazy"
-                    className={`h-3 w-3 rounded-full opacity-60 grayscale ${
-                      project.invertOnDark ? "dark:invert" : ""
-                    }`}
-                    onError={(event) => {
-                      event.currentTarget.style.display = "none";
-                    }}
-                  />
                   {project.label}
                 </a>
               ))}
