@@ -50,6 +50,54 @@ export function OfferList({
   const [reportFor, setReportFor] = useState<Benefit | null>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
+  const bandRef = useRef<HTMLDivElement>(null);
+  const [bandHeight, setBandHeight] = useState<number | null>(null);
+
+  // The band fits the longest description of the list, so no card needs a
+  // scroll and the rows below never move when the open offer changes.
+  useEffect(() => {
+    const band = bandRef.current;
+    if (!band) return;
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const card = band.querySelector<HTMLElement>(".offer-in");
+      const desc = card?.querySelector<HTMLElement>("[data-desc]");
+      if (!card || !desc) return;
+      const box = getComputedStyle(card);
+      const chrome =
+        parseFloat(box.paddingTop) +
+        parseFloat(box.paddingBottom) +
+        Array.from(card.children).reduce(
+          (sum, child) => (child === desc ? sum : sum + child.getBoundingClientRect().height),
+          0,
+        ) +
+        (parseFloat(getComputedStyle(desc).marginTop) || 0);
+      // Measure every text at the width the card gives it.
+      const probe = document.createElement("p");
+      probe.className = "text-[14px] leading-[1.65]";
+      probe.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;width:${desc.clientWidth}px;`;
+      document.body.appendChild(probe);
+      let tallest = 0;
+      for (const offer of offers) {
+        probe.textContent = localizedBenefit(offer, locale).description;
+        tallest = Math.max(tallest, probe.offsetHeight);
+      }
+      probe.remove();
+      // 26 px is the band's own top and bottom padding, 4 px absorbs rounding.
+      const needed = chrome + tallest + 30;
+      setBandHeight(Math.min(needed, Math.round(window.innerHeight * 0.62)));
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+    measure();
+    window.addEventListener("resize", schedule);
+    return () => {
+      window.removeEventListener("resize", schedule);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [offers, locale]);
 
   // The row that has passed the bottom of the card takes the card. Positions
   // are cached, so a scroll frame only compares numbers and never lays out.
@@ -127,7 +175,11 @@ export function OfferList({
     <div>
       <div ref={cardRef} className="sticky z-30" style={{ top: pinTop }}>
         {/* The band keeps one height, so a swap never moves the list below it. */}
-        <div className="offer-band relative flex h-[clamp(320px,48vh,440px)] flex-col bg-background pb-3 pt-3.5 sm:h-[clamp(288px,30vh,360px)]">
+        <div
+          ref={bandRef}
+          className="offer-band relative flex h-[clamp(320px,48vh,440px)] flex-col bg-background pb-3 pt-3.5 sm:h-[clamp(288px,30vh,360px)]"
+          style={bandHeight ? { height: bandHeight } : undefined}
+        >
           <div
             key={active.id}
             className="offer-in flex min-h-0 flex-1 flex-col rounded-xl border hairline bg-card p-4 sm:p-5"
@@ -203,32 +255,21 @@ interface OfferDetailProps {
 function OfferDetail({ benefit, locale, onReport }: OfferDetailProps) {
   const { t } = useLocale();
   const [iconFailed, setIconFailed] = useState(false);
-  // The text area holds whole lines only, so its last line is never cut in half.
+  // The text keeps whole lines: it scrolls only when it does not fit.
   const descRef = useRef<HTMLParagraphElement>(null);
   const [descScrolls, setDescScrolls] = useState(false);
   useEffect(() => {
     const el = descRef.current;
-    const card = el?.closest<HTMLElement>(".offer-in");
-    if (!el || !card) return;
+    if (!el) return;
     let frame = 0;
     const snap = () => {
       frame = 0;
       const line = parseFloat(getComputedStyle(el).lineHeight) || 23;
-      const natural = el.scrollHeight;
-      const box = getComputedStyle(card);
-      const padding = parseFloat(box.paddingTop) + parseFloat(box.paddingBottom);
-      const rest = Array.from(card.children).reduce(
-        (sum, child) => (child === el ? sum : sum + child.getBoundingClientRect().height),
-        0,
-      );
-      const margin = parseFloat(getComputedStyle(el).marginTop) || 0;
-      // The card fills the band, so the room does not move with the text.
-      const room = card.clientHeight - padding - rest - margin;
-      if (natural > room + 2) {
-        const next = `${Math.max(1, Math.floor(room / line)) * line}px`;
-        if (el.style.height !== next) el.style.height = next;
-      } else if (el.style.height) {
-        el.style.height = "";
+      // The card is one fixed height, so the flex column hands out the room.
+      el.style.height = "";
+      const room = el.clientHeight;
+      if (el.scrollHeight > room + 2) {
+        el.style.height = `${Math.floor(room / line) * line}px`;
       }
       setDescScrolls(el.scrollHeight - el.clientHeight > 2);
     };
@@ -237,7 +278,7 @@ function OfferDetail({ benefit, locale, onReport }: OfferDetailProps) {
     };
     snap();
     const observer = new ResizeObserver(schedule);
-    observer.observe(card);
+    observer.observe(el.parentElement ?? el);
     return () => {
       observer.disconnect();
       if (frame) cancelAnimationFrame(frame);
@@ -310,15 +351,16 @@ function OfferDetail({ benefit, locale, onReport }: OfferDetailProps) {
           card keeps its height for the next one. */}
       <p
         ref={descRef}
-        className={`mt-2.5 min-h-0 shrink overflow-y-auto pr-1 text-[14px] leading-[1.65] text-muted-foreground ${
-          descScrolls ? "desc-fade" : ""
+        data-desc=""
+        className={`mt-3 min-h-0 shrink pr-1 text-[14px] leading-[1.65] text-muted-foreground ${
+          descScrolls ? "desc-fade overflow-y-auto" : "overflow-hidden"
         }`}
       >
         {localized.description}
       </p>
 
-      <div className="mt-auto shrink-0 pt-2.5">
-        <dl className="mt-2.5 grid grid-cols-2 gap-x-6 gap-y-1 border-t hairline pt-2 sm:grid-cols-4">
+      <div className="mt-auto shrink-0 pt-3">
+        <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1.5 border-t hairline pt-3 sm:grid-cols-4">
           <div>
             <dt className="text-[12px] text-muted-foreground">{t("factPrice")}</dt>
             <dd className="text-[13px] leading-5 text-foreground">{localized.value}</dd>
@@ -347,7 +389,7 @@ function OfferDetail({ benefit, locale, onReport }: OfferDetailProps) {
           </div>
         </dl>
 
-        <div className="mt-1.5 flex items-center justify-between gap-x-3 border-t hairline pt-1.5">
+        <div className="mt-3 flex items-center justify-between gap-x-3 border-t hairline pt-3">
           <button
             type="button"
             onClick={onReport}
