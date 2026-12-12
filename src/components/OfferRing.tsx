@@ -37,10 +37,9 @@ export function OfferRing({ cards }: { cards: RingCard[] }) {
     const step = (Math.PI * 2) / els.length;
     let radius = 900;
     let onScreen = true;
-    let drag: { id: number; x: number; t: number; v: number } | null = null;
+    let drag: { id: number; x: number; v: number } | null = null;
     let lastMoveAt = 0;
-    let glideFrame = 0;
-    let snapFrame = 0;
+    let settleFrame = 0;
 
     const scrollTurn = () => (reduced ? 0 : window.scrollY * 0.0012);
     const totalTurn = () => scrollTurn() + dragTurn.current;
@@ -84,9 +83,6 @@ export function OfferRing({ cards }: { cards: RingCard[] }) {
 
     let queued = false;
     const onScroll = () => {
-      // A hand turn gives way to the scroll, so the two never fight.
-      cancelAnimationFrame(snapFrame);
-      snapFrame = 0;
       if (queued) return;
       queued = true;
       requestAnimationFrame(() => {
@@ -106,75 +102,67 @@ export function OfferRing({ cards }: { cards: RingCard[] }) {
     );
     observer.observe(stage);
 
-    const stopGlide = () => {
-      if (glideFrame) cancelAnimationFrame(glideFrame);
-      glideFrame = 0;
-    };
-    const stopSnap = () => {
-      if (snapFrame) cancelAnimationFrame(snapFrame);
-      snapFrame = 0;
+    const stopSettle = () => {
+      if (settleFrame) cancelAnimationFrame(settleFrame);
+      settleFrame = 0;
     };
 
-    // After a hand turn the nearest card comes to the front, so the name under
-    // the ring always sits under a card that is square to the screen.
-    const snap = () => {
+    // One motion carries the hand turn to rest on the next card. The throw sets
+    // where that card is: a slow hand lands on the nearest one, a quick throw
+    // adds at most two cards. A spring then pulls the ring onto it, so the ring
+    // never changes speed in the middle of the move.
+    const settle = (velocity: number) => {
+      stopSettle();
+      const speed = Math.min(0.005, Math.abs(velocity));
+      // The distance a throw of 200ms would cover, less the slow tail that a
+      // hand never sees, and never more than two cards.
+      const travel =
+        reduced || speed < 0.0006
+          ? 0
+          : Math.sign(velocity) * Math.min(step * 2, 200 * (speed - 0.0003));
       const turn = totalTurn();
-      const rest = Math.round(turn / step) * step - turn;
-      if (Math.abs(rest) < 0.0015) return;
-      if (reduced) {
-        dragTurn.current += rest;
-        apply();
-        return;
-      }
+      const target = dragTurn.current + Math.round((turn + travel) / step) * step - turn;
       const from = dragTurn.current;
-      const to = from + rest;
-      const at = performance.now();
-      const tick = (now: number) => {
-        const p = Math.min(1, (now - at) / 200);
-        const ease = 1 - Math.pow(1 - p, 3);
-        dragTurn.current = from + (to - from) * ease;
+      if (Math.abs(target - from) < 0.0015) return;
+      if (reduced) {
+        dragTurn.current = target;
         apply();
-        snapFrame = p < 1 ? requestAnimationFrame(tick) : 0;
-      };
-      snapFrame = requestAnimationFrame(tick);
-    };
-
-    // A quick throw carries the ring on, then slows down. It never runs far:
-    // a throw adds at most two cards, so the ring stays where the hand sent it.
-    const glide = (velocity: number) => {
-      if (reduced || Math.abs(velocity) < 0.0006) {
-        snap();
         return;
       }
-      let left = step * 2;
-      let v = Math.max(-0.005, Math.min(0.005, velocity));
+
+      let x = from;
+      let v = speed * Math.sign(velocity || 1);
       let last = performance.now();
       const tick = (now: number) => {
-        const dt = Math.min(64, now - last);
+        const dt = Math.min(48, now - last);
         last = now;
-        const add = Math.max(-left, Math.min(left, v * dt));
-        dragTurn.current += add;
-        left -= Math.abs(add);
-        v *= Math.exp(-dt / 200);
+        // Four small steps, so a long frame still lands square on the card.
+        const h = dt / 4;
+        for (let i = 0; i < 4; i += 1) {
+          // A stiff pull to the card, braked hard enough to stop dead on it.
+          v += (-0.0004 * (x - target) - 0.04 * v) * h;
+          x += v * h;
+        }
+        dragTurn.current = x;
         apply();
-        if (left > 0.0005 && Math.abs(v) > 0.0003) {
-          glideFrame = requestAnimationFrame(tick);
+        if (Math.abs(x - target) > 0.0015 || Math.abs(v) > 0.0002) {
+          settleFrame = requestAnimationFrame(tick);
         } else {
-          glideFrame = 0;
-          snap();
+          dragTurn.current = target;
+          apply();
+          settleFrame = 0;
         }
       };
-      glideFrame = requestAnimationFrame(tick);
+      settleFrame = requestAnimationFrame(tick);
     };
 
     const onDown = (event: PointerEvent) => {
       if (event.pointerType === "mouse" && event.button !== 0) return;
       // The first finger owns the turn until it lifts.
       if (drag) return;
-      stopGlide();
-      stopSnap();
+      stopSettle();
       lastMoveAt = performance.now();
-      drag = { id: event.pointerId, x: event.clientX, t: lastMoveAt, v: 0 };
+      drag = { id: event.pointerId, x: event.clientX, v: 0 };
     };
 
     const onMove = (event: PointerEvent) => {
@@ -182,11 +170,10 @@ export function OfferRing({ cards }: { cards: RingCard[] }) {
       const dx = event.clientX - drag.x;
       const now = performance.now();
       if (dx === 0) return;
-      const dt = Math.max(8, now - drag.t);
+      const dt = Math.max(8, now - lastMoveAt);
       const perPx = Math.max(180, radius);
       drag.v = (dx / dt / perPx) * 0.8 + drag.v * 0.2;
       drag.x = event.clientX;
-      drag.t = now;
       lastMoveAt = now;
       // One pixel of drag is one pixel of ring, so the cards keep up with the hand.
       dragTurn.current += dx / perPx;
@@ -198,7 +185,7 @@ export function OfferRing({ cards }: { cards: RingCard[] }) {
       if (!drag) return;
       const v = performance.now() - lastMoveAt < 90 ? drag.v : 0;
       drag = null;
-      glide(v);
+      settle(v);
     };
 
     const onUp = (event: PointerEvent) => {
@@ -220,8 +207,7 @@ export function OfferRing({ cards }: { cards: RingCard[] }) {
     window.addEventListener("resize", onScroll);
     return () => {
       observer.disconnect();
-      stopGlide();
-      stopSnap();
+      stopSettle();
       stage.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
