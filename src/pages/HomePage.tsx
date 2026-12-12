@@ -317,7 +317,8 @@ export function HomePage({ location }: { location: AppLocation }) {
           </label>
         </div>
 
-        <OfferList offers={filtered} locale={locale} />
+        {/* The open card pins under the filter line, not under the header. */}
+        <OfferList offers={filtered} locale={locale} pinTop="6.75rem" />
       </section>
 
       <section
