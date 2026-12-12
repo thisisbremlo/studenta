@@ -90,8 +90,84 @@ function matchesRegion(benefit: Benefit, region: RegionFilter): boolean {
   }
 }
 
+const SEARCH_CACHE = new Map<string, string[]>();
+
+/** Lowercase, strip accents and punctuation: "Munchen" finds "München". */
+function normalize(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function searchTokens(benefit: Benefit, locale: Locale): string[] {
+  const key = `${locale}:${benefit.id}`;
+  const cached = SEARCH_CACHE.get(key);
+  if (cached) return cached;
+
+  const localized = localizedBenefit(benefit, locale);
+  const category = CATEGORY_BY_ID.get(benefit.category);
+  let host = "";
+  try {
+    host = new URL(benefit.url).hostname.replace(/^www\./, "");
+  } catch {
+    host = "";
+  }
+
+  const tokens = normalize(
+    [
+      localized.name,
+      localized.tagline,
+      localized.description,
+      localized.offer,
+      benefit.value,
+      category?.label ?? "",
+      category?.labelDe ?? "",
+      host,
+    ].join(" "),
+  )
+    .split(" ")
+    .filter(Boolean);
+
+  SEARCH_CACHE.set(key, tokens);
+  return tokens;
+}
+
+/** Levenshtein distance, stopped as soon as the budget is clearly spent. */
+function withinDistance(a: string, b: string, max: number): boolean {
+  if (Math.abs(a.length - b.length) > max) return false;
+
+  let previous = Array.from({ length: b.length + 1 }, (_, index) => index);
+  for (let i = 1; i <= a.length; i += 1) {
+    const current = [i];
+    let rowBest = i;
+    for (let j = 1; j <= b.length; j += 1) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      const value = Math.min(
+        previous[j]! + 1,
+        current[j - 1]! + 1,
+        previous[j - 1]! + cost,
+      );
+      current[j] = value;
+      if (value < rowBest) rowBest = value;
+    }
+    if (rowBest > max) return false;
+    previous = current;
+  }
+  return previous[b.length]! <= max;
+}
+
+/** A search word matches a word in the offer when it is a prefix or one or two letters off. */
+function tokenMatches(candidate: string, query: string): boolean {
+  if (candidate.startsWith(query)) return true;
+  if (query.length < 4) return false;
+  return withinDistance(candidate, query, query.length >= 7 ? 2 : 1);
+}
+
 export function applyFilters(list: Benefit[], filters: FilterState, locale: Locale): Benefit[] {
-  const query = filters.q.trim().toLowerCase();
+  const queryTokens = normalize(filters.q).split(" ").filter(Boolean);
 
   const filtered = list.filter((benefit) => {
     if (filters.category !== "all" && benefit.category !== filters.category) return false;
@@ -103,24 +179,12 @@ export function applyFilters(list: Benefit[], filters: FilterState, locale: Loca
       if (!methods.includes(filters.verification)) return false;
     }
 
-    if (!query) return true;
+    if (queryTokens.length === 0) return true;
 
-    const localized = localizedBenefit(benefit, locale);
-    const category = CATEGORY_BY_ID.get(benefit.category);
-    const haystack = [
-      localized.name,
-      localized.description,
-      localized.offer,
-      localized.tagline,
-      benefit.value,
-      localized.category,
-      category?.label ?? "",
-      category?.labelDe ?? "",
-    ]
-      .join(" ")
-      .toLowerCase();
-
-    return haystack.includes(query);
+    const tokens = searchTokens(benefit, locale);
+    return queryTokens.every((token) =>
+      tokens.some((candidate) => tokenMatches(candidate, token)),
+    );
   });
 
   if (filters.sort === "savings") {

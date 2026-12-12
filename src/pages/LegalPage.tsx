@@ -18,7 +18,7 @@ export function LegalPage({
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-12">
-      <h1 className="mb-8 text-2xl font-semibold tracking-tight">{heading}</h1>
+      <h1 className="page-title mb-8">{heading}</h1>
       {kind === "imprint" ? <ImprintContent /> : <PrivacyContent />}
     </div>
   );

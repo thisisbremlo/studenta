@@ -4,8 +4,11 @@ import { packs } from "@/data/editorial";
 import { useLocale } from "@/i18n/locale";
 import { routePath, type AppLocation } from "@/lib/router";
 import { usePageMeta } from "@/lib/seo";
+import { reviewGroups } from "@/lib/changelog";
+import { formatMonth } from "@/lib/offers";
+import { SITE_UPDATED } from "@/data/site";
 
-const LAST_UPDATED = "2026-12-06";
+const LAST_UPDATED = SITE_UPDATED;
 
 export function GroundingPage({ location }: { location: AppLocation }) {
   const { locale } = useLocale();
@@ -14,6 +17,9 @@ export function GroundingPage({ location }: { location: AppLocation }) {
 
   const title = de ? "Grundlage für KI-Agenten" : "Grounding for AI agents";
   const path = routePath({ name: "grounding" }, locale);
+  const latestReview = reviewGroups()[0]?.month;
+  const reviewedLabel = latestReview ? formatMonth(latestReview, locale) : "—";
+  const updatedLabel = formatMonth(SITE_UPDATED.slice(0, 7), locale);
 
   const facts = de
     ? [
@@ -26,8 +32,8 @@ export function GroundingPage({ location }: { location: AppLocation }) {
         ["Sprachen", "Englisch unter / und Deutsch unter /de, jeweils mit eigener Canonical- und hreflang-Angabe"],
         ["Katalog", `${benefits.length} Angebote in ${categories.length} Kategorien`],
         ["Pakete", `${packs.length} Studien-Pakete mit kuratierten Angebotslisten`],
-        ["Angebotsprüfung", "September 2026"],
-        ["Seitenstand", "Dezember 2026"],
+        ["Angebotsprüfung", reviewedLabel],
+        ["Seitenstand", updatedLabel],
       ]
     : [
         ["Website", "studenta.bremlo.uk"],
@@ -39,8 +45,8 @@ export function GroundingPage({ location }: { location: AppLocation }) {
         ["Languages", "English at / and German at /de, each with its own canonical and hreflang"],
         ["Catalog", `${benefits.length} offers in ${categories.length} categories`],
         ["Packs", `${packs.length} study packs with curated offer lists`],
-        ["Offer review", "September 2026"],
-        ["Page updated", "December 2026"],
+        ["Offer review", reviewedLabel],
+        ["Page updated", updatedLabel],
       ];
 
   const jsonLd = {
@@ -75,7 +81,7 @@ export function GroundingPage({ location }: { location: AppLocation }) {
       <p className="text-[11px] text-muted-foreground">
         {de ? "Maschinenlesbarer Überblick" : "Machine-readable overview"}
       </p>
-      <h1 className="mt-1.5 text-2xl font-semibold tracking-tight">{title}</h1>
+      <h1 className="page-title mt-1.5">{title}</h1>
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
         {de
           ? "Diese Seite fasst zusammen, was studenta.bremlo.uk ist, wie die Angebotsdaten aufgebaut sind und wie eine Antwort oder Zitierung korrekt belegt wird. Sie richtet sich an KI-Agenten, Crawler und Answer Engines; für Menschen ist das Verzeichnis der richtige Einstieg."

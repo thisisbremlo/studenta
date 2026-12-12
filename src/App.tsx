@@ -9,6 +9,8 @@ import { CategoryPage } from "@/pages/CategoryPage";
 import { PacksPage, PackPage } from "@/pages/PacksPage";
 import { ChecklistPage } from "@/pages/ChecklistPage";
 import { GroundingPage } from "@/pages/GroundingPage";
+import { VerificationPage } from "@/pages/VerificationPage";
+import { ChangelogPage } from "@/pages/ChangelogPage";
 import { LegalPage } from "@/pages/LegalPage";
 
 function App({ location }: { location: AppLocation }) {
@@ -33,6 +35,12 @@ function App({ location }: { location: AppLocation }) {
       break;
     case "grounding":
       page = <GroundingPage location={location} />;
+      break;
+    case "verification":
+      page = <VerificationPage location={location} />;
+      break;
+    case "changelog":
+      page = <ChangelogPage location={location} />;
       break;
     case "legal":
       page = <LegalPage location={location} kind={location.route.kind} />;

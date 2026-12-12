@@ -6,7 +6,7 @@
 
     <!-- Primary SEO -->
     <title>studenta.bremlo.uk — Free & Discounted Student Benefits, All in One Place</title>
-    <meta name="description" content="181 curated student benefits: free and discounted software, streaming, banking, mobility, fitness and more. Filter by region, student check and stated value — in English and German." />
+    <meta name="description" content="%OFFER_COUNT% curated student benefits: free and discounted software, streaming, banking, mobility, fitness and more. Filter by region, student check and stated value — in English and German." />
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Benjamin Michael Bremer" />
 
@@ -51,14 +51,15 @@
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="apple-touch-icon" href="/logo.svg" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#17130f" />
+    <meta name="theme-color" content="#171311" />
+    <meta name="color-scheme" content="dark light" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="studenta.bremlo.uk" />
     <meta property="og:url" content="https://studenta.bremlo.uk/" />
     <meta property="og:title" content="studenta.bremlo.uk — Free & Discounted Student Benefits" />
-    <meta property="og:description" content="181 curated student benefits: free and discounted software, streaming, banking, mobility and more — all in one place." />
+    <meta property="og:description" content="%OFFER_COUNT% curated student benefits: free and discounted software, streaming, banking, mobility and more — all in one place." />
     <meta property="og:image" content="https://studenta.bremlo.uk/logo.svg" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="de_DE" />
@@ -66,7 +67,7 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="studenta.bremlo.uk — Free & Discounted Student Benefits" />
-    <meta name="twitter:description" content="181 curated student benefits: free and discounted software, streaming, banking, mobility and more — all in one place." />
+    <meta name="twitter:description" content="%OFFER_COUNT% curated student benefits: free and discounted software, streaming, banking, mobility and more — all in one place." />
     <meta name="twitter:image" content="https://studenta.bremlo.uk/logo.svg" />
 
     <!-- Structured data -->
@@ -113,6 +114,19 @@
         "addressCountry": "DE"
       }
     }
+    </script>
+    <!-- Cookie-free page counts: Cloudflare Web Analytics.
+         The beacon loads only when VITE_CF_ANALYTICS_TOKEN is set at build time. -->
+    <script>
+      (function () {
+        var token = "%VITE_CF_ANALYTICS_TOKEN%";
+        if (!token || token.charAt(0) === "%" || token.indexOf("VITE_") === 0) return;
+        var beacon = document.createElement("script");
+        beacon.defer = true;
+        beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+        beacon.setAttribute("data-cf-beacon", JSON.stringify({ token: token }));
+        document.head.appendChild(beacon);
+      })();
     </script>
   </head>
   <body>

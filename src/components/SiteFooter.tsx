@@ -28,7 +28,7 @@ export function SiteFooter() {
   const { dark, toggle } = useTheme();
 
   return (
-    <footer className="mt-auto border-t border-border">
+    <footer className="mt-auto border-t border-border dark:bg-[#141110]">
       <div className="mx-auto max-w-5xl px-6 py-10">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div className="max-w-xs">
@@ -66,6 +66,18 @@ export function SiteFooter() {
                 className="text-muted-foreground transition-colors hover:text-foreground"
               >
                 {t("footerChecklist")}
+              </a>
+              <a
+                href={routePath({ name: "verification" }, locale)}
+                className="text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {t("footerVerification")}
+              </a>
+              <a
+                href={routePath({ name: "changelog" }, locale)}
+                className="text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {t("footerChangelog")}
               </a>
               <a
                 href={routePath({ name: "grounding" }, locale)}

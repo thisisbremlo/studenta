@@ -163,7 +163,7 @@ export function ChecklistPage({ location }: { location: AppLocation }) {
     <div className="mx-auto max-w-5xl px-6 py-10">
       <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-border pb-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">{t("checklistTitle")}</h1>
+          <h1 className="page-title">{t("checklistTitle")}</h1>
           <p className="mt-1.5 text-[12px] text-muted-foreground">
             {hasSaved ? `${countLabel} · ${t("checklistLocalOnly")}` : t("checklistLocalOnly")}
           </p>
@@ -308,7 +308,7 @@ function ChecklistEmptyState({ locale }: { locale: Locale }) {
         </p>
         <a
           href={`${routePath({ name: "home" }, locale)}#offers`}
-          className="mt-5 inline-flex h-8 items-center gap-1.5 rounded-md bg-primary px-3 text-[12px] font-medium text-primary-foreground transition-opacity hover:opacity-90"
+          className="mt-5 inline-flex h-9 items-center gap-1.5 rounded-full bg-primary px-4 text-[12px] font-semibold text-primary-foreground transition-colors hover:brightness-95"
         >
           {t("checklistBrowse")}
           <Lunicon name="arrow-right" className="h-3.5 w-3.5" />

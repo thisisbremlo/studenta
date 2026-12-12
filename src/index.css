@@ -65,45 +65,71 @@
   }
 }
 
+@layer components {
+  /* Arc's page title: 34px on phones, 40px from sm up, tight and semibold. */
+  .page-title {
+    font-size: 2.125rem;
+    line-height: 1.1;
+    font-weight: 650;
+    letter-spacing: -0.035em;
+  }
+
+  @media (min-width: 640px) {
+    .page-title {
+      font-size: 2.5rem;
+    }
+  }
+
+  /* Arc's soft product-object depth, in both themes. */
+  .card-shadow {
+    box-shadow: 0 18px 48px hsl(var(--foreground) / 0.07);
+  }
+
+  .dark .card-shadow {
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+  }
+}
+
 @layer base {
-  /* Paper ramp: warm off-whites and ink. One accent, used for what matters. */
+  /* Arc: warm canvas, charcoal ink, one coral action colour.
+     Light is Arc's off-white stage; dark is the same warm stage at night. */
   :root {
-    --background: 40 33% 98%;
-    --foreground: 30 10% 12%;
-    --card: 40 36% 99%;
-    --card-foreground: 30 10% 12%;
-    --primary: 158 42% 23%;
-    --primary-foreground: 40 40% 97%;
-    --secondary: 40 20% 94%;
-    --secondary-foreground: 30 10% 14%;
-    --muted: 40 18% 94%;
-    --muted-foreground: 32 7% 41%;
-    --accent: 40 20% 93%;
-    --accent-foreground: 30 10% 14%;
-    --border: 36 14% 87%;
-    --input: 36 14% 84%;
-    --ring: 158 30% 32%;
-    --ink: 158 40% 28%;
-    --radius: 0.625rem;
+    --background: 33 57% 95%;
+    --foreground: 15 9% 13%;
+    --card: 30 60% 99%;
+    --card-foreground: 15 9% 13%;
+    --primary: 7 100% 67%;
+    --primary-foreground: 15 35% 10%;
+    --secondary: 32 30% 93%;
+    --secondary-foreground: 15 9% 13%;
+    --muted: 32 26% 94%;
+    --muted-foreground: 22 6% 41%;
+    --accent: 32 30% 92%;
+    --accent-foreground: 15 9% 13%;
+    --border: 31 22% 86%;
+    --input: 31 20% 82%;
+    --ring: 7 78% 48%;
+    --ink: 15 9% 13%;
+    --radius: 1rem;
   }
 
   .dark {
-    --background: 30 7% 8%;
-    --foreground: 38 16% 93%;
-    --card: 30 6% 10%;
-    --card-foreground: 38 16% 93%;
-    --primary: 158 38% 30%;
-    --primary-foreground: 40 40% 96%;
-    --secondary: 30 6% 15%;
-    --secondary-foreground: 38 16% 93%;
-    --muted: 30 6% 14%;
-    --muted-foreground: 34 8% 63%;
-    --accent: 30 6% 14%;
-    --accent-foreground: 38 16% 93%;
-    --border: 30 6% 18%;
-    --input: 30 6% 20%;
-    --ring: 156 30% 64%;
-    --ink: 156 34% 68%;
+    --background: 20 13% 8%;
+    --foreground: 33 40% 93%;
+    --card: 20 12% 11%;
+    --card-foreground: 33 40% 93%;
+    --primary: 7 100% 70%;
+    --primary-foreground: 20 25% 8%;
+    --secondary: 22 11% 15%;
+    --secondary-foreground: 33 40% 93%;
+    --muted: 22 10% 14%;
+    --muted-foreground: 28 11% 66%;
+    --accent: 22 11% 17%;
+    --accent-foreground: 33 40% 93%;
+    --border: 22 12% 21%;
+    --input: 22 11% 25%;
+    --ring: 7 95% 68%;
+    --ink: 33 40% 93%;
   }
 
   /* No horizontal scrolling on phones/tablets.
@@ -127,6 +153,7 @@
   }
 
   ::selection {
-    background: hsl(var(--ink) / 0.18);
+    background: hsl(var(--primary) / 0.28);
+    color: hsl(var(--foreground));
   }
 }

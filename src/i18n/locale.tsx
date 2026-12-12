@@ -110,6 +110,8 @@ const strings = {
     footerPacks: "Study packs",
     footerChecklist: "My list",
     footerCategories: "Categories",
+    footerVerification: "Student status",
+    footerChangelog: "What changed",
     footerAi: "For AI agents",
     footerNote: "Offers subject to change. Verify on the provider's website.",
     footerTagline:
@@ -126,7 +128,7 @@ const strings = {
     languageLabel: "Language",
     seoHomeTitle: "studenta.bremlo.uk — Free & Discounted Student Benefits",
     seoHomeDescription:
-      "181 curated student benefits: free and discounted software, streaming, banking, mobility, fitness and more. Filter by region, student check and stated value, in English and German.",
+      "{count} curated student benefits: free and discounted software, streaming, banking, mobility, fitness and more. Filter by region, student check and stated value, in English and German.",
   },
   de: {
     skipToContent: "Zum Inhalt springen",
@@ -234,6 +236,8 @@ const strings = {
     footerPacks: "Studien-Pakete",
     footerChecklist: "Meine Liste",
     footerCategories: "Kategorien",
+    footerVerification: "Studentenstatus",
+    footerChangelog: "Was sich geändert hat",
     footerAi: "Für KI-Agenten",
     footerNote: "Angebote können sich ändern. Bitte auf der Anbieter-Website prüfen.",
     footerTagline:
@@ -250,7 +254,7 @@ const strings = {
     languageLabel: "Sprache",
     seoHomeTitle: "studenta.bremlo.uk — Gratis & vergünstigte Studenten-Vorteile",
     seoHomeDescription:
-      "181 geprüfte Studenten-Angebote: Software, Streaming, Banking, Mobilität, Fitness und mehr. Filter nach Region, Nachweis und angegebenem Wert, auf Deutsch und Englisch.",
+      "{count} geprüfte Studenten-Angebote: Software, Streaming, Banking, Mobilität, Fitness und mehr. Filter nach Region, Nachweis und angegebenem Wert, auf Deutsch und Englisch.",
   },
 } as const;
 

@@ -14,11 +14,12 @@ bun run typecheck
 
 ## Prerendering
 
-`bun run build` runs three steps:
+`bun run build` runs four steps:
 
 1. `vite build` produces the client bundle and `dist/index.html` shell.
 2. `vite build --ssr src/entry-server.tsx --outDir dist-ssr` produces a server bundle (build-only, gitignored).
-3. `node scripts/prerender.mjs` renders every route with `renderToString` and writes `dist/<route>.html` — 56 files covering the English and German home pages, all 17 categories, all 6 study packs, the legal pages and the saved list.
+3. `node scripts/prerender.mjs` renders every route with `renderToString` and writes `dist/<route>.html` — 62 files covering the English and German home pages, all 17 categories, all 6 study packs, the verification guide, the changelog, the grounding page, the legal pages and the saved list. It stops the build when `src/lib/dataHealth.ts` reports a data error, and prints warnings (stale review months, missing German copy, offers without a review date).
+4. `node scripts/generate-static.mjs` writes `dist/sitemap.xml`, `dist/llms.txt` and `dist/offers.json` from the same data, so counts, URLs and dates cannot drift from the catalog. The catalog count in `index.html` comes from `%OFFER_COUNT%`, which step 3 fills in.
 
 The script also rewrites the route-specific `<html lang>`, title, description, robots, canonical, `hreflang` en/de/x-default and Open Graph tags, so the static HTML matches the URL before any JavaScript runs. `src/lib/meta.ts` is the shared source for those tags, used by both the prerenderer and `usePageMeta` in the browser.
 
@@ -33,7 +34,10 @@ Dev mode (`vite dev`) still renders client-side only; prerendering runs as part 
 - `/packs` and `/packs/:id` — curated study packs
 - `/checklist` — saved offers (local storage, shareable via `?saved=id,id`)
 - `/grounding` and `/de/grounding` — machine-readable facts for AI agents, indexed by `/llms.txt`
+- `/verification` and `/de/nachweis` — how each student check works, with the offers that use it
+- `/changelog` and `/de/neuigkeiten` — every offer by the month it was last checked
 - `/legal-notice`, `/privacy-policy`, `/impressum`, `/datenschutz`
+- `/sitemap.xml`, `/llms.txt` and `/offers.json` — generated on every build, not edited by hand
 
 Filters are written to the address bar with `replaceState`, so a filtered view can be shared and the advertised `?q=` search action works. Prerendered routes resolve to `dist/<route>.html`; everything else (query variants, trailing-slash URLs, aliases) falls back to the SPA shell via `not_found_handling` in `wrangler.toml`.
 
@@ -58,10 +62,23 @@ Connect the GitHub repository in Cloudflare and the site deploys on every push t
 - `src/i18n/` — locale context and German translations
 - `src/lib/` — router, filters, checklist, offer helpers, SEO metadata
 - `src/pages/` — home, category, packs, checklist, grounding and legal pages
-- `public/llms.txt` — AI-agent entry point pointing at the grounding page and sitemap
+- `scripts/generate-static.mjs` — writes sitemap, `llms.txt` and the JSON dataset
+- `src/lib/dataHealth.ts` — the data checks that gate the build
+- `src/data/verification.ts` — plain-language copy for the student-check guide
+- `src/data/site.ts` — origin and the page update date
 - `public/fonts/` — self-hosted Inter (SIL OFL), with `OFL.txt`
 - `src/pages/legal.tsx` — imprint and privacy policy (German legal requirements)
 - `src/components/ContactForm.tsx` — contact form used by the legal pages
+
+## Analytics
+
+Page counts use Cloudflare Web Analytics. The beacon is off until a token exists:
+
+1. Cloudflare dashboard → **Web Analytics** → add `studenta.bremlo.uk` and copy the beacon token.
+2. Set `VITE_CF_ANALYTICS_TOKEN` as a build environment variable (Cloudflare Pages: Settings → Variables and secrets).
+3. Rebuild. `index.html` injects the beacon only when the token is set; without it the guard in `index.html` stops the request.
+
+`src/pages/legal.tsx` already describes the measurement, including the fact that it is off without a token. Keep the two in step.
 
 ## Contact form
 

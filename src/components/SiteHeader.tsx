@@ -6,7 +6,7 @@ import { useMounted } from "@/lib/useMounted";
 const FOCUS_RING =
   "rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
-const LINK_BASE = "text-[13px] transition-colors";
+const LINK_BASE = "inline-flex min-h-9 items-center text-[13px] transition-colors sm:min-h-0";
 
 export function SiteHeader() {
   const { locale, t } = useLocale();
@@ -32,7 +32,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2 sm:h-16 sm:flex-nowrap sm:px-6 sm:py-0">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2 sm:h-[72px] sm:flex-nowrap sm:px-6 sm:py-0">
         <a
           href={homePath}
           aria-label={t("homeLink")}

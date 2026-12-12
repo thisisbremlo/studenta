@@ -44,7 +44,7 @@ export function CategoryPage({
         <div className="flex items-start gap-3">
           <Lunicon name={iconName} className="mt-1 h-5 w-5 shrink-0 text-muted-foreground" />
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+            <h1 className="page-title">{title}</h1>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
               {description}
             </p>

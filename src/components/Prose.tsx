@@ -2,7 +2,10 @@ import type { ReactNode } from "react";
 
 export function H({ children, id }: { children: ReactNode; id?: string }) {
   return (
-    <h2 id={id} className="mt-8 mb-3 scroll-mt-24 text-lg font-semibold text-foreground first:mt-0">
+    <h2
+      id={id}
+      className="mt-8 mb-3 scroll-mt-24 text-[20px] font-semibold leading-[1.3] tracking-[-0.015em] text-foreground first:mt-0"
+    >
       {children}
     </h2>
   );

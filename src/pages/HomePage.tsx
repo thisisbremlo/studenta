@@ -161,12 +161,12 @@ export function HomePage({ location }: { location: AppLocation }) {
 
   return (
     <>
-      <section className="mx-auto max-w-5xl px-6 pt-12 sm:pt-16">
+      <section className="mx-auto max-w-5xl px-6 pt-12 sm:pt-20">
         <Reveal className="max-w-2xl">
-          <h1 className="text-3xl font-semibold leading-[1.15] tracking-tight sm:text-[34px]">
+          <h1 className="text-[34px] font-semibold leading-[1.03] tracking-[-0.04em] sm:text-[52px] lg:text-[60px]">
             {t("heroTitle1")} <span className="text-muted-foreground">{t("heroTitle2")}</span>
           </h1>
-          <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-4 max-w-xl text-[15px] leading-[1.58] text-muted-foreground sm:text-base">
             {t("heroSubtitle")}
           </p>
         </Reveal>
@@ -176,7 +176,7 @@ export function HomePage({ location }: { location: AppLocation }) {
             <a
               key={card.href}
               href={card.href}
-              className="group relative flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-foreground/20 hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:block"
+              className="card-shadow group relative flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-foreground/20 hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:block"
             >
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary text-ink">
                 <Lunicon name={card.icon} className="h-5 w-5" />
@@ -210,7 +210,7 @@ export function HomePage({ location }: { location: AppLocation }) {
               placeholder={t("searchPlaceholder")}
               aria-label={t("searchLabel")}
               autoComplete="off"
-              className="h-11 w-full rounded-lg border border-input bg-card pl-10 pr-10 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/15"
+              className="h-12 w-full rounded-full border border-input bg-card pl-11 pr-11 text-[15px] text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/20"
             />
             {filters.q && (
               <button
@@ -257,7 +257,7 @@ export function HomePage({ location }: { location: AppLocation }) {
         </Reveal>
       </section>
 
-      <section id="offers" className="mx-auto max-w-5xl scroll-mt-16 px-6 pb-8">
+      <section id="offers" className="mx-auto max-w-5xl scroll-mt-14 px-6 pb-8 sm:scroll-mt-[4.5rem]">
         <Reveal className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-border pb-2 text-xs text-muted-foreground">
           <p aria-live="polite" aria-atomic="true" className="tabular-nums">
             {countLabel}
@@ -290,7 +290,7 @@ export function HomePage({ location }: { location: AppLocation }) {
 
       <section
         id="categories"
-        className="mx-auto max-w-5xl scroll-mt-16 border-t border-border px-6 py-10"
+        className="mx-auto max-w-5xl scroll-mt-14 border-t border-border px-6 py-12 sm:scroll-mt-[4.5rem] sm:py-16"
       >
         <Reveal>
           <h2 className="text-lg font-semibold tracking-tight">{t("browseCategoriesTitle")}</h2>

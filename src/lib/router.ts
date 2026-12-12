@@ -10,6 +10,8 @@ export type Route =
   | { name: "pack"; id: string }
   | { name: "checklist" }
   | { name: "grounding" }
+  | { name: "verification" }
+  | { name: "changelog" }
   | { name: "legal"; kind: "imprint" | "privacy" };
 
 export interface AppLocation {
@@ -40,6 +42,8 @@ function parsePath(path: string): Route {
   }
   if (path === "/checklist") return { name: "checklist" };
   if (path === "/grounding") return { name: "grounding" };
+  if (path === "/verification" || path === "/nachweis") return { name: "verification" };
+  if (path === "/changelog" || path === "/neuigkeiten") return { name: "changelog" };
   if (path === "/legal-notice" || path === "/impressum") return { name: "legal", kind: "imprint" };
   if (path === "/privacy-policy" || path === "/datenschutz") {
     return { name: "legal", kind: "privacy" };
@@ -85,6 +89,10 @@ export function routePath(route: Route, locale: Locale): string {
       return `${prefix}/checklist`;
     case "grounding":
       return `${prefix}/grounding`;
+    case "verification":
+      return locale === "de" ? "/de/nachweis" : "/verification";
+    case "changelog":
+      return locale === "de" ? "/de/neuigkeiten" : "/changelog";
     case "legal":
       if (route.kind === "imprint") return locale === "de" ? "/impressum" : "/legal-notice";
       return locale === "de" ? "/datenschutz" : "/privacy-policy";

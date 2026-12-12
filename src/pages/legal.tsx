@@ -180,11 +180,16 @@ export function PrivacyContent() {
           : "This website does not use marketing or tracking cookies. Local storage is used only to keep your theme preference (light/dark) and your saved offer list on your device. Your language is part of the URL (e.g. /de/...). This is technically necessary for the functionality you request and requires no consent."}
       </P>
 
-      <H>{de ? "Keine Analyse-Tools" : "No Analytics"}</H>
+      <H>{de ? "Reichweitenmessung ohne Cookies" : "Cookie-free Page Counts"}</H>
       <P>
         {de
-          ? "Aktuell werden keine Analyse- oder Tracking-Dienste (z. B. Google Analytics) eingesetzt. Falls künftig Analysetools eingesetzt werden, wird diese Datenschutzerklärung entsprechend aktualisiert und ggf. eine Einwilligung eingeholt."
-          : "Currently, no analytics or tracking services (e.g., Google Analytics) are used. If analytics tools are added in the future, this privacy policy will be updated accordingly and consent will be obtained where required."}
+          ? "Für die Reichweitenmessung ist Cloudflare Web Analytics vorbereitet. Der Messcode wird nur geladen, wenn beim Bau der Website ein Mess-Token gesetzt ist; ohne Token findet keine Messung statt. Wenn die Messung aktiv ist, zählt der Dienst Seitenaufrufe ohne Cookies und ohne Fingerprinting, bildet keine Profile, verfolgt dich nicht über andere Websites und führt keine Besucher über Sitzungen hinweg zusammen. Erfasst werden nur aggregierte Angaben wie aufgerufene Seite, Herkunftsland, Geräteklasse und Verweisquelle. Einzelne Besucher lassen sich daraus nicht erkennen. Es werden keine Marketing- oder Werbe-Cookies gesetzt und keine Daten an Werbenetzwerke weitergegeben."
+          : "For page counts, Cloudflare Web Analytics is prepared. The measurement code loads only when a measurement token is set at build time; without a token nothing is measured. When measurement is active, the service counts page views without cookies or fingerprinting, builds no profiles, does not follow you across other websites and does not join visitors across sessions. It records only aggregate values such as the page viewed, country, device class and referrer. Individual visitors cannot be identified from it. No marketing or advertising cookies are set and no data is shared with ad networks."}
+      </P>
+      <P>
+        {de
+          ? "Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer anonymen Messung der Nutzung, um Inhalte zu verbessern). Anbieter: Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA. Soweit Daten in die USA übertragen werden, stützt sich die Übertragung auf die EU-Standardvertragsklauseln."
+          : "Legal basis: Art. 6(1)(f) GDPR (legitimate interest in anonymous usage measurement to improve the content). Provider: Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA. Where data is transferred to the United States, the transfer relies on the EU Standard Contractual Clauses."}
       </P>
 
       <H>{de ? "Datenweitergabe" : "Data Sharing"}</H>

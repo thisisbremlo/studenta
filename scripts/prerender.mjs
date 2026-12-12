@@ -18,7 +18,19 @@ if (!fs.existsSync(ssrEntry)) {
 }
 
 const ssr = await import(pathToFileURL(ssrEntry).href);
-const baseHtml = fs.readFileSync(shellPath, "utf8");
+
+const health = ssr.checkData();
+for (const warning of health.warnings) console.warn(`prerender: warning: ${warning}`);
+if (health.errors.length > 0) {
+  for (const error of health.errors) console.error(`prerender: error: ${error}`);
+  console.error(`prerender: ${health.errors.length} data errors — build stopped`);
+  process.exit(1);
+}
+
+const offerCount = ssr.siteData().benefits.length;
+const baseHtml = fs
+  .readFileSync(shellPath, "utf8")
+  .replace(/%OFFER_COUNT%/g, String(offerCount));
 
 if (!baseHtml.includes('<div id="root"></div>')) {
   console.error("prerender: root element not found in index.html");
@@ -80,3 +92,4 @@ for (const location of ssr.prerenderLocations()) {
 }
 
 console.log(`prerender: wrote ${written} HTML files to dist/`);
+console.log(`prerender: data ok — latest review ${health.latestReview ?? "none"}`);

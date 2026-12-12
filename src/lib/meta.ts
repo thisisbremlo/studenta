@@ -1,4 +1,5 @@
 import { translate } from "@/i18n/locale";
+import { benefits } from "@/data/benefits";
 import { categoryCopy, packs } from "@/data/editorial";
 import type { AppLocation, Locale } from "@/lib/router";
 
@@ -28,7 +29,7 @@ export function pageMeta(location: AppLocation): PageMeta {
     case "home":
       return {
         title: translate(locale, "seoHomeTitle"),
-        description: translate(locale, "seoHomeDescription"),
+        description: translate(locale, "seoHomeDescription", { count: benefits.length }),
       };
     case "category": {
       const copy = categoryCopy[route.category];
@@ -68,6 +69,20 @@ export function pageMeta(location: AppLocation): PageMeta {
           ? "Strukturierte Fakten über studenta.bremlo.uk für KI-Agenten und Answer Engines: Katalogumfang, Datenfelder, URL-Muster, Zitier- und Korrekturhinweise."
           : "Structured facts about studenta.bremlo.uk for AI agents and answer engines: catalog size, data fields, URL patterns, citation and correction guidance.",
       };
+    case "verification":
+      return {
+        title: withSite(de ? "Studentenstatus nachweisen" : "How to prove you are a student"),
+        description: de
+          ? "Uni-Mail, SheerID, UNiDAYS, ISIC oder Studienausweis: was jede Prüfung verlangt, wie lange sie dauert und was meistens schiefgeht."
+          : "University email, SheerID, UNiDAYS, ISIC or a student card: what each check asks for, how long it takes and what usually goes wrong.",
+      };
+    case "changelog":
+      return {
+        title: withSite(de ? "Was sich geändert hat" : "What changed"),
+        description: de
+          ? "Alle Angebote nach dem Monat ihrer letzten Prüfung, neueste zuerst. Ein Datum heißt geprüft, nicht neu hinzugefügt."
+          : "Every offer sorted by the month it was last checked, newest first. A date means checked, not newly added.",
+      };
     case "legal":
       if (route.kind === "imprint") {
         return {
@@ -80,8 +95,8 @@ export function pageMeta(location: AppLocation): PageMeta {
       return {
         title: withSite(legalHeading("privacy", locale)),
         description: de
-          ? "Datenschutzerklärung von studenta.bremlo.uk: Hosting über Cloudflare, keine Marketing-Cookies, keine Analyse-Tools."
-          : "Privacy policy of studenta.bremlo.uk: hosted on Cloudflare, no marketing cookies, no analytics.",
+                      ? "Datenschutzerklärung von studenta.bremlo.uk: Hosting über Cloudflare, keine Marketing-Cookies, Reichweitenmessung ohne Cookies."
+            : "Privacy policy of studenta.bremlo.uk: hosted on Cloudflare, no marketing cookies, cookie-free page counts.",
       };
   }
 }
