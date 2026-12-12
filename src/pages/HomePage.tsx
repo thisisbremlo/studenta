@@ -23,7 +23,7 @@ import { useLocale, type StringKey } from "@/i18n/locale";
 import { Reveal } from "@/components/Reveal";
 import { FilterMenu, type FilterOption } from "@/components/FilterMenu";
 import { OfferList } from "@/components/OfferList";
-import { localizedBenefit } from "@/lib/offers";
+import { OfferRing, type RingCard } from "@/components/OfferRing";
 
 const CATEGORY_COUNTS = new Map(
   categories.map((category) => [
@@ -138,37 +138,40 @@ export function HomePage({ location }: { location: AppLocation }) {
 
   const packsPath = routePath({ name: "packs" }, locale);
 
-  // The strip under the wordmark: the three ways in, each with real contents.
-  const stripCards = [
+  // The ring under the wordmark: the three ways in, then featured offers.
+  const ringCards: RingCard[] = [
     {
+      key: "entry-offers",
       href: "#offers",
-      index: "01",
-      label: t("navOffers"),
-      count: benefits.length,
-      note: t("categoriesCount", { count: categories.length }),
-      rows: benefits
-        .filter((benefit) => benefit.featured)
-        .slice(0, 3)
-        .map((benefit) => localizedBenefit(benefit, locale).name),
+      eyebrow: t("navOffers"),
+      title: t("resultsCount", { count: benefits.length }),
+      detail: t("categoriesCount", { count: categories.length }),
+      meta: t("stripNote"),
     },
     {
+      key: "entry-categories",
       href: "#categories",
-      index: "02",
-      label: t("navCategories"),
-      count: categories.length,
-      note: t("navOffers"),
-      rows: categories
-        .slice(0, 3)
-        .map((category) => (locale === "de" ? category.labelDe : category.label)),
+      eyebrow: t("navCategories"),
+      title: t("categoriesCount", { count: categories.length }),
+      detail: t("navOffers"),
+      meta: t("stripNote"),
     },
     {
+      key: "entry-packs",
       href: packsPath,
-      index: "03",
-      label: t("navPacks"),
-      count: packs.length,
-      note: t("packsAll"),
-      rows: packs.slice(0, 3).map((pack) => (locale === "de" ? pack.titleDe : pack.title)),
+      eyebrow: t("navPacks"),
+      title: t("packsCount", { count: packs.length }),
+      detail: t("packsAll"),
+      meta: t("stripNote"),
     },
+    ...categories.map((category) => ({
+      key: category.id,
+      href: routePath({ name: "category", category: category.id }, locale),
+      icon: <Lunicon name={category.icon} className="h-3.5 w-3.5 shrink-0" />,
+      title: locale === "de" ? category.labelDe : category.label,
+      detail: t("resultsCount", { count: CATEGORY_COUNTS.get(category.id) ?? 0 }),
+      meta: "",
+    })),
   ];
 
   return (
@@ -186,50 +189,8 @@ export function HomePage({ location }: { location: AppLocation }) {
         </p>
       </section>
 
-      {/* The three ways in, fanned like sheets on a desk. */}
-      <section aria-label={t("navPrimary")} className="pb-2 pt-8 sm:pt-12">
-        <div className="no-scrollbar mx-auto flex max-w-6xl snap-x snap-mandatory items-end justify-start gap-3 overflow-x-auto px-5 pb-2 [perspective:1600px] sm:snap-none sm:justify-center sm:gap-4 sm:overflow-visible sm:px-2 sm:pb-0">
-          {stripCards.map((card, index) => (
-            <a
-              key={card.href}
-              href={card.href}
-              style={{
-                transform:
-                  index === 0
-                    ? "rotateY(22deg) translateY(14px)"
-                    : index === 2
-                      ? "rotateY(-22deg) translateY(14px)"
-                      : "translateZ(40px)",
-              }}
-              className="group flex h-[152px] w-[64%] max-w-[330px] shrink-0 snap-center flex-col justify-between rounded-2xl border hairline bg-card p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-[border-color,box-shadow] duration-300 ease-out hover:border-foreground/25 hover:shadow-[0_8px_24px_rgba(0,0,0,0.07)] max-sm:!transform-none sm:h-[250px] sm:w-[32%] sm:p-5"
-            >
-              <span className="flex items-baseline justify-between gap-2 text-[12px] text-muted-foreground">
-                <span className="truncate">{card.label}</span>
-                <span className="tabular-nums">{card.index}</span>
-              </span>
-
-              <span className="block">
-                <span className="wordmark block text-[38px] tabular-nums leading-none sm:text-[54px]">
-                  {card.count}
-                </span>
-                <span className="mt-3 hidden sm:block">
-                  {card.rows.map((row) => (
-                    <span
-                      key={row}
-                      className="block truncate border-t hairline py-1 text-[11px] text-muted-foreground first:border-t-0"
-                    >
-                      {row}
-                    </span>
-                  ))}
-                </span>
-                <span className="mt-2 block text-[11px] text-muted-foreground sm:hidden">
-                  {card.note}
-                </span>
-              </span>
-            </a>
-          ))}
-        </div>
-      </section>
+      {/* The three ways in and six offers, on a ring that turns with the scroll. */}
+      <OfferRing cards={ringCards} />
 
       {/* One line of controls, read as a sentence. */}
       <div className="sticky top-14 z-40 mt-6 border-y hairline bg-background/85 backdrop-blur sm:mt-10">
