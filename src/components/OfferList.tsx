@@ -127,10 +127,10 @@ export function OfferList({
     <div>
       <div ref={cardRef} className="sticky z-30" style={{ top: pinTop }}>
         {/* The band keeps one height, so a swap never moves the list below it. */}
-        <div className="offer-band relative flex h-[clamp(300px,46vh,420px)] flex-col bg-background pb-3 pt-3.5 sm:h-[clamp(288px,33vh,352px)]">
+        <div className="offer-band relative flex h-[clamp(320px,48vh,440px)] flex-col bg-background pb-3 pt-3.5 sm:h-[clamp(288px,30vh,360px)]">
           <div
             key={active.id}
-            className="offer-in flex min-h-0 max-h-full flex-col rounded-xl border hairline bg-card p-4 sm:p-5"
+            className="offer-in flex min-h-0 flex-1 flex-col rounded-xl border hairline bg-card p-4 sm:p-5"
           >
             <OfferDetail benefit={active} locale={locale} onReport={() => setReportFor(active)} />
           </div>
@@ -216,16 +216,14 @@ function OfferDetail({ benefit, locale, onReport }: OfferDetailProps) {
       const line = parseFloat(getComputedStyle(el).lineHeight) || 23;
       const natural = el.scrollHeight;
       const box = getComputedStyle(card);
-      const band = card.closest(".offer-band");
       const padding = parseFloat(box.paddingTop) + parseFloat(box.paddingBottom);
       const rest = Array.from(card.children).reduce(
         (sum, child) => (child === el ? sum : sum + child.getBoundingClientRect().height),
         0,
       );
       const margin = parseFloat(getComputedStyle(el).marginTop) || 0;
-      // The band keeps one height, so the room does not move with the text.
-      const limit = band ? band.clientHeight - 26 : card.clientHeight;
-      const room = limit - padding - rest - margin;
+      // The card fills the band, so the room does not move with the text.
+      const room = card.clientHeight - padding - rest - margin;
       if (natural > room + 2) {
         const next = `${Math.max(1, Math.floor(room / line)) * line}px`;
         if (el.style.height !== next) el.style.height = next;
@@ -312,15 +310,15 @@ function OfferDetail({ benefit, locale, onReport }: OfferDetailProps) {
           card keeps its height for the next one. */}
       <p
         ref={descRef}
-        className={`mt-3 min-h-0 shrink overflow-y-auto pr-1 text-[14px] leading-[1.65] text-muted-foreground ${
+        className={`mt-2.5 min-h-0 shrink overflow-y-auto pr-1 text-[14px] leading-[1.65] text-muted-foreground ${
           descScrolls ? "desc-fade" : ""
         }`}
       >
         {localized.description}
       </p>
 
-      <div className="mt-auto shrink-0 pt-3">
-        <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1.5 border-t hairline pt-2.5 sm:grid-cols-4">
+      <div className="mt-auto shrink-0 pt-2.5">
+        <dl className="mt-2.5 grid grid-cols-2 gap-x-6 gap-y-1 border-t hairline pt-2 sm:grid-cols-4">
           <div>
             <dt className="text-[12px] text-muted-foreground">{t("factPrice")}</dt>
             <dd className="text-[13px] leading-5 text-foreground">{localized.value}</dd>
@@ -349,7 +347,7 @@ function OfferDetail({ benefit, locale, onReport }: OfferDetailProps) {
           </div>
         </dl>
 
-        <div className="mt-2 flex items-center justify-between gap-x-3 border-t hairline pt-2">
+        <div className="mt-1.5 flex items-center justify-between gap-x-3 border-t hairline pt-1.5">
           <button
             type="button"
             onClick={onReport}

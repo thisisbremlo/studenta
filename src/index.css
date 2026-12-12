@@ -117,14 +117,14 @@
    there too, so the list below never jumps when the open offer changes. */
 @media (max-height: 720px) and (max-width: 639px) {
   .offer-band {
-    height: 384px;
+    height: 360px;
   }
 }
 
 /* A short desktop window still keeps three lines of text and a few rows. */
 @media (max-height: 720px) and (min-width: 640px) {
   .offer-band {
-    height: 284px;
+    height: 300px;
   }
 }
 

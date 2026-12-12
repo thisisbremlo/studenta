@@ -28,8 +28,11 @@ export function ContactDialog({
     const dialog = dialogRef.current;
     if (!dialog || dialog.open) return;
     dialog.showModal();
-    // Start in the first field rather than on the close button.
-    dialog.querySelector<HTMLInputElement>("input[name=\"name\"]")?.focus();
+    // Start in the first field rather than on the close button. A touch screen
+    // skips this: focusing a field there zooms the page in.
+    if (!window.matchMedia("(pointer: coarse)").matches) {
+      dialog.querySelector<HTMLInputElement>("input[name=\"name\"]")?.focus();
+    }
   }, []);
 
   useEffect(() => {

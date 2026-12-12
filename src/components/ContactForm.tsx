@@ -10,8 +10,9 @@ const RATE_LIMIT_MS = 30_000;
 const RATE_KEY = "contact:last-submission";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+// 16px on a phone: a smaller field makes iOS zoom the page in on focus.
 const FIELD_CLASS =
-  "mt-1.5 w-full rounded-md border border-input bg-transparent px-3 py-2 text-[14px] text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-foreground/40 focus:ring-2 focus:ring-ring/10";
+  "mt-1.5 w-full rounded-md border border-input bg-transparent px-3 py-2 text-[16px] text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-foreground/40 focus:ring-2 focus:ring-ring/10 sm:text-[14px]";
 const LABEL_CLASS = "block text-[12px] text-muted-foreground";
 
 type Status = "idle" | "sending" | "sent" | "name" | "email" | "message" | "rate" | "failed";
