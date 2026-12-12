@@ -16,6 +16,25 @@ function readDark(): boolean {
   }
 }
 
+/**
+ * Reads the dark class on <html>, so any part of the page can follow the
+ * theme no matter which component changed it.
+ */
+export function useIsDark(): boolean {
+  const [dark, setDark] = useState(false);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const sync = () => setDark(root.classList.contains("dark"));
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, []);
+
+  return dark;
+}
+
 /** Dark mode state for the whole page. One owner, applied on <html>. */
 export function useTheme() {
   const [dark, setDark] = useState(readDark);

@@ -23,6 +23,7 @@ import { useLocale, type StringKey } from "@/i18n/locale";
 import { Reveal } from "@/components/Reveal";
 import { FilterMenu, type FilterOption } from "@/components/FilterMenu";
 import { OfferList } from "@/components/OfferList";
+import { OfferFavicon } from "@/components/OfferFavicon";
 import { OfferRing, type RingCard } from "@/components/OfferRing";
 import { categoryLabel, faviconFor, localizedBenefit } from "@/lib/offers";
 
@@ -188,14 +189,11 @@ export function HomePage({ location }: { location: AppLocation }) {
           href: benefit.url,
           external: true,
           icon: favicon ? (
-            <img
+            <OfferFavicon
               src={favicon}
-              alt=""
+              size={12}
               loading="lazy"
               className="h-3 w-3 shrink-0 rounded-[2px] opacity-70 grayscale"
-              onError={(event) => {
-                event.currentTarget.style.display = "none";
-              }}
             />
           ) : undefined,
           eyebrow: categoryLabel(benefit.category, locale),

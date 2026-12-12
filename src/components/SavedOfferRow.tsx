@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Lunicon } from "@/components/Lunicon";
+import { OfferFavicon } from "@/components/OfferFavicon";
 import type { Benefit } from "@/data/benefits";
 import { offerMeta } from "@/data/offerMeta";
 import type { Locale } from "@/lib/router";
@@ -39,13 +40,11 @@ export function SavedOfferRow({ benefit, locale }: { benefit: Benefit; locale: L
       </a>
 
       {favicon && !iconFailed ? (
-        <img
+        <OfferFavicon
           src={favicon}
-          alt=""
+          size={28}
           loading="lazy"
-          width={28}
-          height={28}
-          onError={() => setIconFailed(true)}
+          onFail={() => setIconFailed(true)}
           className="col-start-1 row-start-1 h-7 w-7 shrink-0 rounded grayscale opacity-80"
         />
       ) : (

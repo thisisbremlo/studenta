@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Lunicon } from "@/components/Lunicon";
+import { OfferFavicon } from "@/components/OfferFavicon";
 import type { Benefit } from "@/data/benefits";
 import { offerMeta, type Verification } from "@/data/offerMeta";
 import type { Locale } from "@/lib/router";
@@ -301,12 +302,10 @@ function OfferDetail({ benefit, locale, onReport }: OfferDetailProps) {
     <>
       <div className="flex shrink-0 items-start gap-3">
         {favicon && !iconFailed ? (
-          <img
+          <OfferFavicon
             src={favicon}
-            alt=""
-            width={40}
-            height={40}
-            onError={() => setIconFailed(true)}
+            size={40}
+            onFail={() => setIconFailed(true)}
             className="h-10 w-10 shrink-0 rounded-md border hairline object-contain p-1"
           />
         ) : (
