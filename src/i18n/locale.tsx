@@ -16,6 +16,7 @@ const strings = {
     heroTitle2: "checked one by one.",
     heroSubtitle:
       "What each one gives you, how your student status is checked, and what it is worth.",
+    ringDragHint: "Drag the cards to turn them",
     searchPlaceholder: "Search offers",
     searchLabel: "Search offers",
     filterCategory: "Category",
@@ -154,6 +155,7 @@ const strings = {
     heroTitle2: "einzeln nachgeprüft.",
     heroSubtitle:
       "Was du bekommst, wie dein Studienstatus geprüft wird und was es wert ist.",
+    ringDragHint: "Ziehe die Karten, um sie zu drehen",
     searchPlaceholder: "Angebote suchen",
     searchLabel: "Angebote durchsuchen",
     filterCategory: "Kategorie",
