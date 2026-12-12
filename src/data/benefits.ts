@@ -575,7 +575,7 @@ export const benefits: Benefit[] = [
     description:
       "Stream movies, shows, and live sports from Paramount. Students get 50% off any plan for the first 12 months — starting at $4.50/month.",
     offer: "50% off (from $4.50/mo)",
-    url: "https://www.paramountplus.com/student",
+    url: "https://www.paramountplus.com/account/signup/edu-offer",
     value: "Save 50%",
   },
   {
@@ -1212,7 +1212,7 @@ export const benefits: Benefit[] = [
     description:
       "Flight bookings for verified students with fares up to 20% below regular prices — built specifically for student travel.",
     offer: "Up to 20% off",
-    url: "https://www.studentuniverse.de",
+    url: "https://www.studentuniverse.com",
     value: "Save up to 20%",
   },
   {
@@ -1248,7 +1248,7 @@ export const benefits: Benefit[] = [
     description:
       "Student versions of credit cards like Hanseatic Bank's waive the usual €20–40 annual fee — build a credit history for free.",
     offer: "Free annual fee",
-    url: "https://www.hanseatic-bank.de",
+    url: "https://www.hanseaticbank.de",
     value: "€20–40/year saved",
   },
   {
@@ -1993,7 +1993,7 @@ export const benefits: Benefit[] = [
     description:
       "Cloud compute resources for data science workloads with AI assistance. The Student plan is free via the GitHub Student Pack.",
     offer: "Student plan free",
-    url: "https://camber.ai",
+    url: "https://www.cambercloud.com/github-student-pack",
     value: "$40/month",
   },
   {

@@ -83,7 +83,7 @@ Connect the GitHub repository in Cloudflare and the site deploys on every push t
 
 ## Link check
 
-`npm run check:links` reads `dist/offers.json` and requests every provider URL (HEAD first, GET as fallback). It prints broken links and writes `link-report.json`. `401`, `403`, `405` and `429` count as blocked by the provider, not as broken.
+`npm run check:links` reads `dist/offers.json` and requests every provider URL (HEAD first, GET as fallback). It prints broken links and writes `link-report.json`. `401`, `403`, `405`, `406` and `429` count as blocked by the provider, not as broken. So does a timeout or a dropped connection after the retries: the host may just turn away scripts. A name that does not resolve, a bad certificate and a 404, 410 or 5xx stay broken. A HEAD answer of 404 or 410 is retried with GET, because some sites refuse HEAD.
 
 `.github/workflows/link-check.yml` runs the same check every Monday and on demand. A broken link fails the run, so a dead offer is visible before a visitor finds it.
 

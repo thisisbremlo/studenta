@@ -133,7 +133,7 @@ export const offerMeta: Record<string, OfferMeta> = {
   ikea: { verifiedAt: REVIEWED },
   home24: { regions: ["DE"], verifiedAt: REVIEWED },
   emma: { regions: ["DE"], verifiedAt: REVIEWED },
-  studentuniverse: { regions: ["DE"], verifiedAt: REVIEWED },
+  studentuniverse: { regions: ["US"], verifiedAt: REVIEWED },
   foodora: { regions: ["DE"], verifiedAt: REVIEWED },
   dkb: { regions: ["DE"], verifiedAt: REVIEWED },
   hanseatic: { regions: ["DE"], verifiedAt: REVIEWED },
