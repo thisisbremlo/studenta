@@ -43,6 +43,34 @@ const escapeHtml = (value) =>
 const replaceAttr = (html, pattern, value) =>
   html.replace(pattern, (_match, before, after) => `${before}${value}${after}`);
 
+/* Preload the chunk of the page itself, plus what it imports. Without this the
+   browser fetches the entry script first and the page script one round trip
+   later, which delays hydration. */
+const manifestPath = path.join(dist, ".vite", "manifest.json");
+const manifest = fs.existsSync(manifestPath)
+  ? JSON.parse(fs.readFileSync(manifestPath, "utf8"))
+  : null;
+
+function preloadLinks(source) {
+  if (!manifest || !source) return "";
+  const files = [];
+  const seen = new Set();
+
+  const walk = (key) => {
+    if (!key || seen.has(key)) return;
+    seen.add(key);
+    const item = manifest[key];
+    if (!item) return;
+    if (item.file && item.file.endsWith(".js")) files.push(item.file);
+    for (const dependency of item.imports ?? []) walk(dependency);
+  };
+
+  walk(source);
+  return files
+    .map((file) => `<link rel="modulepreload" crossorigin href="/${file}">`)
+    .join("\n    ");
+}
+
 let written = 0;
 
 for (const location of ssr.prerenderLocations()) {
@@ -52,7 +80,7 @@ for (const location of ssr.prerenderLocations()) {
   const english = `${SITE}${ssr.routePath(location.route, "en")}`;
   const german = `${SITE}${ssr.routePath(location.route, "de")}`;
 
-  const body = ssr.render(location);
+  const body = await ssr.render(location);
   if (body.length < 500) {
     throw new Error(`prerender: suspiciously short body for ${canonical}`);
   }
@@ -84,6 +112,11 @@ for (const location of ssr.prerenderLocations()) {
 
   html = html.replace('<div id="root"></div>', `<div id="root">${body}</div>`);
 
+  const preload = preloadLinks(ssr.PAGE_SOURCES[location.route.name]);
+  if (preload) {
+    html = html.replace("</head>", `  ${preload}\n  </head>`);
+  }
+
   const relativePath = routeUrl === "/" ? "index.html" : `${routeUrl.slice(1)}.html`;
   const outputPath = path.join(dist, relativePath);
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
@@ -92,4 +125,5 @@ for (const location of ssr.prerenderLocations()) {
 }
 
 console.log(`prerender: wrote ${written} HTML files to dist/`);
+if (!manifest) console.warn("prerender: warning: no Vite manifest, pages cannot be preloaded");
 console.log(`prerender: data ok — latest review ${health.latestReview ?? "none"}`);

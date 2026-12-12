@@ -13,4 +13,8 @@ export default defineConfig({
   server: {
     host: true,
   },
+  build: {
+    // The prerenderer reads the chunk list to preload each page's own code.
+    manifest: true,
+  },
 });

@@ -124,6 +124,8 @@ const strings = {
     footerChangelog: "What changed",
     footerAi: "For AI agents",
     footerNote: "Offers subject to change. Verify on the provider's website.",
+    notFoundTitle: "Page not found",
+    notFoundText: "This address does not exist. The list has all current offers.",
     footerTagline:
       "Free and discounted student benefits — searchable and filterable, in English and German.",
     footerCopyright: "© {year} Benjamin Michael Bremer. All rights reserved.",
@@ -260,6 +262,8 @@ const strings = {
     footerChangelog: "Was sich geändert hat",
     footerAi: "Für KI-Agenten",
     footerNote: "Angebote können sich ändern. Bitte auf der Anbieter-Website prüfen.",
+    notFoundTitle: "Seite nicht gefunden",
+    notFoundText: "Diese Adresse gibt es nicht. In der Liste stehen alle aktuellen Angebote.",
     footerTagline:
       "Gratis- und Rabattangebote für Studierende — durchsuchbar und filterbar, auf Deutsch und Englisch.",
     footerCopyright: "© {year} Benjamin Michael Bremer. Alle Rechte vorbehalten.",

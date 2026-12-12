@@ -1,5 +1,5 @@
 import { translate } from "@/i18n/locale";
-import { benefits } from "@/data/benefits";
+import { OFFER_COUNT } from "@/data/counts";
 import { categoryCopy, packs } from "@/data/editorial";
 import type { AppLocation, Locale } from "@/lib/router";
 
@@ -29,7 +29,7 @@ export function pageMeta(location: AppLocation): PageMeta {
     case "home":
       return {
         title: translate(locale, "seoHomeTitle"),
-        description: translate(locale, "seoHomeDescription", { count: benefits.length }),
+        description: translate(locale, "seoHomeDescription", { count: OFFER_COUNT }),
       };
     case "category": {
       const copy = categoryCopy[route.category];
@@ -97,6 +97,12 @@ export function pageMeta(location: AppLocation): PageMeta {
         description: de
                       ? "Datenschutzerklärung von studenta.bremlo.uk: Hosting über Cloudflare, keine Marketing-Cookies, Reichweitenmessung ohne Cookies."
             : "Privacy policy of studenta.bremlo.uk: hosted on Cloudflare, no marketing cookies, cookie-free page counts.",
+      };
+    case "not-found":
+      return {
+        title: withSite(translate(locale, "notFoundTitle")),
+        description: translate(locale, "notFoundText"),
+        noindex: true,
       };
   }
 }

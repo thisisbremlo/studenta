@@ -9,8 +9,9 @@ import { offerMeta } from "@/data/offerMeta";
 import { benefitTranslations } from "@/i18n/benefits.de";
 import { checkData } from "@/lib/dataHealth";
 import { SITE_ORIGIN, SITE_UPDATED } from "@/data/site";
+import { loadPage, PAGE_SOURCES } from "@/pages/load";
 
-export { pageMeta, routePath, checkData, SITE_ORIGIN, SITE_UPDATED };
+export { pageMeta, routePath, checkData, SITE_ORIGIN, SITE_UPDATED, PAGE_SOURCES };
 
 /** Every URL that should get its own prerendered HTML file. */
 export function prerenderLocations(): AppLocation[] {
@@ -29,6 +30,8 @@ export function prerenderLocations(): AppLocation[] {
     "/privacy-policy",
     "/impressum",
     "/datenschutz",
+    // Served with a 404 status by the host; noindex, so it stays out of the sitemap.
+    "/404",
   ];
 
   for (const pack of packs) paths.push(`/packs/${pack.id}`, `/de/packs/${pack.id}`);
@@ -52,11 +55,12 @@ export function siteData() {
   };
 }
 
-export function render(location: AppLocation): string {
+export async function render(location: AppLocation): Promise<string> {
+  const page = await loadPage(location);
   return renderToString(
     <LocationContext.Provider value={location}>
       <LocaleProvider locale={location.locale}>
-        <App location={location} />
+        <App page={page} />
       </LocaleProvider>
     </LocationContext.Provider>,
   );

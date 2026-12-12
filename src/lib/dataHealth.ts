@@ -1,4 +1,5 @@
 import { benefits, categories } from "@/data/benefits";
+import { OFFER_COUNT } from "@/data/counts";
 import { packs } from "@/data/editorial";
 import { offerMeta } from "@/data/offerMeta";
 import { benefitTranslations } from "@/i18n/benefits.de";
@@ -103,6 +104,12 @@ export function checkData(today: Date = new Date()): DataHealth {
     warnings.push(
       `${missingGerman.length} offers with an incomplete German translation: ${missingGerman.slice(0, 6).join(", ")}`,
     );
+  }
+
+  // The metadata uses this number without loading the catalogue, so it has to
+  // match the catalogue exactly.
+  if (OFFER_COUNT !== benefits.length) {
+    errors.push(`counts: OFFER_COUNT is ${OFFER_COUNT}, the catalogue has ${benefits.length} offers`);
   }
 
   reviews.sort();

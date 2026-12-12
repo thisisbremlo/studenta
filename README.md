@@ -18,7 +18,7 @@ bun run typecheck
 
 1. `vite build` produces the client bundle and `dist/index.html` shell.
 2. `vite build --ssr src/entry-server.tsx --outDir dist-ssr` produces a server bundle (build-only, gitignored).
-3. `node scripts/prerender.mjs` renders every route with `renderToString` and writes `dist/<route>.html` — 62 files covering the English and German home pages, all 17 categories, all 6 study packs, the verification guide, the changelog, the grounding page, the legal pages and the saved list. It stops the build when `src/lib/dataHealth.ts` reports a data error, and prints warnings (stale review months, missing German copy, offers without a review date).
+3. `node scripts/prerender.mjs` renders every route with `renderToString` and writes `dist/<route>.html` — 63 files covering the English and German home pages, all 17 categories, all 6 study packs, the verification guide, the changelog, the grounding page, the legal pages, the saved list and the 404 page. It stops the build when `src/lib/dataHealth.ts` reports a data error, and prints warnings (stale review months, missing German copy, offers without a review date).
 4. `node scripts/generate-static.mjs` writes `dist/sitemap.xml`, `dist/llms.txt` and `dist/offers.json` from the same data, so counts, URLs and dates cannot drift from the catalog. The catalog count in `index.html` comes from `%OFFER_COUNT%`, which step 3 fills in.
 
 The script also rewrites the route-specific `<html lang>`, title, description, robots, canonical, `hreflang` en/de/x-default and Open Graph tags, so the static HTML matches the URL before any JavaScript runs. `src/lib/meta.ts` is the shared source for those tags, used by both the prerenderer and `usePageMeta` in the browser.
@@ -39,15 +39,17 @@ Dev mode (`vite dev`) still renders client-side only; prerendering runs as part 
 - `/legal-notice`, `/privacy-policy`, `/impressum`, `/datenschutz`
 - `/sitemap.xml`, `/llms.txt` and `/offers.json` — generated on every build, not edited by hand
 
-Filters are written to the address bar with `replaceState`, so a filtered view can be shared and the advertised `?q=` search action works. Prerendered routes resolve to `dist/<route>.html`; everything else (query variants, trailing-slash URLs, aliases) falls back to the SPA shell via `not_found_handling` in `wrangler.toml`.
+Filters are written to the address bar with `replaceState`, so a filtered view can be shared and the advertised `?q=` search action works. Prerendered routes resolve to `dist/<route>.html`. Everything else answers with `dist/404.html` and a real 404 status (`not_found_handling = "404-page"` in `wrangler.toml`). The 404 page is prerendered, marked `noindex` and stays out of the sitemap.
+
+Each page is a dynamic import (`src/pages/load.tsx`), so the browser loads only the code of the route it shows. The prerenderer reads the Vite manifest and adds a `modulepreload` link for that page's chunk, so the page code arrives with the entry script and not one round trip later.
 
 ## Deployment (Cloudflare Workers static assets)
 
 - **Build command:** `bun run build` (or `npm run build`) — includes the prerender step
 - **Output directory:** `dist` (only this directory is deployed; `dist-ssr` is build-only)
-- `wrangler.toml` sets `not_found_handling = "single-page-application"` for non-prerendered paths.
+- `wrangler.toml` sets `not_found_handling = "404-page"`, so unknown paths answer with the prerendered 404 page and a 404 status.
 - `public/_headers` sets long-lived caching for hashed assets and provider icons.
-- Provider icons are self-hosted in `public/offers/`, so the browser makes no third-party logo requests.
+- Provider icons are self-hosted in `public/offers/` as 64 px WebP, so the browser makes no third-party logo requests. Add a new icon by putting a square WebP in that folder and adding the hostname to `src/data/favicons.ts`.
 
 Connect the GitHub repository in Cloudflare and the site deploys on every push to `main`.
 
@@ -56,12 +58,17 @@ Connect the GitHub repository in Cloudflare and the site deploys on every push t
 - `src/entry-server.tsx` — SSR entry listing the prerendered routes
 - `scripts/prerender.mjs` — writes static HTML with route-specific head tags
 - `src/lib/meta.ts` — shared per-route title, description and robots metadata
-- `src/data/benefits.ts` — all offers and categories
+- `src/data/benefits.ts` — all offers
+- `src/data/categories.ts` — the 17 categories
+- `src/data/counts.ts` — the offer count for page metadata, checked against the catalogue
 - `src/data/offerMeta.ts` — per-offer region, verification method and review date
 - `src/data/editorial.ts` — category landing copy and study packs
 - `src/i18n/` — locale context and German translations
 - `src/lib/` — router, filters, checklist, offer helpers, SEO metadata
-- `src/pages/` — home, category, packs, checklist, grounding and legal pages
+- `src/pages/` — home, category, packs, checklist, grounding, legal and 404 pages, plus `load.tsx` with the per-route code split
+- `src/data/favicons.ts` — hostname to provider icon map
+- `scripts/check-links.mjs` — the scheduled provider-link check
+- `vitest.config.ts` — test runner config
 - `scripts/generate-static.mjs` — writes sitemap, `llms.txt` and the JSON dataset
 - `src/lib/dataHealth.ts` — the data checks that gate the build
 - `src/data/verification.ts` — plain-language copy for the student-check guide
@@ -69,6 +76,16 @@ Connect the GitHub repository in Cloudflare and the site deploys on every push t
 - `public/fonts/` — self-hosted Inter (SIL OFL), with `OFL.txt`
 - `src/pages/legal.tsx` — imprint and privacy policy (German legal requirements)
 - `src/components/ContactForm.tsx` — contact form used by the legal pages
+
+## Tests
+
+`npm test` runs Vitest against the pure logic: stated-value parsing, month and money formatting, the URL router, the filter and search engine, the page metadata and the data checks. The tests use the real data, so a change that breaks an offer or a route fails them too.
+
+## Link check
+
+`npm run check:links` reads `dist/offers.json` and requests every provider URL (HEAD first, GET as fallback). It prints broken links and writes `link-report.json`. `401`, `403`, `405` and `429` count as blocked by the provider, not as broken.
+
+`.github/workflows/link-check.yml` runs the same check every Monday and on demand. A broken link fails the run, so a dead offer is visible before a visitor finds it.
 
 ## Analytics
 

@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { categories, type Category } from "@/data/benefits";
+import { categories, type Category } from "@/data/categories";
 
 export type Locale = "en" | "de";
 
@@ -12,7 +12,8 @@ export type Route =
   | { name: "grounding" }
   | { name: "verification" }
   | { name: "changelog" }
-  | { name: "legal"; kind: "imprint" | "privacy" };
+  | { name: "legal"; kind: "imprint" | "privacy" }
+  | { name: "not-found" };
 
 export interface AppLocation {
   locale: Locale;
@@ -49,7 +50,8 @@ function parsePath(path: string): Route {
     return { name: "legal", kind: "privacy" };
   }
 
-  return { name: "home" };
+  // Anything else is a 404: a wrong link, a removed offer, a typo.
+  return { name: "not-found" };
 }
 
 export function parseLocation(
@@ -96,6 +98,8 @@ export function routePath(route: Route, locale: Locale): string {
     case "legal":
       if (route.kind === "imprint") return locale === "de" ? "/impressum" : "/legal-notice";
       return locale === "de" ? "/datenschutz" : "/privacy-policy";
+    case "not-found":
+      return "/404";
   }
 }
 
