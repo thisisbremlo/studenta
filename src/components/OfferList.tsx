@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Lunicon } from "@/components/Lunicon";
 import type { Benefit } from "@/data/benefits";
 import { offerMeta, type Verification } from "@/data/offerMeta";
@@ -35,6 +35,17 @@ export function OfferList({ offers, locale }: { offers: Benefit[]; locale: Local
   const [openId, setOpenId] = useState<string | null>(() => offers[0]?.id ?? null);
   const open = openId && offers.some((offer) => offer.id === openId) ? openId : null;
 
+  // A finger that scrolls the list must not open a row on its way.
+  const lastScroll = useRef(0);
+  useEffect(() => {
+    const onScroll = () => {
+      lastScroll.current = performance.now();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  const scrolledRecently = () => performance.now() - lastScroll.current < 250;
+
   if (offers.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-24 text-center">
@@ -53,6 +64,7 @@ export function OfferList({ offers, locale }: { offers: Benefit[]; locale: Local
           locale={locale}
           open={open === offer.id}
           steppedBack={open !== null && open !== offer.id}
+          scrolledRecently={scrolledRecently}
           onToggle={() => setOpenId((current) => (current === offer.id ? null : offer.id))}
         />
       ))}
@@ -65,13 +77,61 @@ interface OfferRowProps {
   locale: Locale;
   open: boolean;
   steppedBack: boolean;
+  scrolledRecently: () => boolean;
   onToggle: () => void;
 }
 
-function OfferRow({ benefit, locale, open, steppedBack, onToggle }: OfferRowProps) {
+function OfferRow({ benefit, locale, open, steppedBack, scrolledRecently, onToggle }: OfferRowProps) {
   const { t } = useLocale();
   const [iconFailed, setIconFailed] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
+  const downAt = useRef<{ x: number; y: number } | null>(null);
+
+  // The panel stays mounted while it folds away, so closing is as smooth as opening.
+  const [panelVisible, setPanelVisible] = useState(open);
+  const [panelHeight, setPanelHeight] = useState<number | "auto">(0);
+  const panelBodyRef = useRef<HTMLDivElement>(null);
+
+  // Open: mount at 0, then grow to the measured height. Close: fold back to 0.
+  useEffect(() => {
+    if (open) {
+      setPanelVisible(true);
+      setPanelHeight(0);
+      let inner = 0;
+      const frame = requestAnimationFrame(() => {
+        inner = requestAnimationFrame(() => {
+          const full = panelBodyRef.current?.scrollHeight ?? 0;
+          if (full > 0) setPanelHeight(full);
+        });
+      });
+      return () => {
+        cancelAnimationFrame(frame);
+        cancelAnimationFrame(inner);
+      };
+    }
+
+    // Fix the current height first, then fold: a jump from auto cannot animate.
+    const current = panelBodyRef.current?.offsetHeight ?? 0;
+    setPanelHeight(current);
+    let inner = 0;
+    const frame = requestAnimationFrame(() => {
+      inner = requestAnimationFrame(() => setPanelHeight(0));
+    });
+    const timer = window.setTimeout(() => setPanelVisible(false), 260);
+    return () => {
+      cancelAnimationFrame(frame);
+      cancelAnimationFrame(inner);
+      window.clearTimeout(timer);
+    };
+  }, [open]);
+
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    const start = downAt.current;
+    // Ignore a tap that moved, or that ended a scroll with momentum.
+    if (start && Math.hypot(event.clientX - start.x, event.clientY - start.y) > 8) return;
+    if (scrolledRecently()) return;
+    onToggle();
+  };
   const reportButtonRef = useRef<HTMLButtonElement>(null);
   const mounted = useMounted();
   const savedList = useChecklist();
@@ -95,7 +155,10 @@ function OfferRow({ benefit, locale, open, steppedBack, onToggle }: OfferRowProp
     <li className={`border-t hairline transition-opacity duration-200 ${steppedBack ? "opacity-45 hover:opacity-100 focus-within:opacity-100" : ""}`}>
       <button
         type="button"
-        onClick={onToggle}
+        onPointerDown={(event) => {
+          downAt.current = { x: event.clientX, y: event.clientY };
+        }}
+        onClick={handleClick}
         aria-expanded={open}
         aria-controls={panelId}
         className="flex w-full items-baseline gap-x-3 py-3.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
@@ -117,10 +180,18 @@ function OfferRow({ benefit, locale, open, steppedBack, onToggle }: OfferRowProp
         </span>
       </button>
 
-      {open && (
+      {panelVisible && (
+        <div
+          className="overflow-hidden transition-[height] duration-200 ease-out"
+          style={{ height: panelHeight }}
+          onTransitionEnd={() => {
+            if (open) setPanelHeight("auto");
+          }}
+        >
+        <div ref={panelBodyRef} className="pb-5">
         <div
           id={panelId}
-          className="mb-5 rounded-xl border hairline bg-card p-5 sm:p-6"
+          className="rounded-xl border hairline bg-card p-5 sm:p-6"
         >
           <div className="flex items-start gap-4">
             {favicon && !iconFailed ? (
@@ -225,6 +296,8 @@ function OfferRow({ benefit, locale, open, steppedBack, onToggle }: OfferRowProp
               </span>
             </a>
           </div>
+        </div>
+        </div>
         </div>
       )}
 

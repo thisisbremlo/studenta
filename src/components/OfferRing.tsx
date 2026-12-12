@@ -20,6 +20,7 @@ export function OfferRing({ cards }: { cards: RingCard[] }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const frontRef = useRef(0);
+  const downAt = useRef<{ x: number; y: number } | null>(null);
   const [front, setFront] = useState(0);
 
   useEffect(() => {
@@ -46,11 +47,16 @@ export function OfferRing({ cards }: { cards: RingCard[] }) {
         // Angle folded into one turn, so cards at the back of the ring know where they are.
         const facing = Math.atan2(Math.sin(angle), Math.cos(angle));
         el.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(2)}px, 0, ${z.toFixed(2)}px) rotateY(${angle.toFixed(4)}rad)`;
-        el.style.zIndex = String(1000 + Math.round(z));
-        // Only the arc that is on screen is drawn, so cards never stack text.
-        const off = Math.abs(facing) > 1.16;
+        // Stack by depth, always positive so no engine paints a card behind the page.
+        el.style.zIndex = String(1000 + Math.round((z + radius) * 0.5));
+
+        // A card fades as it turns edge-on, so the thin sliver at the screen
+        // edge never shows up bright, and nothing pops in or out.
+        const facingCos = Math.cos(facing);
+        const fade = Math.min(1, Math.max(0, (facingCos - 0.12) / 0.35));
+        el.style.opacity = fade.toFixed(3);
+        const off = facingCos < 0.12;
         el.style.visibility = off ? "hidden" : "visible";
-        // A card that is turned away is not a stop for the keyboard either.
         el.tabIndex = off ? -1 : 0;
       }
 
@@ -69,13 +75,26 @@ export function OfferRing({ cards }: { cards: RingCard[] }) {
       queued = true;
       requestAnimationFrame(() => {
         queued = false;
-        apply();
+        if (onScreen) apply();
       });
     };
+
+    // The ring is one screen tall. Past it there is nothing to turn, so the
+    // long list below scrolls without 27 style writes per frame.
+    let onScreen = true;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        onScreen = entry.isIntersecting;
+        if (onScreen) apply();
+      },
+      { rootMargin: "200px" },
+    );
+    observer.observe(stage);
 
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
+      observer.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
@@ -84,7 +103,22 @@ export function OfferRing({ cards }: { cards: RingCard[] }) {
   const current = cards[front] ?? cards[0];
 
   return (
-    <section aria-label={current?.title} className="relative mt-6 overflow-hidden sm:mt-10">
+    <section
+      aria-label={current?.title}
+      className="relative mt-6 overflow-hidden sm:mt-10"
+      onPointerDown={(event) => {
+        downAt.current = { x: event.clientX, y: event.clientY };
+      }}
+      // A swipe across a card is a scroll, not a tap on the offer.
+      onClickCapture={(event) => {
+        const start = downAt.current;
+        if (!start) return;
+        if (Math.hypot(event.clientX - start.x, event.clientY - start.y) > 8) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+      }}
+    >
       <div
         ref={stageRef}
         className="relative mx-auto h-[230px] w-full [perspective:900px] [transform-style:preserve-3d] sm:h-[320px]"
@@ -120,11 +154,12 @@ export function OfferRing({ cards }: { cards: RingCard[] }) {
         ))}
       </div>
 
-      <p className="relative mt-6 text-center sm:mt-10">
-        <span className="block text-[15px] leading-6 text-foreground sm:text-[17px]">
+      {/* Two fixed lines, so a long name never moves the page while it turns. */}
+      <p className="relative mt-6 flex h-[52px] flex-col items-center text-center sm:mt-10">
+        <span className="block w-full truncate px-5 text-[15px] leading-6 text-foreground sm:text-[17px]">
           {current?.title}
         </span>
-        <span className="mt-1 block text-[12px] text-muted-foreground sm:text-[13px]">
+        <span className="mt-1 block w-full truncate px-5 text-[12px] leading-5 text-muted-foreground sm:text-[13px]">
           {current?.detail}
         </span>
       </p>
