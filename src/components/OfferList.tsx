@@ -155,14 +155,18 @@ export function OfferList({
 
     // A Windows mouse wheel moves about 100 px per notch: two or three rows
     // here, so the open card jumps past entries. Over the list, one notch now
-    // moves one row and the browser's jump is cancelled. A spin that goes on
-    // moves two, then three rows per notch, so crossing the list stays quick. A
-    // trackpad sends small deltas and keeps the native scroll, and so does a
-    // description that scrolls on its own.
+    // moves one row and the browser's jump is cancelled. A long spin moves two
+    // rows per notch, so crossing the list stays quick. A trackpad sends small
+    // deltas and keeps the native scroll, and so does a description that
+    // scrolls on its own.
     let wheelRow: number | null = null;
     let wheelAt = 0;
     let wheelDir = 0;
-    let wheelBurst = 0;
+    let turnAt = 0;
+    // Notches closer together than this belong to the same turn.
+    const TURN_MS = 400;
+    // A turn that goes on longer than this is a spin.
+    const SPIN_MS = 1000;
 
     const onWheel = (event: WheelEvent) => {
       if (event.ctrlKey || event.deltaY === 0) return;
@@ -183,20 +187,19 @@ export function OfferList({
       if (card.getBoundingClientRect().top > top + 1) return;
       if (!rows.length) return;
       const now = performance.now();
-      // The burst keeps its own row, so quick notches never fall back to the
-      // row the smooth scroll has not reached yet.
-      if (wheelRow === null || now - wheelAt > 400) {
+      const dir = event.deltaY > 0 ? 1 : -1;
+      const gap = now - wheelAt;
+      // A pause or a turn of the hand starts a new turn, so it moves one entry.
+      if (dir !== wheelDir || gap > TURN_MS) turnAt = now;
+      // The turn keeps its own row, so quick notches never fall back to the row
+      // the smooth scroll has not reached yet.
+      if (wheelRow === null || gap > TURN_MS) {
         const shown = rows.findIndex((row) => row.dataset.id === activeRef.current);
         wheelRow = shown > 0 ? shown : 0;
       }
-      // A turn of the hand, short or slow, moves one entry. Only a spin that
-      // goes on for half a second adds a second row, and one that goes on for
-      // about a second adds a third, so the list crosses about as fast as the
-      // page scrolls.
-      const dir = event.deltaY > 0 ? 1 : -1;
-      // A change of direction starts a new count, not the end of a spin.
-      wheelBurst = dir === wheelDir && now - wheelAt < 70 ? wheelBurst + 1 : 0;
-      const step = wheelBurst >= 16 ? 3 : wheelBurst >= 8 ? 2 : 1;
+      // A turn moves one entry per notch. A spin moves two and never more, so
+      // the list crosses as fast as the page scrolls.
+      const step = now - turnAt > SPIN_MS ? 2 : 1;
       const next = Math.max(
         0,
         Math.min(rows.length - 1, wheelRow + dir * step),
