@@ -50,6 +50,7 @@ export function OfferList({
   activeRef.current = active?.id ?? null;
   const [reportFor, setReportFor] = useState<Benefit | null>(null);
   const listRef = useRef<HTMLUListElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const bandRef = useRef<HTMLDivElement>(null);
   const [bandHeight, setBandHeight] = useState<number | null>(null);
@@ -103,13 +104,16 @@ export function OfferList({
   // The row that has passed the bottom of the card takes the card. Positions
   // are cached, so a scroll frame only compares numbers and never lays out.
   useEffect(() => {
+    const root = rootRef.current;
     const list = listRef.current;
     const card = cardRef.current;
-    if (!list || !card) return;
+    if (!root || !list || !card) return;
     let rows: HTMLElement[] = [];
     let middles: number[] = [];
     let syncedAt = 0;
     let frame = 0;
+    const reduced =
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 
     const sync = () => {
       const y = window.scrollY;
@@ -149,12 +153,81 @@ export function OfferList({
       }, 140);
     };
 
+    // A Windows mouse wheel moves about 100 px per notch: two or three rows
+    // here, so the open card jumps past entries. Over the list, one notch now
+    // moves one row and the browser's jump is cancelled. A fast spin moves two
+    // or three rows per notch, so crossing the list stays quick. A trackpad
+    // sends small deltas and keeps the native scroll, and so does a
+    // description that scrolls on its own.
+    let wheelRow: number | null = null;
+    let wheelAt = 0;
+    let wheelDir = 0;
+
+    const onWheel = (event: WheelEvent) => {
+      if (event.ctrlKey || event.deltaY === 0) return;
+      // An open report dialog owns its own scroll.
+      if (document.querySelector("dialog[open]")) return;
+      if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      const target = event.target as Element | null;
+      const desc = target?.closest?.("[data-desc]");
+      if (desc instanceof HTMLElement && desc.scrollHeight > desc.clientHeight + 2) return;
+      // A notch is a whole line or a page, or a jump of 40 px and more. A
+      // trackpad moves in steps of a few pixels and is left alone.
+      const size = Math.abs(event.deltaY);
+      const notch =
+        event.deltaMode === 1 ? size >= 1 : event.deltaMode === 2 ? true : size >= 40;
+      if (!notch) return;
+      // Before the card pins, the page still has to reach the list.
+      const top = parseFloat(getComputedStyle(card).top) || 0;
+      if (card.getBoundingClientRect().top > top + 1) return;
+      if (!rows.length) return;
+      const now = performance.now();
+      // The burst keeps its own row, so quick notches never fall back to the
+      // row the smooth scroll has not reached yet.
+      if (wheelRow === null || now - wheelAt > 400) {
+        const shown = rows.findIndex((row) => row.dataset.id === activeRef.current);
+        wheelRow = shown > 0 ? shown : 0;
+      }
+      // One slow notch moves one entry. A spin sends notches a few tens of
+      // milliseconds apart, so each of those moves two or three, and the list
+      // crosses about as fast as the page scrolls.
+      const dir = event.deltaY > 0 ? 1 : -1;
+      // A turn of the hand is a new start, not the end of the spin.
+      const gap = dir === wheelDir ? now - wheelAt : Infinity;
+      const step = gap < 80 ? 3 : gap < 140 ? 2 : 1;
+      const next = Math.max(
+        0,
+        Math.min(rows.length - 1, wheelRow + dir * step),
+      );
+      // At the first or the last entry the page scrolls on as usual.
+      if (next === wheelRow) {
+        wheelRow = null;
+        return;
+      }
+      wheelRow = next;
+      wheelAt = now;
+      wheelDir = dir;
+      const row = rows[next].getBoundingClientRect();
+      const bottom = card.getBoundingClientRect().bottom;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      // One pixel of margin puts the row's middle just above the line, so it is
+      // the open one even after the browser rounds the scroll position.
+      const to = Math.max(
+        0,
+        Math.min(max, window.scrollY + row.top + row.height / 2 - bottom + 1),
+      );
+      event.preventDefault();
+      window.scrollTo({ top: to, behavior: reduced ? "auto" : "smooth" });
+    };
+
     sync();
     paint();
+    root.addEventListener("wheel", onWheel, { passive: false });
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", schedule);
     const settle = window.setTimeout(schedule, 300);
     return () => {
+      root.removeEventListener("wheel", onWheel);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", schedule);
       window.clearTimeout(rest);
@@ -173,7 +246,7 @@ export function OfferList({
   }
 
   return (
-    <div>
+    <div ref={rootRef}>
       <div ref={cardRef} className="sticky z-30" style={{ top: pinTop }}>
         {/* The band keeps one height, so a swap never moves the list below it. */}
         <div
