@@ -155,13 +155,14 @@ export function OfferList({
 
     // A Windows mouse wheel moves about 100 px per notch: two or three rows
     // here, so the open card jumps past entries. Over the list, one notch now
-    // moves one row and the browser's jump is cancelled. A fast spin moves two
-    // or three rows per notch, so crossing the list stays quick. A trackpad
-    // sends small deltas and keeps the native scroll, and so does a
+    // moves one row and the browser's jump is cancelled. A spin that goes on
+    // moves two, then three rows per notch, so crossing the list stays quick. A
+    // trackpad sends small deltas and keeps the native scroll, and so does a
     // description that scrolls on its own.
     let wheelRow: number | null = null;
     let wheelAt = 0;
     let wheelDir = 0;
+    let wheelBurst = 0;
 
     const onWheel = (event: WheelEvent) => {
       if (event.ctrlKey || event.deltaY === 0) return;
@@ -188,13 +189,14 @@ export function OfferList({
         const shown = rows.findIndex((row) => row.dataset.id === activeRef.current);
         wheelRow = shown > 0 ? shown : 0;
       }
-      // One slow notch moves one entry. A spin sends notches a few tens of
-      // milliseconds apart, so each of those moves two or three, and the list
-      // crosses about as fast as the page scrolls.
+      // A turn of the hand, short or slow, moves one entry. Only a spin that
+      // goes on for half a second adds a second row, and one that goes on for
+      // about a second adds a third, so the list crosses about as fast as the
+      // page scrolls.
       const dir = event.deltaY > 0 ? 1 : -1;
-      // A turn of the hand is a new start, not the end of the spin.
-      const gap = dir === wheelDir ? now - wheelAt : Infinity;
-      const step = gap < 80 ? 3 : gap < 140 ? 2 : 1;
+      // A change of direction starts a new count, not the end of a spin.
+      wheelBurst = dir === wheelDir && now - wheelAt < 70 ? wheelBurst + 1 : 0;
+      const step = wheelBurst >= 16 ? 3 : wheelBurst >= 8 ? 2 : 1;
       const next = Math.max(
         0,
         Math.min(rows.length - 1, wheelRow + dir * step),
